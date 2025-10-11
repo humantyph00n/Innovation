@@ -141,12 +141,19 @@ export class Stack {
   public countVisibleIcons(iconType: IconType): number {
     if (this.cards.length === 0) return 0;
 
-    // If not splayed or only one card, return just the top card count
-    if (this.getSplayDirection() === SplayDirection.NONE || this.cards.length <= 1) {
-      return this.getTopCard().countIconType(iconType);
+    let count = 0;
+    const topCard = this.getTopCard();
+    
+    // Top card icons are always fully visible
+    if (topCard) {
+      count += topCard.countIconType(iconType);
     }
 
-    let count = 0;
+    // If not splayed or only one card, return just the top card count
+    if (this.cards.length === 1 || this.getSplayDirection() === SplayDirection.NONE) {
+      return count;
+    }
+
     // Count icons from covered cards based on splay direction
     // Process all cards except the top one
     for (let i = 0; i < this.cards.length - 1; i++) {

@@ -48,7 +48,6 @@ export class Card {
     color: CardColor;
     icons: CardIcons;
     dogma: Dogma;
-    expansionTag?: string;
   }) {
     this.id = data.id;
     this.set = data.set;
