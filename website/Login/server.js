@@ -5,6 +5,7 @@ const session = require('express-session');
 const MongoStore = require('connect-mongo');
 const bcrypt = require('bcryptjs');
 const path = require('path');
+const { type } = require('os');
 require('dotenv').config();
 
 const app = express();
@@ -33,12 +34,19 @@ app.use(session({
         touchAfter: 24 * 3600 // lazy session update
     }),
     cookie: {
+        // secure: true,
+        httpOnly: true,
+        sameSite: 'strict',
         maxAge: 1000 * 60 * 60 * 24 // 24 hours
     }
 }));
 
 // User Schema
 const userSchema = new mongoose.Schema({
+    // userID: {
+    //     type: Number,
+    //     unique: true
+    // },
     username: {
         type: String,
         required: true,
@@ -64,7 +72,27 @@ const userSchema = new mongoose.Schema({
     }
 });
 
+// User Innovation specific data
+// const userInnovationSchema = new mongoose.Schema({
+//     gamesCreated: {
+//         type: Number
+//     },
+//     gamesAwaiting: {
+//         type: Array
+//     },
+//     gamesActive: {
+//         type: Array
+//     },
+//     wins: {
+//         type: Number
+//     },
+//     losses: {
+//         type: Number
+//     }
+// });
+
 const User = mongoose.model('User', userSchema);
+// const UserInnovation = mongoose.model('userInnovation', userInnovationSchema);
 
 // Middleware to check if user is authenticated
 const isAuthenticated = (req, res, next) => {
@@ -78,7 +106,7 @@ const isAuthenticated = (req, res, next) => {
 // Routes
 app.get('/', (req, res) => {
     if (req.session.userId) {
-        res.sendFile(path.join(__dirname, 'public', 'dashboard.html'));
+        res.sendFile(path.join(__dirname, 'public', 'lobby.html'));
     } else {
         res.sendFile(path.join(__dirname, 'public', 'login.html'));
     }

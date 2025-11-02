@@ -7,7 +7,7 @@ A simple web application with user authentication using Node.js, Express, MongoD
 - User registration with username, email, and password
 - Secure password hashing using bcrypt
 - User login with session management
-- Protected dashboard for authenticated users
+- Protected lobby for authenticated users
 - Logout functionality
 - Responsive design
 - Session persistence using MongoDB
@@ -65,7 +65,7 @@ http://localhost:30128
 
 1. **Register**: Click "Register here" on the login page to create a new account
 2. **Login**: Use your username/email and password to log in
-3. **Dashboard**: After successful login, you'll be redirected to the dashboard
+3. **lobby**: After successful login, you'll be redirected to the lobby
 4. **Logout**: Click the "Logout" button to end your session
 
 ## Project Structure
@@ -78,10 +78,10 @@ website/Login/
 ├── public/               # Static files (frontend)
 │   ├── login.html        # Login page
 │   ├── register.html     # Registration page
-│   ├── dashboard.html    # Protected dashboard
+│   ├── lobby.html    # Protected lobby
 │   ├── styles.css        # CSS styles
 │   ├── auth.js          # Login/register JavaScript
-│   └── dashboard.js     # Dashboard JavaScript
+│   └── lobby.js     # lobby JavaScript
 └── README.md            # This file
 ```
 

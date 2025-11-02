@@ -23,27 +23,29 @@ export enum SplayDirection {
   NONE = 'none',
   LEFT = 'left',
   RIGHT = 'right',
-  UP = 'up'
+  UP = 'up',
+  ASLANT = 'aslant'
 }
 
 export enum CardSet {
   BASE = 'base',
   ECHOES = 'echoes',
+  FIGURES = 'figures',
   CITIES = 'cities',
   ARTIFACTS = 'artifacts',
-  FIGURES = 'figures'
+  UNSEEN = 'unseen'
 }
 
 export enum GameStatus {
   LOBBY = 'lobby',
+  STARTED = 'started',
   ACTIVE = 'active',
-  PAUSED = 'paused',
   COMPLETED = 'completed'
 }
 
 export enum GameMode {
   FFA = 'ffa',  // Free for all
-  TEAM = 'team'  // 2v2 team mode
+  TEAM = 'team'  // team mode
 }
 
 export enum PlayerStatus {
@@ -56,12 +58,14 @@ export enum ActionType {
   DRAW = 'draw',
   MELD = 'meld',
   DOGMA = 'dogma',
-  ACHIEVE = 'achieve'
+  ACHIEVE = 'achieve',
+  DECREE = 'decree'
 }
 
 export enum DogmaEffectType {
+  NON_DEMAND = 'non_demand',
   DEMAND = 'demand',
-  NON_DEMAND = 'non_demand'
+  COMPEL = 'compel'
 }
 
 export enum SpecialAchievement {

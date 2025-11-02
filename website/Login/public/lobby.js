@@ -1,4 +1,4 @@
-// dashboard.js - Handles dashboard functionality
+// lobby.js - Handles lobby functionality
 
 document.addEventListener('DOMContentLoaded', () => {
     const logoutBtn = document.getElementById('logoutBtn');
