@@ -3,40 +3,54 @@ import { Stack } from './Stack';
 import { CardColor, IconType, PlayerStatus } from '../types/enums';
 
 /**
- * Represents a player in the Innovation game
+ * Represents a player state in a game of Innovation
  */
-export class Player {
-  public readonly id: string;
+export class PlayerState {
   public readonly userId: string;
   public readonly username: string;
   public position: number;
-  public team?: number;
   public status: PlayerStatus;
   
   private hand: Card[];
   private stacks: Stack[];
   private scorePile: Card[];
-  private achievements: Card[];  // Both regular and special achievements are cards
+  private achievements: Card[];
+
+  private forecast: Card[];
+  private decree: Card;
+  private onDisplay: Card;
+  private inShowcase: Card[];
+  private safe: Card;
 
   constructor(data: {
-    id: string;
     userId: string;
     username: string;
     position: number;
-    team?: number;
-    status?: PlayerStatus;
+    status: PlayerStatus;
+    hand: Card[];
+    stacks: Stack[];
+    scorePile: Card[];
+    achievements: Card[];
+    forecast: Card[];
+    decree: Card;
+    onDisplay: Card;
+    inShowcase: Card[];
+    safe: Card;
   }) {
-    this.id = data.id;
     this.userId = data.userId;
     this.username = data.username;
     this.position = data.position;
-    this.team = data.team;
     this.status = data.status || PlayerStatus.WAITING;
     
     this.hand = [];
     this.stacks = [];  // Start with empty array, stacks are created as needed
     this.scorePile = [];
     this.achievements = [];
+    this.forecast = [];
+    this.decree;
+    this.onDisplay;
+    this.inShowcase = [];
+    this.safe;
   }
 
   /**
@@ -295,31 +309,40 @@ export class Player {
    */
   public toJSON(): Record<string, any> {
     return {
-      id: this.id,
       userId: this.userId,
       username: this.username,
       position: this.position,
-      team: this.team,
       status: this.status,
       hand: this.hand.map(c => c.id),
       stacks: this.stacks.map(stack => stack.toJSON()),
       scorePile: this.scorePile.map(c => c.id),
       achievements: this.achievements.map(c => c.id),
-      iconCounts: this.getVisibleIconCounts()
+      forecast: this.forecast.map(c => c.id),
+      decree: this.decree,
+      onDisplay: this.onDisplay,
+      inShowcase: this.inShowcase.map(c => c.id),
+      safe: this.safe
     };
   }
 
   /**
    * Create a Player from JSON data
    */
-  public static fromJSON(json: any, cardMap: Map<string, Card>): Player {
-    const player = new Player({
-      id: json.id,
+  public static fromJSON(json: any, cardMap: Map<string, Card>): PlayerState {
+    const player = new PlayerState({
       userId: json.userId,
       username: json.username,
       position: json.position,
-      team: json.team,
-      status: json.status
+      status: json.status,
+      hand: json.hand,
+      stacks: json.stacks,
+      scorePile: json.scorePile,
+      achievements: json.achievements,
+      forecast: json.forecast,
+      decree: json.decree,
+      onDisplay: json.onDisplay,
+      inShowcase: json.inShowcase,
+      safe: json.safe
     });
 
     // Reconstruct hand

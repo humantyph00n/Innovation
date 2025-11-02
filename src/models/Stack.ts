@@ -210,8 +210,7 @@ export class Stack {
     return {
       color: this.color,
       cards: this.cards.map(c => c.id),
-      splay: this.getSplayDirection(),
-      topCard: this.getTopCard()?.id || null
+      splay: this.getSplayDirection()
     };
   }
 
