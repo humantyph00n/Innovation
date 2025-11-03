@@ -26,8 +26,8 @@ export class GameState {
 
     constructor(data: { 
         id: number;
-        players: PlayerState []; 
         config: GameConfig;
+        players: PlayerState [];
     }) {
         this.ID = data.id;
         this.Config = data.config;
