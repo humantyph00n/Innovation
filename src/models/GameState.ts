@@ -9,7 +9,7 @@ const gameStates = [];
 
 export class GameState {
     // private GameServer: server;
-    private ID: number;
+    private InstanceID: number;
     private Config: GameConfig;
     private Players: PlayerState [];
     private PlayerInterfaces: PlayerInterface [];
@@ -25,17 +25,26 @@ export class GameState {
     private Museum: Card [];
 
     constructor(data: { 
-        id: number;
-        config: GameConfig;
+        instanceID: number;
+        gameConfig: GameConfig;
         players: PlayerState [];
     }) {
-        this.ID = data.id;
-        this.Config = data.config;
+        this.InstanceID = data.instanceID;
+        this.Config = data.gameConfig;
         this.Players = data.players;
     }
 
     saveGameState() {}
     loadGameState() {}
+
+    getDecidingPlayer(): PlayerState { return PlayerState[this.DecidingPlayer]; }
+    drawCard() { }
+    meldCard( cardToMeld: Card ) { }
+    dogmaCard( cardToDogma: Card ) { }
+    achieveCard( cardToAchieve: Card ) { }
+    decreeCard( cardToDecree: Card ) { }
+    chooseCard( cardChosen: Card ) { }
+    chooseValue( valueChosen: number ) { }
 
     static retriveAll() {
         return gameStates;

@@ -6,7 +6,7 @@ import { CardColor, IconType, PlayerStatus } from '../types/enums';
  * Represents a player state in a game of Innovation
  */
 export class PlayerState {
-  public readonly userId: string;
+  public readonly userId: number;
   public readonly username: string;
   public position: number;
   public status: PlayerStatus;
@@ -23,7 +23,7 @@ export class PlayerState {
   private safe: Card;
 
   constructor(data: {
-    userId: string;
+    userId: number;
     username: string;
     position: number;
     status: PlayerStatus;
@@ -51,6 +51,10 @@ export class PlayerState {
     this.onDisplay;
     this.inShowcase = [];
     this.safe;
+  }
+
+  public GetID(): number {
+    return this.userId;
   }
 
   /**
@@ -224,7 +228,8 @@ export class PlayerState {
       [IconType.LEAF]: 0,
       [IconType.LIGHTBULB]: 0,
       [IconType.FACTORY]: 0,
-      [IconType.CLOCK]: 0
+      [IconType.CLOCK]: 0,
+      [IconType.UNSEEN]: 0
     };
 
     for (const iconType of Object.values(IconType)) {

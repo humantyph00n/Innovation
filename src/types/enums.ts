@@ -2,6 +2,51 @@
  * Core enums for the Innovation game
  */
 
+export enum GameStatus {
+  LOBBY = 'lobby',
+  STARTED = 'started',
+  ACTIVE = 'active',
+  COMPLETED = 'completed'
+}
+
+export enum GameMode {
+  FFA = 'ffa',  // Free for all
+  TEAM = 'team'  // team mode
+}
+
+export enum CardSet {
+  BASE = 'base',
+  ECHOES = 'echoes',
+  FIGURES = 'figures',
+  CITIES = 'cities',
+  ARTIFACTS = 'artifacts',
+  UNSEEN = 'unseen'
+}
+
+export enum PlayerStatus {
+  ACTIVE = 'active',
+  WAITING = 'waiting',
+  RESIGNED = 'resigned'
+}
+
+export enum EventTrigger {
+  ONDRAW = 'onDraw',
+  ONMELD = 'onMeld',
+  WHENMELD = 'whenMeld',
+  ONDOGMA = 'onDogma',
+  ONACHIEVE = 'onAchieve',
+  ONTUCK = 'onTuck',
+  ONSCORE = 'onScore',
+  ONRETURN = 'onReturn',
+  ONJUNK = 'onJunk',
+  ONFORESHADOW = 'onForeshadow'
+}
+
+export enum RulesScope {
+  INTRINSIC = 'intrinsic',
+  DOGMA = 'dogma'
+}
+
 export enum CardColor {
   RED = 'red',
   BLUE = 'blue',
@@ -16,7 +61,8 @@ export enum IconType {
   LEAF = 'leaf',
   LIGHTBULB = 'lightbulb',
   FACTORY = 'factory',
-  CLOCK = 'clock'
+  CLOCK = 'clock',
+  UNSEEN = 'unseen'
 }
 
 export enum SplayDirection {
@@ -25,33 +71,6 @@ export enum SplayDirection {
   RIGHT = 'right',
   UP = 'up',
   ASLANT = 'aslant'
-}
-
-export enum CardSet {
-  BASE = 'base',
-  ECHOES = 'echoes',
-  FIGURES = 'figures',
-  CITIES = 'cities',
-  ARTIFACTS = 'artifacts',
-  UNSEEN = 'unseen'
-}
-
-export enum GameStatus {
-  LOBBY = 'lobby',
-  STARTED = 'started',
-  ACTIVE = 'active',
-  COMPLETED = 'completed'
-}
-
-export enum GameMode {
-  FFA = 'ffa',  // Free for all
-  TEAM = 'team'  // team mode
-}
-
-export enum PlayerStatus {
-  ACTIVE = 'active',
-  WAITING = 'waiting',
-  RESIGNED = 'resigned'
 }
 
 export enum ActionType {
@@ -63,7 +82,7 @@ export enum ActionType {
 }
 
 export enum DogmaEffectType {
-  NON_DEMAND = 'non_demand',
+  NON_DEMAND = 'nonDemand',
   DEMAND = 'demand',
   COMPEL = 'compel'
 }
@@ -74,4 +93,12 @@ export enum SpecialAchievement {
   WORLD = 'world',
   WONDER = 'wonder',
   UNIVERSE = 'universe'
+}
+
+export enum Decrees {
+  ADVANCEMENT = 'advancement',
+  EXPANSION = 'expansion',
+  RIVALRY = 'rivalry',
+  TRADE = 'trade',
+  WAR = 'war'
 }
