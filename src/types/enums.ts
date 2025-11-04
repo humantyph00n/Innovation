@@ -87,12 +87,36 @@ export enum DogmaEffectType {
   COMPEL = 'compel'
 }
 
-export enum SpecialAchievement {
+export enum BaseSpecialAchievement {
   MONUMENT = 'monument',
   EMPIRE = 'empire',
   WORLD = 'world',
   WONDER = 'wonder',
   UNIVERSE = 'universe'
+}
+
+export enum EchosSpecialAchievement {
+  SUPREMACY = 'supremacy',
+  DESTINY = 'destiny',
+  WEALTH = 'wealth',
+  HERITAGE = 'heritage',
+  HISTORY = 'history'
+}
+
+export enum CitiesSpecialAchievement {
+  TRADITION = 'tradition',
+  REPUTE = 'repute',
+  FAME = 'fame',
+  GLORY = 'glory',
+  VICTORY = 'victory'
+}
+
+export enum UnseenSpecialAchievement {
+  CONFIDENCE = 'confidence',
+  ZEN = 'zen',
+  ANONYMITY = 'anonymity',
+  FOLKLORE = 'folklore',
+  MYSTERY = 'mystery'
 }
 
 export enum Decrees {
