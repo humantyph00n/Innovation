@@ -3,56 +3,56 @@
  */
 
 export enum GameStatus {
-  LOBBY = 'lobby',
-  STARTED = 'started',
-  ACTIVE = 'active',
-  COMPLETED = 'completed'
+  LOBBY,
+  STARTED,
+  ACTIVE,
+  COMPLETED
 }
 
 export enum GameMode {
-  FFA = 'ffa',  // Free for all
-  TEAM = 'team'  // team mode
+  FFA,  // Free for all
+  TEAM  // team mode
 }
 
 export enum CardSet {
-  BASE = 'base',
-  ECHOES = 'echoes',
-  FIGURES = 'figures',
-  CITIES = 'cities',
-  ARTIFACTS = 'artifacts',
-  UNSEEN = 'unseen'
+  BASE,
+  ECHOES,
+  FIGURES,
+  CITIES,
+  ARTIFACTS,
+  UNSEEN
 }
 
 export enum PlayerStatus {
-  ACTIVE = 'active',
-  WAITING = 'waiting',
-  RESIGNED = 'resigned'
+  ACTIVE,
+  WAITING,
+  RESIGNED
 }
 
 export enum EventTrigger {
-  ONDRAW = 'onDraw',
-  ONMELD = 'onMeld',
-  WHENMELD = 'whenMeld',
-  ONDOGMA = 'onDogma',
-  ONACHIEVE = 'onAchieve',
-  ONTUCK = 'onTuck',
-  ONSCORE = 'onScore',
-  ONRETURN = 'onReturn',
-  ONJUNK = 'onJunk',
-  ONFORESHADOW = 'onForeshadow'
+  ONDRAW,
+  ONMELD,
+  WHENMELD,
+  ONDOGMA,
+  ONACHIEVE,
+  ONTUCK,
+  ONSCORE,
+  ONRETURN,
+  ONJUNK,
+  ONFORESHADOW
 }
 
 export enum RulesScope {
-  INTRINSIC = 'intrinsic',
-  DOGMA = 'dogma'
+  INTRINSIC,
+  DOGMA
 }
 
 export enum CardColor {
-  RED = 'red',
-  BLUE = 'blue',
-  GREEN = 'green',
-  YELLOW = 'yellow',
-  PURPLE = 'purple'
+  RED,
+  BLUE,
+  GREEN,
+  YELLOW,
+  PURPLE
 }
 
 export enum IconType {
@@ -74,55 +74,55 @@ export enum SplayDirection {
 }
 
 export enum ActionType {
-  DRAW = 'draw',
-  MELD = 'meld',
-  DOGMA = 'dogma',
-  ACHIEVE = 'achieve',
-  DECREE = 'decree'
+  DRAW,
+  MELD,
+  DOGMA,
+  ACHIEVE,
+  DECREE
 }
 
 export enum DogmaEffectType {
-  NON_DEMAND = 'nonDemand',
-  DEMAND = 'demand',
-  COMPEL = 'compel'
+  NON_DEMAND,
+  DEMAND,
+  COMPEL
 }
 
 export enum BaseSpecialAchievement {
-  MONUMENT = 'monument',
-  EMPIRE = 'empire',
-  WORLD = 'world',
-  WONDER = 'wonder',
-  UNIVERSE = 'universe'
+  MONUMENT,
+  EMPIRE,
+  WORLD,
+  WONDER,
+  UNIVERSE
 }
 
 export enum EchosSpecialAchievement {
-  SUPREMACY = 'supremacy',
-  DESTINY = 'destiny',
-  WEALTH = 'wealth',
-  HERITAGE = 'heritage',
-  HISTORY = 'history'
+  SUPREMACY,
+  DESTINY,
+  WEALTH,
+  HERITAGE,
+  HISTORY
 }
 
 export enum CitiesSpecialAchievement {
-  TRADITION = 'tradition',
-  REPUTE = 'repute',
-  FAME = 'fame',
-  GLORY = 'glory',
-  VICTORY = 'victory'
+  TRADITION,
+  REPUTE,
+  FAME,
+  GLORY,
+  VICTORY
 }
 
 export enum UnseenSpecialAchievement {
-  CONFIDENCE = 'confidence',
-  ZEN = 'zen',
-  ANONYMITY = 'anonymity',
-  FOLKLORE = 'folklore',
-  MYSTERY = 'mystery'
+  CONFIDENCE,
+  ZEN,
+  ANONYMITY,
+  FOLKLORE,
+  MYSTERY
 }
 
 export enum Decrees {
-  ADVANCEMENT = 'advancement',
-  EXPANSION = 'expansion',
-  RIVALRY = 'rivalry',
-  TRADE = 'trade',
-  WAR = 'war'
+  ADVANCEMENT,
+  EXPANSION,
+  RIVALRY,
+  TRADE,
+  WAR
 }
