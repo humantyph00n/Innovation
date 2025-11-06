@@ -12,7 +12,7 @@
   "type": "commonjs",
   "devDependencies": {
     "@types/jest": "^30.0.0",
-    "@types/node": "^24.7.1",
+    "@types/node": "^24.10.0",
     "glob": "^11.0.3",
     "jest": "^30.2.0",
     "nodemon": "^3.1.10",

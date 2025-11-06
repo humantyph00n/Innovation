@@ -5,6 +5,8 @@ import { CardColor, IconType, CardSet, DogmaEffectType } from '../types/enums';
  */
 export interface CardIcons {
   topLeft?: IconType;      // Row 1 left - visible when splayed right
+  topCenter?: IconType;  // Row 1 center - visible when top card
+  topRight?: IconType;   // Row 1 right - visible when splayed left or top card
   bottomLeft?: IconType;    // Row 2 left - visible when splayed right or up
   bottomCenter?: IconType;  // Row 2 center - visible when splayed up
   bottomRight?: IconType;   // Row 2 right - visible when splayed left or up
@@ -64,6 +66,8 @@ export class Card {
   public getIconTypes(): IconType[] {
     const types: IconType[] = [];
     if (this.icons.topLeft) types.push(this.icons.topLeft);
+    if (this.icons.topCenter) types.push(this.icons.topCenter);
+    if (this.icons.topRight) types.push(this.icons.topRight);
     if (this.icons.bottomLeft) types.push(this.icons.bottomLeft);
     if (this.icons.bottomCenter) types.push(this.icons.bottomCenter);
     if (this.icons.bottomRight) types.push(this.icons.bottomRight);
