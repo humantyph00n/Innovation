@@ -3,17 +3,17 @@
   "set": "base",
   "cards": [
     {
-      "id": "base_agriculture",
+      "id": "001",
       "name": "Agriculture",
       "age": 1,
       "color": "yellow",
-      "icons": {
-        "bottomLeft": "leaf",
-        "bottomCenter": "leaf",
-        "bottomRight": "leaf"
+      "slots": {
+        "bottomLeft": "[leaf]",
+        "bottomCenter": "[leaf]",
+        "bottomRight": "[leaf]"
       },
       "dogma": {
-        "iconType": "leaf",
+        "iconType": "[leaf]",
         "effects": [
           {
             "type": "non_demand",
@@ -26,17 +26,17 @@
       }
     },
     {
-      "id": "base_archery",
+      "id": "002",
       "name": "Archery",
       "age": 1,
       "color": "red",
-      "icons": {
-        "topLeft": "castle",
-        "bottomLeft": "lightbulb",
-        "bottomRight": "castle"
+      "slots": {
+        "topLeft": "[castle]",
+        "bottomLeft": "[lightbulb]",
+        "bottomRight": "[castle]"
       },
       "dogma": {
-        "iconType": "castle",
+        "iconType": "[castle]",
         "effects": [
           {
             "type": "demand",
@@ -49,17 +49,17 @@
       }
     },
     {
-      "id": "base_city_states",
+      "id": "003",
       "name": "City States",
       "age": 1,
       "color": "purple",
-      "icons": {
-        "bottomLeft": "crown",
-        "bottomCenter": "crown",
-        "bottomRight": "castle"
+      "slots": {
+        "bottomLeft": "[crown]",
+        "bottomCenter": "[crown]",
+        "bottomRight": "[castle]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "demand",
@@ -72,17 +72,17 @@
       }
     },
     {
-      "id": "base_clothing",
+      "id": "004",
       "name": "Clothing",
       "age": 1,
       "color": "green",
-      "icons": {
-        "bottomLeft": "crown",
-        "bottomCenter": "leaf",
-        "bottomRight": "leaf"
+      "slots": {
+        "bottomLeft": "[crown]",
+        "bottomCenter": "[leaf]",
+        "bottomRight": "[leaf]"
       },
       "dogma": {
-        "iconType": "leaf",
+        "iconType": "[leaf]",
         "effects": [
           {
             "type": "non_demand",
@@ -102,17 +102,17 @@
       }
     },
     {
-      "id": "base_code_of_laws",
+      "id": "005",
       "name": "Code of Laws",
       "age": 1,
       "color": "purple",
-      "icons": {
-        "bottomLeft": "crown",
-        "bottomCenter": "crown",
-        "bottomRight": "leaf"
+      "slots": {
+        "bottomLeft": "[crown]",
+        "bottomCenter": "[crown]",
+        "bottomRight": "[leaf]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "non_demand",
@@ -125,17 +125,17 @@
       }
     },
     {
-      "id": "base_domestication",
+      "id": "006",
       "name": "Domestication",
       "age": 1,
       "color": "yellow",
-      "icons": {
-        "topLeft": "castle",
-        "bottomLeft": "crown",
-        "bottomRight": "castle"
+      "slots": {
+        "topLeft": "[castle]",
+        "bottomLeft": "[crown]",
+        "bottomRight": "[castle]"
       },
       "dogma": {
-        "iconType": "castle",
+        "iconType": "[castle]",
         "effects": [
           {
             "type": "non_demand",
@@ -148,17 +148,17 @@
       }
     },
     {
-      "id": "base_masonry",
+      "id": "007",
       "name": "Masonry",
       "age": 1,
       "color": "yellow",
-      "icons": {
-        "topLeft": "castle",
-        "bottomCenter": "castle",
-        "bottomRight": "castle"
+      "slots": {
+        "topLeft": "[castle]",
+        "bottomCenter": "[castle]",
+        "bottomRight": "[castle]"
       },
       "dogma": {
-        "iconType": "castle",
+        "iconType": "[castle]",
         "effects": [
           {
             "type": "non_demand",
@@ -171,17 +171,17 @@
       }
     },
     {
-      "id": "base_metalworking",
+      "id": "008",
       "name": "Metalworking",
       "age": 1,
       "color": "red",
-      "icons": {
-        "topLeft": "castle",
-        "bottomLeft": "castle",
-        "bottomRight": "castle"
+      "slots": {
+        "topLeft": "[castle]",
+        "bottomLeft": "[castle]",
+        "bottomRight": "[castle]"
       },
       "dogma": {
-        "iconType": "castle",
+        "iconType": "[castle]",
         "effects": [
           {
             "type": "non_demand",
@@ -194,17 +194,17 @@
       }
     },
     {
-      "id": "base_mysticism",
+      "id": "009",
       "name": "Mysticism",
       "age": 1,
       "color": "purple",
-      "icons": {
-        "bottomLeft": "castle",
-        "bottomCenter": "castle",
-        "bottomRight": "castle"
+      "slots": {
+        "bottomLeft": "[castle]",
+        "bottomCenter": "[castle]",
+        "bottomRight": "[castle]"
       },
       "dogma": {
-        "iconType": "castle",
+        "iconType": "[castle]",
         "effects": [
           {
             "type": "non_demand",
@@ -217,17 +217,17 @@
       }
     },
     {
-      "id": "base_oars",
+      "id": "010",
       "name": "Oars",
       "age": 1,
       "color": "red",
-      "icons": {
-        "topLeft": "castle",
-        "bottomLeft": "crown",
-        "bottomRight": "castle"
+      "slots": {
+        "topLeft": "[castle]",
+        "bottomLeft": "[crown]",
+        "bottomRight": "[castle]"
       },
       "dogma": {
-        "iconType": "castle",
+        "iconType": "[castle]",
         "effects": [
           {
             "type": "demand",
@@ -247,17 +247,17 @@
       }
     },
     {
-      "id": "base_pottery",
+      "id": "011",
       "name": "Pottery",
       "age": 1,
       "color": "blue",
-      "icons": {
-        "bottomLeft": "leaf",
-        "bottomCenter": "leaf",
-        "bottomRight": "leaf"
+      "slots": {
+        "bottomLeft": "[leaf]",
+        "bottomCenter": "[leaf]",
+        "bottomRight": "[leaf]"
       },
       "dogma": {
-        "iconType": "leaf",
+        "iconType": "[leaf]",
         "effects": [
           {
             "type": "non_demand",
@@ -277,17 +277,17 @@
       }
     },
     {
-      "id": "base_sailing",
+      "id": "012",
       "name": "Sailing",
       "age": 1,
       "color": "green",
-      "icons": {
-        "topLeft": "crown",
-        "bottomLeft": "crown",
-        "bottomRight": "leaf"
+      "slots": {
+        "topLeft": "[crown]",
+        "bottomLeft": "[crown]",
+        "bottomRight": "[leaf]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "non_demand",
@@ -300,17 +300,17 @@
       }
     },
     {
-      "id": "base_the_wheel",
+      "id": "013",
       "name": "The Wheel",
       "age": 1,
       "color": "green",
-      "icons": {
-        "bottomLeft": "castle",
-        "bottomCenter": "castle",
-        "bottomRight": "castle"
+      "slots": {
+        "bottomLeft": "[castle]",
+        "bottomCenter": "[castle]",
+        "bottomRight": "[castle]"
       },
       "dogma": {
-        "iconType": "castle",
+        "iconType": "[castle]",
         "effects": [
           {
             "type": "non_demand",
@@ -323,17 +323,17 @@
       }
     },
     {
-      "id": "base_tools",
+      "id": "014",
       "name": "Tools",
       "age": 1,
       "color": "blue",
-      "icons": {
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "lightbulb",
-        "bottomRight": "castle"
+      "slots": {
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[lightbulb]",
+        "bottomRight": "[castle]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -346,17 +346,17 @@
       }
     },
     {
-      "id": "base_writing",
+      "id": "015",
       "name": "Writing",
       "age": 1,
       "color": "blue",
-      "icons": {
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "lightbulb",
-        "bottomRight": "crown"
+      "slots": {
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[lightbulb]",
+        "bottomRight": "[crown]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -376,17 +376,17 @@
       }
     },
     {
-      "id": "base_calendar",
+      "id": "016",
       "name": "Calendar",
       "age": 2,
       "color": "blue",
-      "icons": {
-        "bottomLeft": "leaf",
-        "bottomCenter": "leaf",
-        "bottomRight": "lightbulb"
+      "slots": {
+        "bottomLeft": "[leaf]",
+        "bottomCenter": "[leaf]",
+        "bottomRight": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "leaf",
+        "iconType": "[leaf]",
         "effects": [
           {
             "type": "non_demand",
@@ -399,17 +399,17 @@
       }
     },
     {
-      "id": "base_canal_building",
+      "id": "017",
       "name": "Canal Building",
       "age": 2,
       "color": "yellow",
-      "icons": {
-        "bottomLeft": "crown",
-        "bottomCenter": "leaf",
-        "bottomRight": "crown"
+      "slots": {
+        "bottomLeft": "[crown]",
+        "bottomCenter": "[leaf]",
+        "bottomRight": "[crown]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "non_demand",
@@ -422,17 +422,17 @@
       }
     },
     {
-      "id": "base_construction",
+      "id": "018",
       "name": "Construction",
       "age": 2,
       "color": "red",
-      "icons": {
-        "topLeft": "castle",
-        "bottomCenter": "castle",
-        "bottomRight": "castle"
+      "slots": {
+        "topLeft": "[castle]",
+        "bottomCenter": "[castle]",
+        "bottomRight": "[castle]"
       },
       "dogma": {
-        "iconType": "castle",
+        "iconType": "[castle]",
         "effects": [
           {
             "type": "demand",
@@ -452,17 +452,17 @@
       }
     },
     {
-      "id": "base_currency",
+      "id": "019",
       "name": "Currency",
       "age": 2,
       "color": "green",
-      "icons": {
-        "topLeft": "leaf",
-        "bottomLeft": "crown",
-        "bottomRight": "crown"
+      "slots": {
+        "topLeft": "[leaf]",
+        "bottomLeft": "[crown]",
+        "bottomRight": "[crown]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "non_demand",
@@ -475,17 +475,17 @@
       }
     },
     {
-      "id": "base_fermenting",
+      "id": "020",
       "name": "Fermenting",
       "age": 2,
       "color": "yellow",
-      "icons": {
-        "topLeft": "leaf",
-        "bottomLeft": "leaf",
-        "bottomRight": "castle"
+      "slots": {
+        "topLeft": "[leaf]",
+        "bottomLeft": "[leaf]",
+        "bottomRight": "[castle]"
       },
       "dogma": {
-        "iconType": "leaf",
+        "iconType": "[leaf]",
         "effects": [
           {
             "type": "non_demand",
@@ -498,17 +498,17 @@
       }
     },
     {
-      "id": "base_mapmaking",
+      "id": "021",
       "name": "Mapmaking",
       "age": 2,
       "color": "green",
-      "icons": {
-        "bottomLeft": "crown",
-        "bottomCenter": "crown",
-        "bottomRight": "castle"
+      "slots": {
+        "bottomLeft": "[crown]",
+        "bottomCenter": "[crown]",
+        "bottomRight": "[castle]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "demand",
@@ -528,17 +528,17 @@
       }
     },
     {
-      "id": "base_mathematics",
+      "id": "022",
       "name": "Mathematics",
       "age": 2,
       "color": "blue",
-      "icons": {
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "crown",
-        "bottomRight": "lightbulb"
+      "slots": {
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[crown]",
+        "bottomRight": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -551,17 +551,17 @@
       }
     },
     {
-      "id": "base_montheism",
+      "id": "023",
       "name": "Monotheism",
       "age": 2,
       "color": "purple",
-      "icons": {
-        "bottomLeft": "castle",
-        "bottomCenter": "castle",
-        "bottomRight": "castle"
+      "slots": {
+        "bottomLeft": "[castle]",
+        "bottomCenter": "[castle]",
+        "bottomRight": "[castle]"
       },
       "dogma": {
-        "iconType": "castle",
+        "iconType": "[castle]",
         "effects": [
           {
             "type": "demand",
@@ -581,17 +581,17 @@
       }
     },
     {
-      "id": "base_philosophy",
+      "id": "024",
       "name": "Philosophy",
       "age": 2,
       "color": "purple",
-      "icons": {
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "lightbulb",
-        "bottomRight": "lightbulb"
+      "slots": {
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[lightbulb]",
+        "bottomRight": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -611,17 +611,17 @@
       }
     },
     {
-      "id": "base_road_building",
+      "id": "025",
       "name": "Road Building",
       "age": 2,
       "color": "red",
-      "icons": {
-        "topLeft": "castle",
-        "bottomCenter": "castle",
-        "bottomRight": "castle"
+      "slots": {
+        "topLeft": "[castle]",
+        "bottomCenter": "[castle]",
+        "bottomRight": "[castle]"
       },
       "dogma": {
-        "iconType": "castle",
+        "iconType": "[castle]",
         "effects": [
           {
             "type": "non_demand",
@@ -634,17 +634,17 @@
       }
     },
     {
-      "id": "base_alchemy",
+      "id": "026",
       "name": "Alchemy",
       "age": 3,
       "color": "blue",
-      "icons": {
-        "bottomLeft": "leaf",
-        "bottomCenter": "castle",
-        "bottomRight": "castle"
+      "slots": {
+        "bottomLeft": "[leaf]",
+        "bottomCenter": "[castle]",
+        "bottomRight": "[castle]"
       },
       "dogma": {
-        "iconType": "castle",
+        "iconType": "[castle]",
         "effects": [
           {
             "type": "non_demand",
@@ -664,17 +664,17 @@
       }
     },
     {
-      "id": "base_compass",
+      "id": "027",
       "name": "Compass",
       "age": 3,
       "color": "green",
-      "icons": {
-        "bottomLeft": "crown",
-        "bottomCenter": "crown",
-        "bottomRight": "leaf"
+      "slots": {
+        "bottomLeft": "[crown]",
+        "bottomCenter": "[crown]",
+        "bottomRight": "[leaf]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "demand",
@@ -687,17 +687,17 @@
       }
     },
     {
-      "id": "base_education",
+      "id": "028",
       "name": "Education",
       "age": 3,
       "color": "purple",
-      "icons": {
-        "topLeft": "lightbulb",
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "lightbulb"
+      "slots": {
+        "topLeft": "[lightbulb]",
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -710,17 +710,17 @@
       }
     },
     {
-      "id": "base_engineering",
+      "id": "029",
       "name": "Engineering",
       "age": 3,
       "color": "red",
-      "icons": {
-        "topLeft": "castle",
-        "topCenter": "lightbulb",
-        "bottomLeft": "castle"
+      "slots": {
+        "topLeft": "[castle]",
+        "topCenter": "[lightbulb]",
+        "bottomLeft": "[castle]"
       },
       "dogma": {
-        "iconType": "castle",
+        "iconType": "[castle]",
         "effects": [
           {
             "type": "demand",
@@ -740,17 +740,17 @@
       }
     },
     {
-      "id": "base_feudalism",
+      "id": "030",
       "name": "Feudalism",
       "age": 3,
       "color": "purple",
-      "icons": {
-        "bottomLeft": "castle",
-        "bottomCenter": "leaf",
-        "bottomRight": "castle"
+      "slots": {
+        "bottomLeft": "[castle]",
+        "bottomCenter": "[leaf]",
+        "bottomRight": "[castle]"
       },
       "dogma": {
-        "iconType": "castle",
+        "iconType": "[castle]",
         "effects": [
           {
             "type": "demand",
@@ -770,17 +770,17 @@
       }
     },
     {
-      "id": "base_machinery",
+      "id": "031",
       "name": "Machinery",
       "age": 3,
       "color": "yellow",
-      "icons": {
-        "topLeft": "leaf",
-        "bottomLeft": "leaf",
-        "bottomRight": "castle"
+      "slots": {
+        "topLeft": "[leaf]",
+        "bottomLeft": "[leaf]",
+        "bottomRight": "[castle]"
       },
       "dogma": {
-        "iconType": "leaf",
+        "iconType": "[leaf]",
         "effects": [
           {
             "type": "demand",
@@ -800,17 +800,17 @@
       }
     },
     {
-      "id": "base_medicine",
+      "id": "032",
       "name": "Medicine",
       "age": 3,
       "color": "yellow",
-      "icons": {
-        "topLeft": "crown",
-        "bottomLeft": "leaf",
-        "bottomCenter": "leaf"
+      "slots": {
+        "topLeft": "[crown]",
+        "bottomLeft": "[leaf]",
+        "bottomCenter": "[leaf]"
       },
       "dogma": {
-        "iconType": "leaf",
+        "iconType": "[leaf]",
         "effects": [
           {
             "type": "demand",
@@ -823,17 +823,17 @@
       }
     },
     {
-      "id": "base_optics",
+      "id": "033",
       "name": "Optics",
       "age": 3,
       "color": "red",
-      "icons": {
-        "topLeft": "crown",
-        "bottomLeft": "crown",
-        "bottomCenter": "crown"
+      "slots": {
+        "topLeft": "[crown]",
+        "bottomLeft": "[crown]",
+        "bottomCenter": "[crown]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "non_demand",
@@ -846,17 +846,17 @@
       }
     },
     {
-      "id": "base_paper",
+      "id": "034",
       "name": "Paper",
       "age": 3,
       "color": "green",
-      "icons": {
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "lightbulb",
-        "bottomRight": "crown"
+      "slots": {
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[lightbulb]",
+        "bottomRight": "[crown]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -876,17 +876,17 @@
       }
     },
     {
-      "id": "base_translation",
+      "id": "035",
       "name": "Translation",
       "age": 3,
       "color": "blue",
-      "icons": {
-        "bottomLeft": "crown",
-        "bottomCenter": "crown",
-        "bottomRight": "crown"
+      "slots": {
+        "bottomLeft": "[crown]",
+        "bottomCenter": "[crown]",
+        "bottomRight": "[crown]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "non_demand",
@@ -906,17 +906,17 @@
       }
     },
     {
-      "id": "base_anatomy",
+      "id": "036",
       "name": "Anatomy",
       "age": 4,
       "color": "yellow",
-      "icons": {
-        "topLeft": "leaf",
-        "bottomLeft": "leaf",
-        "bottomCenter": "leaf"
+      "slots": {
+        "topLeft": "[leaf]",
+        "bottomLeft": "[leaf]",
+        "bottomCenter": "[leaf]"
       },
       "dogma": {
-        "iconType": "leaf",
+        "iconType": "[leaf]",
         "effects": [
           {
             "type": "demand",
@@ -929,17 +929,17 @@
       }
     },
     {
-      "id": "base_colonialism",
+      "id": "037",
       "name": "Colonialism",
       "age": 4,
       "color": "red",
-      "icons": {
-        "bottomLeft": "factory",
-        "bottomCenter": "lightbulb",
-        "bottomRight": "factory"
+      "slots": {
+        "bottomLeft": "[factory]",
+        "bottomCenter": "[lightbulb]",
+        "bottomRight": "[factory]"
       },
       "dogma": {
-        "iconType": "factory",
+        "iconType": "[factory]",
         "effects": [
           {
             "type": "non_demand",
@@ -952,17 +952,17 @@
       }
     },
     {
-      "id": "base_enterprise",
+      "id": "038",
       "name": "Enterprise",
       "age": 4,
       "color": "purple",
-      "icons": {
-        "bottomLeft": "crown",
-        "bottomCenter": "crown",
-        "bottomRight": "crown"
+      "slots": {
+        "bottomLeft": "[crown]",
+        "bottomCenter": "[crown]",
+        "bottomRight": "[crown]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "demand",
@@ -982,17 +982,17 @@
       }
     },
     {
-      "id": "base_experimentation",
+      "id": "039",
       "name": "Experimentation",
       "age": 4,
       "color": "blue",
-      "icons": {
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "lightbulb",
-        "bottomRight": "lightbulb"
+      "slots": {
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[lightbulb]",
+        "bottomRight": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -1005,17 +1005,17 @@
       }
     },
     {
-      "id": "base_gunpowder",
+      "id": "040",
       "name": "Gunpowder",
       "age": 4,
       "color": "red",
-      "icons": {
-        "bottomLeft": "factory",
-        "bottomCenter": "crown",
-        "bottomRight": "factory"
+      "slots": {
+        "bottomLeft": "[factory]",
+        "bottomCenter": "[crown]",
+        "bottomRight": "[factory]"
       },
       "dogma": {
-        "iconType": "factory",
+        "iconType": "[factory]",
         "effects": [
           {
             "type": "demand",
@@ -1035,17 +1035,17 @@
       }
     },
     {
-      "id": "base_invention",
+      "id": "041",
       "name": "Invention",
       "age": 4,
       "color": "green",
-      "icons": {
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "lightbulb",
-        "bottomRight": "factory"
+      "slots": {
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[lightbulb]",
+        "bottomRight": "[factory]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -1065,17 +1065,17 @@
       }
     },
     {
-      "id": "base_navigation",
+      "id": "042",
       "name": "Navigation",
       "age": 4,
       "color": "green",
-      "icons": {
-        "bottomLeft": "crown",
-        "bottomCenter": "crown",
-        "bottomRight": "crown"
+      "slots": {
+        "bottomLeft": "[crown]",
+        "bottomCenter": "[crown]",
+        "bottomRight": "[crown]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "demand",
@@ -1088,17 +1088,17 @@
       }
     },
     {
-      "id": "base_perspective",
+      "id": "043",
       "name": "Perspective",
       "age": 4,
       "color": "yellow",
-      "icons": {
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "lightbulb",
-        "bottomRight": "leaf"
+      "slots": {
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[lightbulb]",
+        "bottomRight": "[leaf]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -1111,17 +1111,17 @@
       }
     },
     {
-      "id": "base_printing_press",
+      "id": "044",
       "name": "Printing Press",
       "age": 4,
       "color": "blue",
-      "icons": {
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "lightbulb",
-        "bottomRight": "crown"
+      "slots": {
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[lightbulb]",
+        "bottomRight": "[crown]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -1141,17 +1141,17 @@
       }
     },
     {
-      "id": "base_reformation",
+      "id": "045",
       "name": "Reformation",
       "age": 4,
       "color": "purple",
-      "icons": {
-        "topLeft": "leaf",
-        "bottomLeft": "leaf",
-        "bottomRight": "leaf"
+      "slots": {
+        "topLeft": "[leaf]",
+        "bottomLeft": "[leaf]",
+        "bottomRight": "[leaf]"
       },
       "dogma": {
-        "iconType": "leaf",
+        "iconType": "[leaf]",
         "effects": [
           {
             "type": "non_demand",
@@ -1171,38 +1171,17 @@
       }
     },
     {
-      "id": "base_steam_engine",
-      "name": "Steam Engine",
-      "age": 5,
-      "color": "red",
-      "icons": {
-        "topLeft": "factory"
-      },
-      "dogma": {
-        "iconType": "factory",
-        "effects": [
-          {
-            "type": "drawAndScore",
-            "text": "Draw and score a [5] card for each factory on your board.",
-            "actions": [
-              "drawAndScore"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "base_astronomy",
+      "id": "046",
       "name": "Astronomy",
       "age": 5,
       "color": "purple",
-      "icons": {
-        "topLeft": "crown",
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "lightbulb"
+      "slots": {
+        "topLeft": "[crown]",
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -1222,17 +1201,17 @@
       }
     },
     {
-      "id": "base_banking",
+      "id": "047",
       "name": "Banking",
       "age": 5,
       "color": "green",
-      "icons": {
-        "topLeft": "factory",
-        "bottomLeft": "crown",
-        "bottomRight": "crown"
+      "slots": {
+        "topLeft": "[factory]",
+        "bottomLeft": "[crown]",
+        "bottomRight": "[crown]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "demand",
@@ -1252,17 +1231,17 @@
       }
     },
     {
-      "id": "base_chemistry",
+      "id": "048",
       "name": "Chemistry",
       "age": 5,
       "color": "blue",
-      "icons": {
-        "topLeft": "factory",
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "factory"
+      "slots": {
+        "topLeft": "[factory]",
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[factory]"
       },
       "dogma": {
-        "iconType": "factory",
+        "iconType": "[factory]",
         "effects": [
           {
             "type": "non_demand",
@@ -1282,17 +1261,17 @@
       }
     },
     {
-      "id": "base_coal",
+      "id": "049",
       "name": "Coal",
       "age": 5,
       "color": "red",
-      "icons": {
-        "topLeft": "factory",
-        "bottomLeft": "factory",
-        "bottomCenter": "factory"
+      "slots": {
+        "topLeft": "[factory]",
+        "bottomLeft": "[factory]",
+        "bottomCenter": "[factory]"
       },
       "dogma": {
-        "iconType": "factory",
+        "iconType": "[factory]",
         "effects": [
           {
             "type": "non_demand",
@@ -1319,17 +1298,17 @@
       }
     },
     {
-      "id": "base_measurement",
+      "id": "050",
       "name": "Measurement",
       "age": 5,
       "color": "green",
-      "icons": {
-        "topLeft": "lightbulb",
-        "bottomLeft": "leaf",
-        "bottomCenter": "lightbulb"
+      "slots": {
+        "topLeft": "[lightbulb]",
+        "bottomLeft": "[leaf]",
+        "bottomCenter": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -1342,17 +1321,17 @@
       }
     },
     {
-      "id": "base_physics",
+      "id": "051",
       "name": "Physics",
       "age": 5,
       "color": "blue",
-      "icons": {
-        "topLeft": "factory",
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "lightbulb"
+      "slots": {
+        "topLeft": "[factory]",
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -1365,17 +1344,17 @@
       }
     },
     {
-      "id": "base_societies",
+      "id": "052",
       "name": "Societies",
       "age": 5,
       "color": "purple",
-      "icons": {
-        "topLeft": "crown",
-        "bottomCenter": "lightbulb",
-        "bottomRight": "crown"
+      "slots": {
+        "topLeft": "[crown]",
+        "bottomCenter": "[lightbulb]",
+        "bottomRight": "[crown]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "demand",
@@ -1388,17 +1367,17 @@
       }
     },
     {
-      "id": "base_statistics",
+      "id": "053",
       "name": "Statistics",
       "age": 5,
       "color": "yellow",
-      "icons": {
-        "topLeft": "leaf",
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "leaf"
+      "slots": {
+        "topLeft": "[leaf]",
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[leaf]"
       },
       "dogma": {
-        "iconType": "leaf",
+        "iconType": "[leaf]",
         "effects": [
           {
             "type": "demand",
@@ -1418,17 +1397,17 @@
       }
     },
     {
-      "id": "base_steam_engine",
+      "id": "054",
       "name": "Steam Engine",
       "age": 5,
       "color": "yellow",
-      "icons": {
-        "bottomLeft": "factory",
-        "bottomCenter": "crown",
-        "bottomRight": "factory"
+      "slots": {
+        "bottomLeft": "[factory]",
+        "bottomCenter": "[crown]",
+        "bottomRight": "[factory]"
       },
       "dogma": {
-        "iconType": "factory",
+        "iconType": "[factory]",
         "effects": [
           {
             "type": "non_demand",
@@ -1441,17 +1420,17 @@
       }
     },
     {
-      "id": "base_the_pirate_code",
+      "id": "055",
       "name": "The Pirate Code",
       "age": 5,
       "color": "red",
-      "icons": {
-        "topLeft": "crown",
-        "bottomLeft": "factory",
-        "bottomCenter": "crown"
+      "slots": {
+        "topLeft": "[crown]",
+        "bottomLeft": "[factory]",
+        "bottomCenter": "[crown]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "demand",
@@ -1471,17 +1450,17 @@
       }
     },
     {
-      "id": "base_atomic_theory",
+      "id": "056",
       "name": "Atomic Theory",
       "age": 6,
       "color": "blue",
-      "icons": {
-        "topLeft": "lightbulb",
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "lightbulb"
+      "slots": {
+        "topLeft": "[lightbulb]",
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -1501,17 +1480,17 @@
       }
     },
     {
-      "id": "base_canning",
+      "id": "057",
       "name": "Canning",
       "age": 6,
       "color": "yellow",
-      "icons": {
-        "bottomLeft": "factory",
-        "bottomCenter": "leaf",
-        "bottomRight": "factory"
+      "slots": {
+        "bottomLeft": "[factory]",
+        "bottomCenter": "[leaf]",
+        "bottomRight": "[factory]"
       },
       "dogma": {
-        "iconType": "factory",
+        "iconType": "[factory]",
         "effects": [
           {
             "type": "non_demand",
@@ -1531,17 +1510,17 @@
       }
     },
     {
-      "id": "base_classification",
+      "id": "058",
       "name": "Classification",
       "age": 6,
       "color": "green",
-      "icons": {
-        "topLeft": "lightbulb",
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "lightbulb"
+      "slots": {
+        "topLeft": "[lightbulb]",
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -1554,17 +1533,17 @@
       }
     },
     {
-      "id": "base_democracy",
+      "id": "059",
       "name": "Democracy",
       "age": 6,
       "color": "purple",
-      "icons": {
-        "topLeft": "crown",
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "lightbulb"
+      "slots": {
+        "topLeft": "[crown]",
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -1577,17 +1556,17 @@
       }
     },
     {
-      "id": "base_emancipation",
+      "id": "060",
       "name": "Emancipation",
       "age": 6,
       "color": "purple",
-      "icons": {
-        "topLeft": "factory",
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "factory"
+      "slots": {
+        "topLeft": "[factory]",
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[factory]"
       },
       "dogma": {
-        "iconType": "factory",
+        "iconType": "[factory]",
         "effects": [
           {
             "type": "demand",
@@ -1607,17 +1586,17 @@
       }
     },
     {
-      "id": "base_encyclopedia",
+      "id": "061",
       "name": "Encyclopedia",
       "age": 6,
       "color": "blue",
-      "icons": {
-        "bottomLeft": "crown",
-        "bottomCenter": "crown",
-        "bottomRight": "crown"
+      "slots": {
+        "bottomLeft": "[crown]",
+        "bottomCenter": "[crown]",
+        "bottomRight": "[crown]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "non_demand",
@@ -1630,17 +1609,17 @@
       }
     },
     {
-      "id": "base_industrialization",
+      "id": "062",
       "name": "Industrialization",
       "age": 6,
       "color": "red",
-      "icons": {
-        "topLeft": "crown",
-        "bottomLeft": "factory",
-        "bottomCenter": "factory"
+      "slots": {
+        "topLeft": "[crown]",
+        "bottomLeft": "[factory]",
+        "bottomCenter": "[factory]"
       },
       "dogma": {
-        "iconType": "factory",
+        "iconType": "[factory]",
         "effects": [
           {
             "type": "non_demand",
@@ -1660,17 +1639,17 @@
       }
     },
     {
-      "id": "base_machine_tools",
+      "id": "063",
       "name": "Machine Tools",
       "age": 6,
       "color": "red",
-      "icons": {
-        "topLeft": "factory",
-        "bottomLeft": "factory",
-        "bottomRight": "factory"
+      "slots": {
+        "topLeft": "[factory]",
+        "bottomLeft": "[factory]",
+        "bottomRight": "[factory]"
       },
       "dogma": {
-        "iconType": "factory",
+        "iconType": "[factory]",
         "effects": [
           {
             "type": "non_demand",
@@ -1683,17 +1662,17 @@
       }
     },
     {
-      "id": "base_metric_system",
+      "id": "064",
       "name": "Metric System",
       "age": 6,
       "color": "green",
-      "icons": {
-        "bottomLeft": "factory",
-        "bottomCenter": "crown",
-        "bottomRight": "crown"
+      "slots": {
+        "bottomLeft": "[factory]",
+        "bottomCenter": "[crown]",
+        "bottomRight": "[crown]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "non_demand",
@@ -1713,17 +1692,17 @@
       }
     },
     {
-      "id": "base_vaccination",
+      "id": "065",
       "name": "Vaccination",
       "age": 6,
       "color": "yellow",
-      "icons": {
-        "topLeft": "leaf",
-        "bottomLeft": "factory",
-        "bottomCenter": "leaf"
+      "slots": {
+        "topLeft": "[leaf]",
+        "bottomLeft": "[factory]",
+        "bottomCenter": "[leaf]"
       },
       "dogma": {
-        "iconType": "leaf",
+        "iconType": "[leaf]",
         "effects": [
           {
             "type": "demand",
@@ -1743,17 +1722,17 @@
       }
     },
     {
-      "id": "base_bicycle",
+      "id": "066",
       "name": "Bicycle",
       "age": 7,
       "color": "green",
-      "icons": {
-        "topLeft": "crown",
-        "bottomLeft": "crown",
-        "bottomCenter": "clock"
+      "slots": {
+        "topLeft": "[crown]",
+        "bottomLeft": "[crown]",
+        "bottomCenter": "[clock]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "non_demand",
@@ -1766,17 +1745,17 @@
       }
     },
     {
-      "id": "base_combustion",
+      "id": "067",
       "name": "Combustion",
       "age": 7,
       "color": "red",
-      "icons": {
-        "topLeft": "crown",
-        "bottomLeft": "crown",
-        "bottomCenter": "factory"
+      "slots": {
+        "topLeft": "[crown]",
+        "bottomLeft": "[crown]",
+        "bottomCenter": "[factory]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "demand",
@@ -1789,17 +1768,17 @@
       }
     },
     {
-      "id": "base_electricity",
+      "id": "068",
       "name": "Electricity",
       "age": 7,
       "color": "green",
-      "icons": {
-        "topLeft": "lightbulb",
-        "bottomLeft": "factory",
-        "bottomRight": "factory"
+      "slots": {
+        "topLeft": "[lightbulb]",
+        "bottomLeft": "[factory]",
+        "bottomRight": "[factory]"
       },
       "dogma": {
-        "iconType": "factory",
+        "iconType": "[factory]",
         "effects": [
           {
             "type": "non_demand",
@@ -1812,17 +1791,17 @@
       }
     },
     {
-      "id": "base_evolution",
+      "id": "069",
       "name": "Evolution",
       "age": 7,
       "color": "blue",
-      "icons": {
-        "topLeft": "lightbulb",
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "lightbulb"
+      "slots": {
+        "topLeft": "[lightbulb]",
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -1835,17 +1814,17 @@
       }
     },
     {
-      "id": "base_explosives",
+      "id": "070",
       "name": "Expolsives",
       "age": 7,
       "color": "red",
-      "icons": {
-        "bottomLeft": "factory",
-        "bottomCenter": "factory",
-        "bottomRight": "factory"
+      "slots": {
+        "bottomLeft": "[factory]",
+        "bottomCenter": "[factory]",
+        "bottomRight": "[factory]"
       },
       "dogma": {
-        "iconType": "factory",
+        "iconType": "[factory]",
         "effects": [
           {
             "type": "demand",
@@ -1858,17 +1837,17 @@
       }
     },
     {
-      "id": "base_lighting",
+      "id": "071",
       "name": "Lighting",
       "age": 7,
       "color": "purple",
-      "icons": {
-        "bottomLeft": "leaf",
-        "bottomCenter": "clock",
-        "bottomRight": "leaf"
+      "slots": {
+        "bottomLeft": "[leaf]",
+        "bottomCenter": "[clock]",
+        "bottomRight": "[leaf]"
       },
       "dogma": {
-        "iconType": "leaf",
+        "iconType": "[leaf]",
         "effects": [
           {
             "type": "non_demand",
@@ -1881,17 +1860,17 @@
       }
     },
     {
-      "id": "base_publications",
+      "id": "072",
       "name": "Publications",
       "age": 7,
       "color": "blue",
-      "icons": {
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "clock",
-        "bottomRight": "lightbulb"
+      "slots": {
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[clock]",
+        "bottomRight": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -1911,17 +1890,17 @@
       }
     },
     {
-      "id": "base_railroad",
+      "id": "073",
       "name": "Railroad",
       "age": 7,
       "color": "purple",
-      "icons": {
-        "topLeft": "clock",
-        "bottomLeft": "factory",
-        "bottomCenter": "clock"
+      "slots": {
+        "topLeft": "[clock]",
+        "bottomLeft": "[factory]",
+        "bottomCenter": "[clock]"
       },
       "dogma": {
-        "iconType": "clock",
+        "iconType": "[clock]",
         "effects": [
           {
             "type": "non_demand",
@@ -1941,17 +1920,17 @@
       }
     },
     {
-      "id": "base_refrigeration",
+      "id": "074",
       "name": "Refrigeration",
       "age": 7,
       "color": "yellow",
-      "icons": {
-        "bottomLeft": "leaf",
-        "bottomCenter": "leaf",
-        "bottomRight": "crown"
+      "slots": {
+        "bottomLeft": "[leaf]",
+        "bottomCenter": "[leaf]",
+        "bottomRight": "[crown]"
       },
       "dogma": {
-        "iconType": "leaf",
+        "iconType": "[leaf]",
         "effects": [
           {
             "type": "demand",
@@ -1971,17 +1950,17 @@
       }
     },
     {
-      "id": "base_sanitation",
+      "id": "075",
       "name": "Sanitation",
       "age": 7,
       "color": "yellow",
-      "icons": {
-        "topLeft": "leaf",
-        "bottomLeft": "leaf",
-        "bottomRight": "leaf"
+      "slots": {
+        "topLeft": "[leaf]",
+        "bottomLeft": "[leaf]",
+        "bottomRight": "[leaf]"
       },
       "dogma": {
-        "iconType": "leaf",
+        "iconType": "[leaf]",
         "effects": [
           {
             "type": "demand",
@@ -1994,17 +1973,17 @@
       }
     },
     {
-      "id": "base_antibiotics",
+      "id": "076",
       "name": "Antibiotics",
       "age": 8,
       "color": "yellow",
-      "icons": {
-        "topLeft": "leaf",
-        "bottomLeft": "leaf",
-        "bottomCenter": "leaf"
+      "slots": {
+        "topLeft": "[leaf]",
+        "bottomLeft": "[leaf]",
+        "bottomCenter": "[leaf]"
       },
       "dogma": {
-        "iconType": "leaf",
+        "iconType": "[leaf]",
         "effects": [
           {
             "type": "non_demand",
@@ -2017,17 +1996,17 @@
       }
     },
     {
-      "id": "base_corporations",
+      "id": "077",
       "name": "Corporations",
       "age": 8,
       "color": "green",
-      "icons": {
-        "bottomLeft": "factory",
-        "bottomCenter": "factory",
-        "bottomRight": "crown"
+      "slots": {
+        "bottomLeft": "[factory]",
+        "bottomCenter": "[factory]",
+        "bottomRight": "[crown]"
       },
       "dogma": {
-        "iconType": "factory",
+        "iconType": "[factory]",
         "effects": [
           {
             "type": "demand",
@@ -2047,17 +2026,17 @@
       }
     },
     {
-      "id": "base_empiricism",
+      "id": "078",
       "name": "Empiricism",
       "age": 8,
       "color": "purple",
-      "icons": {
-        "topLeft": "lightbulb",
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "lightbulb"
+      "slots": {
+        "topLeft": "[lightbulb]",
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -2077,17 +2056,17 @@
       }
     },
     {
-      "id": "base_flight",
+      "id": "079",
       "name": "Flight",
       "age": 8,
       "color": "red",
-      "icons": {
-        "topLeft": "crown",
-        "bottomCenter": "clock",
-        "bottomRight": "crown"
+      "slots": {
+        "topLeft": "[crown]",
+        "bottomCenter": "[clock]",
+        "bottomRight": "[crown]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "non_demand",
@@ -2107,17 +2086,17 @@
       }
     },
     {
-      "id": "base_mass_media",
+      "id": "080",
       "name": "Mass Media",
       "age": 8,
       "color": "green",
-      "icons": {
-        "topLeft": "lightbulb",
-        "bottomCenter": "clock",
-        "bottomRight": "lightbulb"
+      "slots": {
+        "topLeft": "[lightbulb]",
+        "bottomCenter": "[clock]",
+        "bottomRight": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -2137,17 +2116,17 @@
       }
     },
     {
-      "id": "base_mobility",
+      "id": "081",
       "name": "Mobility",
       "age": 8,
       "color": "red",
-      "icons": {
-        "bottomLeft": "factory",
-        "bottomCenter": "clock",
-        "bottomRight": "factory"
+      "slots": {
+        "bottomLeft": "[factory]",
+        "bottomCenter": "[clock]",
+        "bottomRight": "[factory]"
       },
       "dogma": {
-        "iconType": "factory",
+        "iconType": "[factory]",
         "effects": [
           {
             "type": "demand",
@@ -2160,17 +2139,17 @@
       }
     },
     {
-      "id": "base_quantum_theory",
+      "id": "082",
       "name": "Quantum Theory",
       "age": 8,
       "color": "blue",
-      "icons": {
-        "topLeft": "clock",
-        "bottomLeft": "clock",
-        "bottomCenter": "clock"
+      "slots": {
+        "topLeft": "[clock]",
+        "bottomLeft": "[clock]",
+        "bottomCenter": "[clock]"
       },
       "dogma": {
-        "iconType": "clock",
+        "iconType": "[clock]",
         "effects": [
           {
             "type": "non_demand",
@@ -2183,17 +2162,17 @@
       }
     },
     {
-      "id": "base_rocketry",
+      "id": "083",
       "name": "Rocketry",
       "age": 8,
       "color": "blue",
-      "icons": {
-        "topLeft": "clock",
-        "bottomLeft": "clock",
-        "bottomCenter": "clock"
+      "slots": {
+        "topLeft": "[clock]",
+        "bottomLeft": "[clock]",
+        "bottomCenter": "[clock]"
       },
       "dogma": {
-        "iconType": "clock",
+        "iconType": "[clock]",
         "effects": [
           {
             "type": "non_demand",
@@ -2206,17 +2185,17 @@
       }
     },
     {
-      "id": "base_skyscrapers",
+      "id": "084",
       "name": "Skyscrapers",
       "age": 8,
       "color": "yellow",
-      "icons": {
-        "bottomLeft": "factory",
-        "bottomCenter": "crown",
-        "bottomRight": "crown"
+      "slots": {
+        "bottomLeft": "[factory]",
+        "bottomCenter": "[crown]",
+        "bottomRight": "[crown]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "demand",
@@ -2229,17 +2208,17 @@
       }
     },
     {
-      "id": "base_socialism",
+      "id": "085",
       "name": "Socialism",
       "age": 8,
       "color": "purple",
-      "icons": {
-        "topLeft": "leaf",
-        "bottomLeft": "leaf",
-        "bottomCenter": "leaf"
+      "slots": {
+        "topLeft": "[leaf]",
+        "bottomLeft": "[leaf]",
+        "bottomCenter": "[leaf]"
       },
       "dogma": {
-        "iconType": "leaf",
+        "iconType": "[leaf]",
         "effects": [
           {
             "type": "non_demand",
@@ -2252,17 +2231,17 @@
       }
     },
     {
-      "id": "base_collaboration",
+      "id": "086",
       "name": "Collaboration",
       "age": 9,
       "color": "green",
-      "icons": {
-        "bottomLeft": "crown",
-        "bottomCenter": "clock",
-        "bottomRight": "crown"
+      "slots": {
+        "bottomLeft": "[crown]",
+        "bottomCenter": "[clock]",
+        "bottomRight": "[crown]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "demand",
@@ -2282,17 +2261,17 @@
       }
     },
     {
-      "id": "base_composities",
+      "id": "087",
       "name": "Composities",
       "age": 9,
       "color": "red",
-      "icons": {
-        "topLeft": "factory",
-        "bottomLeft": "factory",
-        "bottomRight": "factory"
+      "slots": {
+        "topLeft": "[factory]",
+        "bottomLeft": "[factory]",
+        "bottomRight": "[factory]"
       },
       "dogma": {
-        "iconType": "factory",
+        "iconType": "[factory]",
         "effects": [
           {
             "type": "demand",
@@ -2305,17 +2284,17 @@
       }
     },
     {
-      "id": "base_computers",
+      "id": "088",
       "name": "Computers",
       "age": 9,
       "color": "blue",
-      "icons": {
-        "topLeft": "clock",
-        "bottomCenter": "clock",
-        "bottomRight": "factory"
+      "slots": {
+        "topLeft": "[clock]",
+        "bottomCenter": "[clock]",
+        "bottomRight": "[factory]"
       },
       "dogma": {
-        "iconType": "clock",
+        "iconType": "[clock]",
         "effects": [
           {
             "type": "non_demand",
@@ -2335,17 +2314,17 @@
       }
     },
     {
-      "id": "base_ecology",
+      "id": "089",
       "name": "Ecology",
       "age": 9,
       "color": "yellow",
-      "icons": {
-        "topLeft": "leaf",
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "lightbulb"
+      "slots": {
+        "topLeft": "[leaf]",
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -2358,17 +2337,17 @@
       }
     },
     {
-      "id": "base_fission",
+      "id": "090",
       "name": "Fission",
       "age": 9,
       "color": "red",
-      "icons": {
-        "bottomLeft": "clock",
-        "bottomCenter": "clock",
-        "bottomRight": "clock"
+      "slots": {
+        "bottomLeft": "[clock]",
+        "bottomCenter": "[clock]",
+        "bottomRight": "[clock]"
       },
       "dogma": {
-        "iconType": "clock",
+        "iconType": "[clock]",
         "effects": [
           {
             "type": "demand",
@@ -2388,17 +2367,17 @@
       }
     },
     {
-      "id": "base_genetics",
+      "id": "091",
       "name": "Genetics",
       "age": 9,
       "color": "blue",
-      "icons": {
-        "topLeft": "lightbulb",
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "lightbulb"
+      "slots": {
+        "topLeft": "[lightbulb]",
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -2411,17 +2390,17 @@
       }
     },
     {
-      "id": "base_genetics",
+      "id": "092",
       "name": "Genetics",
       "age": 9,
       "color": "blue",
-      "icons": {
-        "topLeft": "lightbulb",
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "lightbulb"
+      "slots": {
+        "topLeft": "[lightbulb]",
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -2434,17 +2413,17 @@
       }
     },
     {
-      "id": "base_satellites",
+      "id": "093",
       "name": "Satellites",
       "age": 9,
       "color": "green",
-      "icons": {
-        "bottomLeft": "clock",
-        "bottomCenter": "clock",
-        "bottomRight": "clock"
+      "slots": {
+        "bottomLeft": "[clock]",
+        "bottomCenter": "[clock]",
+        "bottomRight": "[clock]"
       },
       "dogma": {
-        "iconType": "clock",
+        "iconType": "[clock]",
         "effects": [
           {
             "type": "non_demand",
@@ -2471,17 +2450,17 @@
       }
     },
     {
-      "id": "base_specialization",
+      "id": "094",
       "name": "Specialization",
       "age": 9,
       "color": "purple",
-      "icons": {
-        "bottomLeft": "factory",
-        "bottomCenter": "leaf",
-        "bottomRight": "factory"
+      "slots": {
+        "bottomLeft": "[factory]",
+        "bottomCenter": "[leaf]",
+        "bottomRight": "[factory]"
       },
       "dogma": {
-        "iconType": "factory",
+        "iconType": "[factory]",
         "effects": [
           {
             "type": "non_demand",
@@ -2501,17 +2480,17 @@
       }
     },
     {
-      "id": "base_suburbia",
+      "id": "095",
       "name": "Suburbia",
       "age": 9,
       "color": "yellow",
-      "icons": {
-        "bottomLeft": "crown",
-        "bottomCenter": "leaf",
-        "bottomRight": "leaf"
+      "slots": {
+        "bottomLeft": "[crown]",
+        "bottomCenter": "[leaf]",
+        "bottomRight": "[leaf]"
       },
       "dogma": {
-        "iconType": "leaf",
+        "iconType": "[leaf]",
         "effects": [
           {
             "type": "non_demand",
@@ -2524,17 +2503,17 @@
       }
     },
     {
-      "id": "base_ai",
+      "id": "096",
       "name": "A.I.",
       "age": 10,
       "color": "purple",
-      "icons": {
-        "topLeft": "lightbulb",
-        "bottomLeft": "lightbulb",
-        "bottomCenter": "clock"
+      "slots": {
+        "topLeft": "[lightbulb]",
+        "bottomLeft": "[lightbulb]",
+        "bottomCenter": "[clock]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -2554,17 +2533,17 @@
       }
     },
     {
-      "id": "base_bioengineering",
+      "id": "097",
       "name": "Bioengineering",
       "age": 10,
       "color": "blue",
-      "icons": {
-        "topLeft": "lightbulb",
-        "bottomLeft": "clock",
-        "bottomCenter": "clock"
+      "slots": {
+        "topLeft": "[lightbulb]",
+        "bottomLeft": "[clock]",
+        "bottomCenter": "[clock]"
       },
       "dogma": {
-        "iconType": "clock",
+        "iconType": "[clock]",
         "effects": [
           {
             "type": "non_demand",
@@ -2584,17 +2563,17 @@
       }
     },
     {
-      "id": "base_databases",
+      "id": "098",
       "name": "Databases",
       "age": 10,
       "color": "green",
-      "icons": {
-        "topLeft": "clock",
-        "bottomLeft": "clock",
-        "bottomCenter": "clock"
+      "slots": {
+        "topLeft": "[clock]",
+        "bottomLeft": "[clock]",
+        "bottomCenter": "[clock]"
       },
       "dogma": {
-        "iconType": "clock",
+        "iconType": "[clock]",
         "effects": [
           {
             "type": "demand",
@@ -2607,17 +2586,17 @@
       }
     },
     {
-      "id": "base_globalization",
+      "id": "099",
       "name": "Globalization",
       "age": 10,
       "color": "yellow",
-      "icons": {
-        "topLeft": "factory",
-        "bottomLeft": "factory",
-        "bottomCenter": "factory"
+      "slots": {
+        "topLeft": "[factory]",
+        "bottomLeft": "[factory]",
+        "bottomCenter": "[factory]"
       },
       "dogma": {
-        "iconType": "factory",
+        "iconType": "[factory]",
         "effects": [
           {
             "type": "demand",
@@ -2637,17 +2616,17 @@
       }
     },
     {
-      "id": "base_miniaturization",
+      "id": "100",
       "name": "Miniaturization",
       "age": 10,
       "color": "red",
-      "icons": {
-        "topLeft": "lightbulb",
-        "bottomLeft": "clock",
-        "bottomCenter": "lightbulb"
+      "slots": {
+        "topLeft": "[lightbulb]",
+        "bottomLeft": "[clock]",
+        "bottomCenter": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "lightbulb",
+        "iconType": "[lightbulb]",
         "effects": [
           {
             "type": "non_demand",
@@ -2660,17 +2639,17 @@
       }
     },
     {
-      "id": "base_robotics",
+      "id": "101",
       "name": "Robotics",
       "age": 10,
       "color": "red",
-      "icons": {
-        "topLeft": "factory",
-        "bottomLeft": "clock",
-        "bottomCenter": "factory"
+      "slots": {
+        "topLeft": "[factory]",
+        "bottomLeft": "[clock]",
+        "bottomCenter": "[factory]"
       },
       "dogma": {
-        "iconType": "factory",
+        "iconType": "[factory]",
         "effects": [
           {
             "type": "non_demand",
@@ -2683,17 +2662,17 @@
       }
     },
     {
-      "id": "base_self_service",
+      "id": "102",
       "name": "Self Service",
       "age": 10,
       "color": "green",
-      "icons": {
-        "bottomLeft": "crown",
-        "bottomCenter": "crown",
-        "bottomRight": "crown"
+      "slots": {
+        "bottomLeft": "[crown]",
+        "bottomCenter": "[crown]",
+        "bottomRight": "[crown]"
       },
       "dogma": {
-        "iconType": "crown",
+        "iconType": "[crown]",
         "effects": [
           {
             "type": "non_demand",
@@ -2713,17 +2692,17 @@
       }
     },
     {
-      "id": "base_software",
+      "id": "103",
       "name": "Software",
       "age": 10,
       "color": "blue",
-      "icons": {
-        "topLeft": "clock",
-        "bottomLeft": "clock",
-        "bottomCenter": "clock"
+      "slots": {
+        "topLeft": "[clock]",
+        "bottomLeft": "[clock]",
+        "bottomCenter": "[clock]"
       },
       "dogma": {
-        "iconType": "clock",
+        "iconType": "[clock]",
         "effects": [
           {
             "type": "non_demand",
@@ -2743,17 +2722,17 @@
       }
     },
     {
-      "id": "base_stem_cells",
+      "id": "104",
       "name": "Stem Cells",
       "age": 10,
       "color": "yellow",
-      "icons": {
-        "bottomLeft": "leaf",
-        "bottomCenter": "leaf",
-        "bottomRight": "leaf"
+      "slots": {
+        "bottomLeft": "[leaf]",
+        "bottomCenter": "[leaf]",
+        "bottomRight": "[leaf]"
       },
       "dogma": {
-        "iconType": "leaf",
+        "iconType": "[leaf]",
         "effects": [
           {
             "type": "non_demand",
@@ -2766,17 +2745,17 @@
       }
     },
     {
-      "id": "base_internet",
+      "id": "105",
       "name": "The Internet",
       "age": 10,
       "color": "purple",
-      "icons": {
-        "bottomLeft": "clock",
-        "bottomCenter": "clock",
-        "bottomRight": "lightbulb"
+      "slots": {
+        "bottomLeft": "[clock]",
+        "bottomCenter": "[clock]",
+        "bottomRight": "[lightbulb]"
       },
       "dogma": {
-        "iconType": "clock",
+        "iconType": "[clock]",
         "effects": [
           {
             "type": "non_demand",

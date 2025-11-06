@@ -1,7 +1,4 @@
-/**
- * Core enums for the Innovation game
- */
-
+// Core enums for the Innovation game
 export enum GameStatus {
   LOBBY,
   STARTED,

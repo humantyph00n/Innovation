@@ -1,5 +1,4 @@
 import { GameState } from "./GameState";
-import { PlayerState } from "./PlayerState";
 import { Card } from "./Card";
 
 export class RulesEffect {
@@ -12,23 +11,23 @@ export class RulesEffect {
 }
 
 export class DrawCardEffect extends RulesEffect {
-    private Player: PlayerState;
+    private PlayerID: number;
 
-    constructor(data: { gameState, player }) {
+    constructor(data: { gameState, playerID }) {
         super( data.gameState );
-        this.Player = data.player;
+        this.PlayerID = data.playerID;
     }
 
     public OnActivate () { this.State.drawCard(); }
 }
 
 export class MeldCardEffect extends RulesEffect {
-    private Player: PlayerState;
+    private PlayerID: number;
     private Card: Card;
 
-    constructor(data: { gameState, player, card }) {
+    constructor(data: { gameState, playerID, card }) {
         super( data.gameState );
-        this.Player = data.player;
+        this.PlayerID = data.playerID;
         this.Card = data.card;
     }
 
@@ -36,12 +35,12 @@ export class MeldCardEffect extends RulesEffect {
 }
 
 export class DogmaCardEffect extends RulesEffect {
-    private Player: PlayerState;
+    private PlayerID: number;
     private Card: Card;
 
-    constructor(data: { gameState, player, card }) {
+    constructor(data: { gameState, playerID, card }) {
         super( data.gameState );
-        this.Player = data.player;
+        this.PlayerID = data.playerID;
         this.Card = data.card;
     }
 
@@ -49,12 +48,12 @@ export class DogmaCardEffect extends RulesEffect {
 }
 
 export class AchieveCardEffect extends RulesEffect {
-    private Player: PlayerState;
+    private PlayerID: number;
     private Card: Card;
 
-    constructor(data: { gameState, player, card }) {
+    constructor(data: { gameState, playerID, card }) {
         super( data.gameState );
-        this.Player = data.player;
+        this.PlayerID = data.playerID;
         this.Card = data.card;
     }
 

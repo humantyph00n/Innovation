@@ -1,9 +1,7 @@
 import { Card } from './Card';
 import { CardColor, SplayDirection, IconType } from '../types/enums';
 
-/**
- * Represents a stack of cards of the same color in a player's tableau
- */
+// Represents a stack of cards of a single color in a player's tableau
 export class Stack {
   public readonly color: CardColor;
   public cards: Card[];
@@ -15,9 +13,7 @@ export class Stack {
     this.splayDirection = SplayDirection.NONE;
   }
 
-  /**
-   * Get all cards in the stack (bottom to top)
-   */
+  // Get all cards in the stack (bottom to top)
   public getCards(): Card[] {
     return [...this.cards];
   }
@@ -58,8 +54,8 @@ export class Stack {
    * Add a card to the top of the stack (meld)
    */
   public meld(card: Card): void {
-    if (card.color !== this.color) {
-      throw new Error(`Cannot meld ${card.color} card to ${this.color} stack`);
+    if (card.cColor !== this.color) {
+      throw new Error(`Cannot meld ${card.cColor} card to ${this.color} stack`);
     }
     this.cards.push(card);
   }
@@ -68,8 +64,8 @@ export class Stack {
    * Add a card to the bottom of the stack (tuck)
    */
   public tuck(card: Card): void {
-    if (card.color !== this.color) {
-      throw new Error(`Cannot tuck ${card.color} card to ${this.color} stack`);
+    if (card.cColor !== this.color) {
+      throw new Error(`Cannot tuck ${card.cColor} card to ${this.color} stack`);
     }
     this.cards.unshift(card);
   }
@@ -101,8 +97,8 @@ export class Stack {
   /**
    * Remove a specific card from the stack
    */
-  public removeCard(cardId: string): Card | null {
-    const index = this.cards.findIndex(c => c.id === cardId);
+  public removeCard(cardId: number): Card | null {
+    const index = this.cards.findIndex(c => c.cID === cardId);
     if (index === -1) return null;
     
     const [card] = this.cards.splice(index, 1);
@@ -132,7 +128,7 @@ export class Stack {
    */
   public getHighestAge(): number {
     if (this.cards.length === 0) return 0;
-    return Math.max(...this.cards.map(c => c.age));
+    return Math.max(...this.cards.map(c => c.cAge));
   }
 
   /**
@@ -162,20 +158,20 @@ export class Stack {
       switch (this.splayDirection) {
         case SplayDirection.LEFT:
           // Reveals bottom right icon only
-          if (card.icons.bottomRight === iconType) count++;
+          if (card.cSlots.bottomRight === iconType) count++;
           break;
           
         case SplayDirection.RIGHT:
           // Reveals top left and bottom left icons
-          if (card.icons.topLeft === iconType) count++;
-          if (card.icons.bottomLeft === iconType) count++;
+          if (card.cSlots.topLeft === iconType) count++;
+          if (card.cSlots.bottomLeft === iconType) count++;
           break;
           
         case SplayDirection.UP:
           // Reveals all bottom row icons
-          if (card.icons.bottomLeft === iconType) count++;
-          if (card.icons.bottomCenter === iconType) count++;
-          if (card.icons.bottomRight === iconType) count++;
+          if (card.cSlots.bottomLeft === iconType) count++;
+          if (card.cSlots.bottomCenter === iconType) count++;
+          if (card.cSlots.bottomRight === iconType) count++;
           break;
       }
     }
@@ -210,7 +206,7 @@ export class Stack {
   public toJSON(): Record<string, any> {
     return {
       color: this.color,
-      cards: this.cards.map(c => c.id),
+      cards: this.cards.map(c => c.cID),
       splay: this.getSplayDirection()
     };
   }

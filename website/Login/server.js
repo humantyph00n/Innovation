@@ -1,13 +1,21 @@
 
+// Importing Node JS libraries
 const express = require('express');
-const mongoose = require('mongoose');
 const session = require('express-session');
+const mongoose = require('mongoose');
 const MongoStore = require('connect-mongo');
 const bcrypt = require('bcryptjs');
 const path = require('path');
-const { type } = require('os');
+//const { type } = require('os');
 require('dotenv').config();
 
+// Import CardDatabase singleton
+const { CardDatabase } = require('../../src/models/CardDatabase');
+
+// Import CardSet enumeration from enums
+const { CardSet } = require('../../src/types/enums');
+
+// Create the server and get the port number from .env
 const app = express();
 const PORT = process.env.PORT || 30128;
 
@@ -102,6 +110,10 @@ const isAuthenticated = (req, res, next) => {
         res.status(401).json({ error: 'Please login to access this resource' });
     }
 };
+
+// Initialize CardDatabase singleton then load the cardsets
+const cardDatabase = CardDatabase.getInstance();
+cardDatabase.loadFromFile( CardSet.BASE, '../../src/base,json');
 
 // Routes
 app.get('/', (req, res) => {

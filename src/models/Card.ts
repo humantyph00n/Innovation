@@ -1,20 +1,7 @@
+
 import { CardColor, IconType, CardSet, DogmaEffectType } from '../types/enums';
 
-/**
- * Represents the icon positions on a card
- */
-export interface CardIcons {
-  topLeft?: IconType;      // Row 1 left - visible when splayed right
-  topCenter?: IconType;  // Row 1 center - visible when top card
-  topRight?: IconType;   // Row 1 right - visible when splayed left or top card
-  bottomLeft?: IconType;    // Row 2 left - visible when splayed right or up
-  bottomCenter?: IconType;  // Row 2 center - visible when splayed up
-  bottomRight?: IconType;   // Row 2 right - visible when splayed left or up
-}
-
-/**
- * Represents a single effect within a Dogma
- */
+// Represents a single effect within a Dogma
 export interface DogmaEffect {
   type: DogmaEffectType;
   text: string;
@@ -22,42 +9,107 @@ export interface DogmaEffect {
   conditions?: Record<string, any>;  // Conditions for the effect
 }
 
-/**
- * Represents the complete Dogma of a card
- */
+// Represents the complete Dogma of a card
 export interface Dogma {
-  iconType: IconType;  // The icon type that triggers sharing/immunity
+  iconType: IconType;  // The icon type that determines sharing/immunity
   effects: DogmaEffect[];
 }
 
 /**
  * Represents a card in the Innovation game
+ * 
+ * The cSlots Map contains the card's slot positions as keys:
+ * - topLeft, topCenter, topRight, bottomLeft, bottomCenter, bottomRight
+ * 
+ * Values can be:
+ * - Icon names in square brackets: "[castle]", "[crown]", etc.
+ * - Integer values as strings: "1", "2", etc.
+ * - Dogma effect descriptions as strings
+ * - null/undefined for empty slots
  */
 export class Card {
-  public readonly id: string;
-  public readonly set: CardSet;
-  public readonly name: string;
-  public readonly age: number;
-  public readonly color: CardColor;
-  public readonly icons: CardIcons;
-  public readonly dogma: Dogma;
+  public readonly cID: number;
+  public readonly cSet: CardSet;
+  public readonly cName: string;
+  public readonly cAge: number;
+  public readonly cColor: CardColor;
+  public readonly cSlots: Map<string, string>;
+  public readonly cDogma?: Dogma;
 
   constructor(data: {
-    id: string;
+    id: number;
     set: CardSet;
     name: string;
     age: number;
     color: CardColor;
-    icons: CardIcons;
-    dogma: Dogma;
+    slots: Map<string, string>;
+    dogma?: Dogma;
   }) {
-    this.id = data.id;
-    this.set = data.set;
-    this.name = data.name;
-    this.age = data.age;
-    this.color = data.color;
-    this.icons = data.icons;
-    this.dogma = data.dogma;
+    this.cID = data.id;
+    this.cSet = data.set;
+    this.cName = data.name;
+    this.cAge = data.age;
+    this.cColor = data.color;
+    this.cSlots = data.slots;
+    this.cDogma = data.dogma;
+  }
+
+  // Create a Card instance from JSON data
+  public static fromJSON(json: any): Card {
+    // Convert slots object to Map if needed
+    let slotsMap: Map<string, string>;
+    if (json.slots instanceof Map) {
+      slotsMap = json.slots;
+    } else if (json.slots && typeof json.slots === 'object') {
+      slotsMap = new Map(Object.entries(json.slots));
+    } else {
+      slotsMap = new Map();
+    }
+
+    return new Card({
+      id: json.id,
+      set: json.set,
+      name: json.name,
+      age: json.age,
+      color: json.color,
+      slots: slotsMap,
+      dogma: json.dogma
+    });
+  }
+
+  /**
+   * Get the value of a specific slot
+   */
+  public getSlot(position: string): string | undefined {
+    return this.cSlots.get(position);
+  }
+
+  /**
+   * Get all non-empty slots on this card
+   */
+  public getAllSlots(): Map<string, string> {
+    const nonEmptySlots = new Map<string, string>();
+    this.cSlots.forEach((value, key) => {
+      if (value !== null && value !== undefined && value !== '') {
+        nonEmptySlots.set(key, value);
+      }
+    });
+    return nonEmptySlots;
+  }
+
+  /**
+   * Extract icon names from slot values (icons are in square brackets like "[castle]")
+   */
+  private extractIconFromSlot(slotValue: string): string | null {
+    const match = slotValue?.match(/^\[([^\]]+)\]$/);
+    return match ? match[1] : null;
+  }
+
+  /**
+   * Check if a slot value is a number
+   */
+  private isNumberSlot(slotValue: string): boolean {
+    return /^\d+$/.test(slotValue || '');
   }
 
   /**
@@ -65,13 +117,50 @@ export class Card {
    */
   public getIconTypes(): IconType[] {
     const types: IconType[] = [];
-    if (this.icons.topLeft) types.push(this.icons.topLeft);
-    if (this.icons.topCenter) types.push(this.icons.topCenter);
-    if (this.icons.topRight) types.push(this.icons.topRight);
-    if (this.icons.bottomLeft) types.push(this.icons.bottomLeft);
-    if (this.icons.bottomCenter) types.push(this.icons.bottomCenter);
-    if (this.icons.bottomRight) types.push(this.icons.bottomRight);
+    
+    this.cSlots.forEach((value) => {
+      const iconName = this.extractIconFromSlot(value);
+      if (iconName) {
+        // Convert string icon name to IconType enum if it exists
+        const iconType = IconType[iconName.toUpperCase() as keyof typeof IconType];
+        if (iconType !== undefined) {
+          types.push(iconType);
+        }
+      }
+    });
+    
     return types;
+  }
+
+  /**
+   * Get all numbers present on this card
+   */
+  public getNumbers(): number[] {
+    const numbers: number[] = [];
+    
+    this.cSlots.forEach((value) => {
+      if (this.isNumberSlot(value)) {
+        numbers.push(parseInt(value, 10));
+      }
+    });
+    
+    return numbers;
+  }
+
+  /**
+   * Get all dogma effect descriptions from slots
+   */
+  public getDogmaEffectDescriptions(): string[] {
+    const descriptions: string[] = [];
+    
+    this.cSlots.forEach((value) => {
+      // If it's not an icon and not a number, it's likely a dogma effect description
+      if (value && !this.extractIconFromSlot(value) && !this.isNumberSlot(value)) {
+        descriptions.push(value);
+      }
+    });
+    
+    return descriptions;
   }
 
   /**
@@ -99,43 +188,13 @@ export class Card {
    * Check if this is an expansion card
    */
   public isExpansionCard(): boolean {
-    return this.set !== CardSet.BASE;
+    return this.cSet !== CardSet.BASE;
   }
 
   /**
    * Get a display string for the card
    */
   public toString(): string {
-    return `${this.name} (Age ${this.age}, ${this.color})`;
-  }
-
-  /**
-   * Create a Card instance from JSON data
-   */
-  public static fromJSON(json: any): Card {
-    return new Card({
-      id: json.id,
-      set: json.set,
-      name: json.name,
-      age: json.age,
-      color: json.color,
-      icons: json.icons,
-      dogma: json.dogma
-    });
-  }
-
-  /**
-   * Convert the card to a JSON-serializable object
-   */
-  public toJSON(): Record<string, any> {
-    return {
-      id: this.id,
-      set: this.set,
-      name: this.name,
-      age: this.age,
-      color: this.color,
-      icons: this.icons,
-      dogma: this.dogma
-    };
+    return `${this.cName} (Age ${this.cAge}, ${this.cColor})`;
   }
 }

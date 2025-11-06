@@ -11,9 +11,6 @@ export class GameConfig {
         this.gcParley = data.parley;
     }
 
-    saveGameSettings() {}
-    loadGameSettings() {}
-
     GetNumberOfPlayers() {
         return this.gcNumberofPlayers;
     }

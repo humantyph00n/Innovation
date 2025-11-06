@@ -147,7 +147,7 @@ export class GameState {
         // Find or create the appropriate stack for the card's color
         let stackFound = false;
         for (const stack of this.gsStacks[index]) {
-            if (stack.color === cardToMeld.color) {
+            if (stack.color === cardToMeld.cColor) {
                 stack.meld(cardToMeld);
                 stackFound = true;
                 break;
@@ -156,13 +156,13 @@ export class GameState {
         
         // If no stack exists for this color, create a new one
         if (!stackFound) {
-            const newStack = new Stack(cardToMeld.color);
+            const newStack = new Stack(cardToMeld.cColor);
             newStack.meld(cardToMeld);
             this.gsStacks[index].push(newStack);
         }
         
         // Remove card from hand if it exists there
-        const handIndex = this.gsHands[index].findIndex(c => c.id === cardToMeld.id);
+        const handIndex = this.gsHands[index].findIndex(c => c.cID === cardToMeld.cID);
         if (handIndex !== -1) {
             this.gsHands[index].splice(handIndex, 1);
         }
@@ -176,10 +176,10 @@ export class GameState {
         const playerIndex = this.gsDecidingPlayer;
         
         // Add achievement to player's achievements array
-        if (this.gsAcheivements.has(cardToAchieve.age)) {
-            const achievementCard = this.gsAcheivements.get(cardToAchieve.age);
+        if (this.gsAcheivements.has(cardToAchieve.cAge)) {
+            const achievementCard = this.gsAcheivements.get(cardToAchieve.cAge);
             this.gsClaimedAchievements[playerIndex].push(achievementCard);
-            this.gsAcheivements.delete(cardToAchieve.age);
+            this.gsAcheivements.delete(cardToAchieve.cAge);
         }
     }
 
@@ -211,10 +211,10 @@ export class GameState {
         this.gsHands[playerIndex].push(card);
     }
 
-    removeFromPlayerHand(playerIndex: number, cardId: string): Card | null {
+    removeFromPlayerHand(playerIndex: number, cardID: number): Card | null {
         if (!this.gsHands[playerIndex]) return null;
         
-        const index = this.gsHands[playerIndex].findIndex(c => c.id === cardId);
+        const index = this.gsHands[playerIndex].findIndex(c => c.cID === cardID);
         if (index === -1) return null;
         
         const [card] = this.gsHands[playerIndex].splice(index, 1);
@@ -243,7 +243,7 @@ export class GameState {
 
     getPlayerTotalScore(playerIndex: number): number {
         if (!this.gsScorePiles[playerIndex]) return 0;
-        return this.gsScorePiles[playerIndex].reduce((sum, card) => sum + card.age, 0);
+        return this.gsScorePiles[playerIndex].reduce((sum, card) => sum + card.cAge, 0);
     }
 
     getPlayerAchievements(playerIndex: number): Card[] {
@@ -254,10 +254,10 @@ export class GameState {
         if (!this.gsClaimedAchievements[playerIndex]) {
             this.gsClaimedAchievements[playerIndex] = [];
         }
-        if (!this.gsClaimedAchievements[playerIndex].find(a => a.id === achievement.id)) {
+        if (!this.gsClaimedAchievements[playerIndex].find(a => a.cID === achievement.cID)) {
             this.gsClaimedAchievements[playerIndex].push(achievement);
             // Sort by age for regular achievements
-            this.gsClaimedAchievements[playerIndex].sort((a, b) => a.age - b.age);
+            this.gsClaimedAchievements[playerIndex].sort((a, b) => a.cAge - b.cAge);
         }
     }
 
