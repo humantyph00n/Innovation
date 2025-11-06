@@ -16,4 +16,8 @@ export class TimginEngine {
     CheckPoint() {
 
     }
+
+    FireTrigger() {
+        
+    }
 }

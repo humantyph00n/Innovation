@@ -6,7 +6,7 @@ import { CardColor, SplayDirection, IconType } from '../types/enums';
  */
 export class Stack {
   public readonly color: CardColor;
-  private cards: Card[];
+  public cards: Card[];
   private splayDirection: SplayDirection;
 
   constructor(color: CardColor) {
@@ -193,7 +193,8 @@ export class Stack {
       [IconType.LEAF]: 0,
       [IconType.LIGHTBULB]: 0,
       [IconType.FACTORY]: 0,
-      [IconType.CLOCK]: 0
+      [IconType.CLOCK]: 0,
+      [IconType.UNSEEN]: 0
     };
 
     for (const iconType of Object.values(IconType)) {

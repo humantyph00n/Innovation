@@ -15,12 +15,12 @@ export enum GameMode {
 }
 
 export enum CardSet {
-  BASE,
-  ECHOES,
-  FIGURES,
-  CITIES,
-  ARTIFACTS,
-  UNSEEN
+  BASE = 'base',
+  ECHOES = 'echoes',
+  FIGURES = 'figures',
+  CITIES = 'cities',
+  ARTIFACTS = 'artifacts',
+  UNSEEN = 'unseen'
 }
 
 export enum PlayerStatus {
