@@ -77,16 +77,12 @@ export class Card {
     });
   }
 
-  /**
-   * Get the value of a specific slot
-   */
+  // Get the value of a specific slot
   public getSlot(position: string): string | undefined {
     return this.cSlots.get(position);
   }
 
-  /**
-   * Get all non-empty slots on this card
-   */
+  // Get all non-empty slots on this card
   public getAllSlots(): Map<string, string> {
     const nonEmptySlots = new Map<string, string>();
     this.cSlots.forEach((value, key) => {
@@ -97,24 +93,18 @@ export class Card {
     return nonEmptySlots;
   }
 
-  /**
-   * Extract icon names from slot values (icons are in square brackets like "[castle]")
-   */
+  // Extract icon names from slot values (icons are in square brackets like "[castle]")
   private extractIconFromSlot(slotValue: string): string | null {
-    const match = slotValue?.match(/^\[([^\]]+)\]$/);
+    const match = slotValue?.match(/^\[([a-z]+)\]$/);
     return match ? match[1] : null;
   }
 
-  /**
-   * Check if a slot value is a number
-   */
+  // Check if a slot value is a number
   private isNumberSlot(slotValue: string): boolean {
     return /^\d+$/.test(slotValue || '');
   }
 
-  /**
-   * Get all icon types present on this card
-   */
+  // Get all icon types present on this card
   public getIconTypes(): IconType[] {
     const types: IconType[] = [];
     
@@ -132,9 +122,7 @@ export class Card {
     return types;
   }
 
-  /**
-   * Get all numbers present on this card
-   */
+  // Get all numbers present on this card
   public getNumbers(): number[] {
     const numbers: number[] = [];
     
@@ -147,9 +135,7 @@ export class Card {
     return numbers;
   }
 
-  /**
-   * Get all dogma effect descriptions from slots
-   */
+  // Get all dogma effect descriptions from slots
   public getDogmaEffectDescriptions(): string[] {
     const descriptions: string[] = [];
     
@@ -163,37 +149,27 @@ export class Card {
     return descriptions;
   }
 
-  /**
-   * Count total icons on this card
-   */
+  // Count total icons on this card
   public getTotalIconCount(): number {
     return this.getIconTypes().length;
   }
 
-  /**
-   * Count icons of a specific type on this card
-   */
+  // Count icons of a specific type on this card
   public countIconType(type: IconType): number {
     return this.getIconTypes().filter(icon => icon === type).length;
   }
 
-  /**
-   * Check if this card has a specific icon type
-   */
+  // Check if this card has a specific icon type
   public hasIconType(type: IconType): boolean {
     return this.getIconTypes().includes(type);
   }
 
-  /**
-   * Check if this is an expansion card
-   */
+  // Check if this is an expansion card
   public isExpansionCard(): boolean {
     return this.cSet !== CardSet.BASE;
   }
 
-  /**
-   * Get a display string for the card
-   */
+  // Get a display string for the card
   public toString(): string {
     return `${this.cName} (Age ${this.cAge}, ${this.cColor})`;
   }
