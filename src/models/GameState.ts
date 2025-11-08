@@ -21,7 +21,6 @@ export class GameState {
     // Player properties as arrays (previously in PlayerState)
     private gsUserIDs: number[];
     private gsUserNames: string[];
-    private gsStatuses: PlayerStatus[];
     private gsHands: Card[][];
     private gsStacks: Stack[][];
     private gsScorePiles: Card[][];
@@ -58,7 +57,6 @@ export class GameState {
         const playerCount = data.gameConfig.GetNumberOfPlayers();
         this.gsUserIDs = data.userIds;
         this.gsUserNames = data.usernames;
-        this.gsStatuses = [];
         this.gsHands = [];
         this.gsStacks = [];
         this.gsScorePiles = [];
@@ -71,7 +69,6 @@ export class GameState {
         
         // Initialize arrays for each player
         for (let i = 0; i < playerCount; i++) {
-            this.gsStatuses[i] = PlayerStatus.WAITING;
             this.gsHands[i] = [];
             this.gsStacks[i] = [];
             this.gsScorePiles[i] = [];
@@ -91,6 +88,7 @@ export class GameState {
     //     };
     // }
 
+    // Load ages from CardDatabase into gsAges structure
     LoadAgesFromDB() {
         const ageMap = new Map<number, Card[]>();
 
@@ -117,8 +115,9 @@ export class GameState {
         }
     }
     
-    ShuffleAge<T>(array: T[]): T[] {
-        const shuffled = [...array]; // Create a copy
+    // Shuffle cards within an age deck
+    ShuffleAge(array: Card[]): Card[] {
+        const shuffled: Card[] = [...array]; // Create a copy
         for (let i = shuffled.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
             [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
@@ -126,13 +125,13 @@ export class GameState {
         return shuffled;
     }
 
+    // Setup ages by loading from DB and shuffling
     SetupAges(): void {
         this.LoadAgesFromDB();
         this.gsAges.forEach((ageMap, expansion) => {
             ageMap.forEach((cards, age) => {
                 // Shuffle each age deck in place
-                const shuffled = this.ShuffleAge(cards);
-                ageMap.set(age, shuffled);
+                ageMap.set(age, this.ShuffleAge(cards));
             });
         });
     }
@@ -271,13 +270,12 @@ export class GameState {
     }
 
     // Get player info by index
-    getPlayerInfo(playerIndex: number): { userId: number; username: string; status: PlayerStatus } | null {
+    getPlayerInfo(playerIndex: number): { userId: number; username: string } | null {
         if (playerIndex < 0 || playerIndex >= this.gsConfig.GetNumberOfPlayers()) return null;
         
         return {
             userId: this.gsUserIDs[playerIndex],
-            username: this.gsUserNames[playerIndex],
-            status: this.gsStatuses[playerIndex]
+            username: this.gsUserNames[playerIndex]
         };
     }
 

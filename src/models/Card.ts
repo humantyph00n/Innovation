@@ -77,16 +77,12 @@ export class Card {
     });
   }
 
-  /**
-   * Get the value of a specific slot
-   */
+  // Get the value of a specific slot
   public getSlot(position: string): string | undefined {
     return this.cSlots.get(position);
   }
 
-  /**
-   * Get all non-empty slots on this card
-   */
+  // Get all non-empty slots on this card
   public getAllSlots(): Map<string, string> {
     const nonEmptySlots = new Map<string, string>();
     this.cSlots.forEach((value, key) => {
@@ -97,11 +93,10 @@ export class Card {
     return nonEmptySlots;
   }
 
-  /**
-   * Extract icon names from slot values (icons are in square brackets like "[castle]")
-   */
+  // Extract icon names from slot values (icons are in square brackets like "[castle]")
   private extractIconFromSlot(slotValue: string): string | null {
-    const match = slotValue?.match(/^\[([^\]]+)\]$/);
+    // Match exactly: '[' + one or more lowercase letters + ']'
+    const match = slotValue?.match(/^\[([a-z]+)\]$/);
     return match ? match[1] : null;
   }
 
