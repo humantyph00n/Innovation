@@ -18,7 +18,7 @@ export class DrawCardEffect extends RulesEffect {
         this.PlayerID = data.playerID;
     }
 
-    public OnActivate () { this.State.drawCard(); }
+    public OnActivate () { this.State.RulesInterface.drawCard(); }
 }
 
 export class MeldCardEffect extends RulesEffect {

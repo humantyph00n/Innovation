@@ -7,6 +7,8 @@ import { RulesEngine } from "./RulesEngine";
 import { CardDatabase } from "./CardDatabase";
 import { Card } from "./Card";
 import { Stack } from "./Stack";
+import { RulesStateMachine } from "./RulesStateMachine";
+import { RulesInterface } from "./RulesInterface";
 
 const gameStates = [];
 
@@ -31,14 +33,16 @@ export class GameState {
     private gsShowcases: Card[][];
     private gsSafes: Card[][];
 
-    private gsRules: RulesEngine;
-    private gsCardDatabase: CardDatabase;
-    private gsHistory: GameHistory;
     private gsAges: Map<string, Map<number, Card []>>;
     private gsAcheivements: Map<number, Card>;
     private gsSpecialAchievements: Map<string, Map<string, Card>>;
     private gsDecrees: Map<Decrees, Card>;
     private gsMuseums: Card [];
+
+    private gsRules: RulesEngine;
+    private gsRulesInterface: RulesInterface;
+    private gsCardDatabase: CardDatabase;
+    private gsHistory: GameHistory;
 
     constructor(data: { 
         instanceID: number;
@@ -136,20 +140,21 @@ export class GameState {
         });
     }
 
+    public get RulesInterface(): RulesInterface {
+        return this.gsRulesInterface;
+    }
+
     drawCard() {
         // Implementation for drawing a card
     }
 
     meldCard(cardToMeld: Card) {
-        const index = this.gsDecidingPlayer;
-        
         // Find or create the appropriate stack for the card's color
-        let stackFound = false;
-        for (const stack of this.gsStacks[index]) {
+        for (const stack of this.gsStacks[this.gsDecidingPlayer]) {
             if (stack.color === cardToMeld.cColor) {
                 stack.meld(cardToMeld);
-                stackFound = true;
-                break;
+                RulesStateMachine
+                return;
             }
         }
         
