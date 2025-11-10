@@ -1,5 +1,5 @@
 
-import { CardSet, BaseSpecialAchievement, EchosSpecialAchievement, CitiesSpecialAchievement, UnseenSpecialAchievement, Decrees, PlayerStatus, CardColor } from "../types/enums"
+import { CardSet, BaseSpecialAchievement, EchosSpecialAchievement, CitiesSpecialAchievement, UnseenSpecialAchievement, Decrees, PlayerStatus, CardColor, SplayDirection } from "../types/enums"
 import { GameConfig } from "./GameConfig";
 import { PlayerInterface } from "./PlayerInterface";
 import { GameHistory } from "./GameHistory";
@@ -17,12 +17,17 @@ export class GameState {
     private gsInstanceID: number; // ID of the GameState instance
     private gsConfig: GameConfig; // Configuration of the GameState
     private gsPlayerInterfaces: PlayerInterface []; // Interfaces players use to interact with the GameState
-    private gsActivePlayer: number; // Index of player taking a turn
+    private gsTurn: number; // The current turn
     private gsDecidingPlayer: number; // Index of player currently making a decision
 
+    private gsRules: RulesEngine;
+    private gsRulesInterface: RulesInterface;
+    private gsCardDatabase: CardDatabase;
+    private gsHistory: GameHistory;
+
     // Player properties as arrays (previously in PlayerState)
-    private gsUserIDs: number[];
-    private gsUserNames: string[];
+    private gsPlayerIDs: number[];
+    private gsPlayerNames: string[];
     private gsHands: Card[][];
     private gsStacks: Stack[][];
     private gsScorePiles: Card[][];
@@ -34,15 +39,10 @@ export class GameState {
     private gsSafes: Card[][];
 
     private gsAges: Map<string, Map<number, Card []>>;
-    private gsAcheivements: Map<number, Card>;
+    private gsAchievements: Map<number, Card>;
     private gsSpecialAchievements: Map<string, Map<string, Card>>;
     private gsDecrees: Map<Decrees, Card>;
     private gsMuseums: Card [];
-
-    private gsRules: RulesEngine;
-    private gsRulesInterface: RulesInterface;
-    private gsCardDatabase: CardDatabase;
-    private gsHistory: GameHistory;
 
     constructor(data: { 
         instanceID: number;
@@ -58,9 +58,8 @@ export class GameState {
         this.SetupAges();
         
         // Initialize player arrays
-        const playerCount = data.gameConfig.GetNumberOfPlayers();
-        this.gsUserIDs = data.userIds;
-        this.gsUserNames = data.usernames;
+        this.gsPlayerIDs = data.gameConfig.GetPlayers();
+        this.gsPlayerNames = data.usernames;
         this.gsHands = [];
         this.gsStacks = [];
         this.gsScorePiles = [];
@@ -72,7 +71,7 @@ export class GameState {
         this.gsSafes = [];
         
         // Initialize arrays for each player
-        for (let i = 0; i < playerCount; i++) {
+        for (let i = 0; i < this.gsPlayerIDs.length; i++) {
             this.gsHands[i] = [];
             this.gsStacks[i] = [];
             this.gsScorePiles[i] = [];
@@ -119,84 +118,37 @@ export class GameState {
         }
     }
     
-    // Shuffle cards within an age deck
-    ShuffleAge(array: Card[]): Card[] {
-        const shuffled: Card[] = [...array]; // Create a copy
-        for (let i = shuffled.length - 1; i > 0; i--) {
+    // Shuffle cards within an age
+    ShuffleAge(age: Card[]) {
+        for (let i = age.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
-            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            [age[i], age[j]] = [age[j], age[i]];
         }
-        return shuffled;
     }
 
     // Setup ages by loading from DB and shuffling
     SetupAges(): void {
         this.LoadAgesFromDB();
-        this.gsAges.forEach((ageMap, expansion) => {
-            ageMap.forEach((cards, age) => {
-                // Shuffle each age deck in place
-                ageMap.set(age, this.ShuffleAge(cards));
+        this.gsAges.forEach((ageMap) => {
+            ageMap.forEach((age) => {
+                // Shuffle each age in place
+                this.ShuffleAge(age);
             });
         });
     }
 
+    // Get the ages map
+    getAges(): Map<string, Map<number, Card []>> {
+        return this.gsAges;
+    }
+
+    // Accessors for RulesEngine and RulesInterface
+    public get RulesEngine(): RulesEngine {
+        return this.gsRules;
+    }
+
     public get RulesInterface(): RulesInterface {
         return this.gsRulesInterface;
-    }
-
-    drawCard() {
-        // Implementation for drawing a card
-    }
-
-    meldCard(cardToMeld: Card) {
-        // Find or create the appropriate stack for the card's color
-        for (const stack of this.gsStacks[this.gsDecidingPlayer]) {
-            if (stack.color === cardToMeld.cColor) {
-                stack.meld(cardToMeld);
-                RulesStateMachine
-                return;
-            }
-        }
-        
-        // If no stack exists for this color, create a new one
-        if (!stackFound) {
-            const newStack = new Stack(cardToMeld.cColor);
-            newStack.meld(cardToMeld);
-            this.gsStacks[index].push(newStack);
-        }
-        
-        // Remove card from hand if it exists there
-        const handIndex = this.gsHands[index].findIndex(c => c.cID === cardToMeld.cID);
-        if (handIndex !== -1) {
-            this.gsHands[index].splice(handIndex, 1);
-        }
-    }
-
-    dogmaCard(cardToDogma: Card) {
-        // Implementation for dogma action
-    }
-
-    achieveCard(cardToAchieve: Card) {
-        const playerIndex = this.gsDecidingPlayer;
-        
-        // Add achievement to player's achievements array
-        if (this.gsAcheivements.has(cardToAchieve.cAge)) {
-            const achievementCard = this.gsAcheivements.get(cardToAchieve.cAge);
-            this.gsClaimedAchievements[playerIndex].push(achievementCard);
-            this.gsAcheivements.delete(cardToAchieve.cAge);
-        }
-    }
-
-    decreeCard(cardToDecree: Card) {
-        // Implementation for decree action
-    }
-
-    chooseCard(cardChosen: Card) {
-        // Implementation for choosing a card
-    }
-
-    chooseValue(valueChosen: number) {
-        // Implementation for choosing a value
     }
 
     static retriveAll() {
@@ -206,23 +158,6 @@ export class GameState {
     // Helper methods for accessing player data
     getPlayerHand(playerIndex: number): Card[] {
         return this.gsHands[playerIndex] || [];
-    }
-
-    addToPlayerHand(playerIndex: number, card: Card): void {
-        if (!this.gsHands[playerIndex]) {
-            this.gsHands[playerIndex] = [];
-        }
-        this.gsHands[playerIndex].push(card);
-    }
-
-    removeFromPlayerHand(playerIndex: number, cardID: number): Card | null {
-        if (!this.gsHands[playerIndex]) return null;
-        
-        const index = this.gsHands[playerIndex].findIndex(c => c.cID === cardID);
-        if (index === -1) return null;
-        
-        const [card] = this.gsHands[playerIndex].splice(index, 1);
-        return card;
     }
 
     getPlayerStacks(playerIndex: number): Stack[] {
@@ -271,22 +206,22 @@ export class GameState {
 
     // Get player count
     getPlayerCount(): number {
-        return this.gsConfig.GetNumberOfPlayers();
+        return this.gsConfig.GetPlayers().length;
     }
 
     // Get player info by index
     getPlayerInfo(playerIndex: number): { userId: number; username: string } | null {
-        if (playerIndex < 0 || playerIndex >= this.gsConfig.GetNumberOfPlayers()) return null;
+        if (playerIndex < 0 || playerIndex >= this.gsConfig.GetPlayers().length) return null;
         
         return {
-            userId: this.gsUserIDs[playerIndex],
-            username: this.gsUserNames[playerIndex]
+            userId: this.gsPlayerIDs[playerIndex],
+            username: this.gsPlayerNames[playerIndex]
         };
     }
 
     // Find player index by userId
     getPlayerIndexByUserId(userId: number): number {
-        return this.gsUserIDs.indexOf(userId);
+        return this.gsPlayerIDs.indexOf(userId);
     }
 
     saveGameState() {}

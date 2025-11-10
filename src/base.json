@@ -466,7 +466,7 @@
         "effects": [
           {
             "type": "non_demand",
-            "text": "You amy return any number of cards from your hand. If you do, draw and score a [2] card for every different value of card you returned.",
+            "text": "You may return any number of cards from your hand. If you do, draw and score a [2] card for every different value of card you returned.",
             "actions": [
               "base_currency_1"
             ]
@@ -567,14 +567,14 @@
             "type": "demand",
             "text": "I demand you transfer a top card on your board of a different color from any card on my board to my score pile! If you do, draw and tuck a [1]!",
             "actions": [
-              "base_montheism_1"
+              "base_monotheism_1"
             ]
           },
           {
             "type": "non_demand",
             "text": "Draw and tuck a [1].",
             "actions": [
-              "base_montheism_2"
+              "base_monotheism_2"
             ]
           }
         ]
@@ -943,7 +943,7 @@
         "effects": [
           {
             "type": "non_demand",
-            "text": "Darw and tuck a [3]. If it has a [crown], repeat this dogma effect.",
+            "text": "Draw and tuck a [3]. If it has a [crown], repeat this dogma effect.",
             "actions": [
               "base_colonialism_1"
             ]
@@ -1312,7 +1312,7 @@
         "effects": [
           {
             "type": "non_demand",
-            "text": "You amy return a card from your hand. If you do, splay any of one color of your cards right, and draw a card of value equal to the number of cards of the color on your board.",
+            "text": "You may return a card from your hand. If you do, splay any of one color of your cards right, and draw a card of value equal to the number of cards of the color on your board.",
             "actions": [
               "base_measurement_1"
             ]
@@ -1815,7 +1815,7 @@
     },
     {
       "id": "070",
-      "name": "Expolsives",
+      "name": "Explosives",
       "age": 7,
       "color": "red",
       "slots": {

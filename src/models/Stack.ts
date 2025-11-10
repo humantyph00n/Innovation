@@ -94,19 +94,16 @@ export class Stack {
     return card;
   }
 
-  /**
-   * Remove a specific card from the stack
-   */
-  public removeCard(cardId: number): Card | null {
-    const index = this.cards.findIndex(c => c.cID === cardId);
-    if (index === -1) return null;
+  // Remove a specific card from the stack
+  public removeCard(card: Card): void {
+    const index = this.cards.findIndex(c => c.cID === card.cID);
+    if (index === -1) return;
     
-    const [card] = this.cards.splice(index, 1);
+    this.cards.splice(index, 1);
     // Reset splay if only 1 or 0 cards remain
     if (this.cards.length <= 1) {
       this.splayDirection = SplayDirection.NONE;
     }
-    return card;
   }
 
   /**
@@ -134,71 +131,71 @@ export class Stack {
   /**
    * Count visible icons of a specific type based on splay direction
    */
-  public countVisibleIcons(iconType: IconType): number {
-    if (this.cards.length === 0) return 0;
+  // public countVisibleIcons(iconType: IconType): number {
+  //   if (this.cards.length === 0) return 0;
 
-    let count = 0;
-    const topCard = this.getTopCard();
+  //   let count = 0;
+  //   const topCard = this.getTopCard();
     
-    // Top card icons are always fully visible
-    if (topCard) {
-      count += topCard.countIconType(iconType);
-    }
+  //   // Top card icons are always fully visible
+  //   if (topCard) {
+  //     count += topCard.countIconType(iconType);
+  //   }
 
-    // If not splayed or only one card, return just the top card count
-    if (this.cards.length === 1 || this.getSplayDirection() === SplayDirection.NONE) {
-      return count;
-    }
+  //   // If not splayed or only one card, return just the top card count
+  //   if (this.cards.length === 1 || this.getSplayDirection() === SplayDirection.NONE) {
+  //     return count;
+  //   }
 
-    // Count icons from covered cards based on splay direction
-    // Process all cards except the top one
-    for (let i = 0; i < this.cards.length - 1; i++) {
-      const card = this.cards[i];
+  //   // Count icons from covered cards based on splay direction
+  //   // Process all cards except the top one
+  //   for (let i = 0; i < this.cards.length - 1; i++) {
+  //     const card = this.cards[i];
       
-      switch (this.splayDirection) {
-        case SplayDirection.LEFT:
-          // Reveals bottom right icon only
-          if (card.cSlots.bottomRight === iconType) count++;
-          break;
+  //     switch (this.splayDirection) {
+  //       case SplayDirection.LEFT:
+  //         // Reveals bottom right icon only
+  //         if (card.cSlots.bottomRight === iconType) count++;
+  //         break;
           
-        case SplayDirection.RIGHT:
-          // Reveals top left and bottom left icons
-          if (card.cSlots.topLeft === iconType) count++;
-          if (card.cSlots.bottomLeft === iconType) count++;
-          break;
+  //       case SplayDirection.RIGHT:
+  //         // Reveals top left and bottom left icons
+  //         if (card.cSlots.topLeft === iconType) count++;
+  //         if (card.cSlots.bottomLeft === iconType) count++;
+  //         break;
           
-        case SplayDirection.UP:
-          // Reveals all bottom row icons
-          if (card.cSlots.bottomLeft === iconType) count++;
-          if (card.cSlots.bottomCenter === iconType) count++;
-          if (card.cSlots.bottomRight === iconType) count++;
-          break;
-      }
-    }
+  //       case SplayDirection.UP:
+  //         // Reveals all bottom row icons
+  //         if (card.cSlots.bottomLeft === iconType) count++;
+  //         if (card.cSlots.bottomCenter === iconType) count++;
+  //         if (card.cSlots.bottomRight === iconType) count++;
+  //         break;
+  //     }
+  //   }
 
-    return count;
-  }
+  //   return count;
+  // }
 
   /**
    * Get all visible icons based on splay direction
    */
-  public getVisibleIcons(): Record<IconType, number> {
-    const iconCounts: Record<IconType, number> = {
-      [IconType.CASTLE]: 0,
-      [IconType.CROWN]: 0,
-      [IconType.LEAF]: 0,
-      [IconType.LIGHTBULB]: 0,
-      [IconType.FACTORY]: 0,
-      [IconType.CLOCK]: 0,
-      [IconType.UNSEEN]: 0
-    };
+  // public getVisibleIcons(): Record<IconType, number> {
+  //   const iconCounts: Record<IconType, number> = {
+  //     [IconType.CASTLE]: 0,
+  //     [IconType.CROWN]: 0,
+  //     [IconType.LEAF]: 0,
+  //     [IconType.LIGHTBULB]: 0,
+  //     [IconType.FACTORY]: 0,
+  //     [IconType.CLOCK]: 0,
+  //     [IconType.UNSEEN]: 0
+  //   };
 
-    for (const iconType of Object.values(IconType)) {
-      iconCounts[iconType] = this.countVisibleIcons(iconType);
-    }
+  //   for (const iconType of Object.values(IconType)) {
+  //     iconCounts[iconType] = this.countVisibleIcons(iconType);
+  //   }
 
-    return iconCounts;
-  }
+  //   return iconCounts;
+  // }
 
   /**
    * Convert the stack to a JSON-serializable object

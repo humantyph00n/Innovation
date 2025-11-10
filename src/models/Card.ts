@@ -174,4 +174,14 @@ export class Card {
   public toString(): string {
     return `${this.cName} (Age ${this.cAge}, ${this.cColor})`;
   }
+  
+  // Get card age
+  public getAge(): number {
+    return this.cAge;
+  }
+
+  // Get card expansion
+  public getExpansion(): CardSet {
+      return this.cSet;
+  }
 }

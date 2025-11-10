@@ -10,51 +10,36 @@ export class RulesInterface {
     }
 
     drawCard() {}
-    returnCard() {}
-
-    /**
-     * Melds a card to the appropriate player's stack
-     * @param card - The card to meld
-     * @param playerId - The player's ID (user ID)
-     * @returns true if successful, false otherwise
-     */
-    meldCard(card: Card, playerId: number): boolean {
-        // Get the player index from the user ID
-        const playerIndex = this.State.getPlayerIndexByUserId(playerId);
-        if (playerIndex === -1) {
-            console.error(`Player with ID ${playerId} not found`);
-            return false;
-        }
-
+    
+    // Removes a card from a location and places on the bottom of the card's Age and expansion.
+    returnCard(card: Card, location: Card[] | Stack): void {
         // First, remove the card from its current location
-        // Check if it's in the player's hand
-        const removedFromHand = this.State.removeFromPlayerHand(playerIndex, card.cID);
-        
-        // If not in hand, check all player stacks (it might be on the board already)
-        if (!removedFromHand) {
-            const playerStacks = this.State.getPlayerStacks(playerIndex);
-            for (const stack of playerStacks) {
-                const removedCard = stack.removeCard(card.cID);
-                if (removedCard) {
-                    break;
-                }
-            }
-            
-            // Also check other players' stacks in case it's being transferred
-            for (let i = 0; i < this.State.getPlayerCount(); i++) {
-                if (i !== playerIndex) {
-                    const otherPlayerStacks = this.State.getPlayerStacks(i);
-                    for (const stack of otherPlayerStacks) {
-                        const removedCard = stack.removeCard(card.cID);
-                        if (removedCard) {
-                            break;
-                        }
-                    }
-                }
-            }
+        if (location instanceof Stack) {
+            location.removeCard(card);
+        } 
+        else {
+            const index = location.findIndex(c => c.cID === card.cID);
+            location.splice(index, 1);
+        }
+                
+        // Meld the card to the stack
+        this.State.getAges()[card.getExpansion()].getAgePile(card.getAge()).push(card);
+
+        console.log(`A card was returned to ${card.getAge()} age`);
+    }
+
+    // Removes a card from a location and places onto top of the provided player's stack of the card's color.
+    meldCard(card: Card, location: Card[] | Stack, playerIndex: number): void {
+        // First, remove the card from its current location
+        if (location instanceof Stack) {
+            location.removeCard(card);
+        } 
+        else {
+            const index = location.findIndex(c => c.cID === card.cID);
+            location.splice(index, 1);
         }
 
-        // Now meld the card to the appropriate stack
+        // Now get the appropriate stack
         let targetStack = this.State.getPlayerStack(playerIndex, card.cColor);
         
         // If no stack exists for this color, create a new one
@@ -66,21 +51,82 @@ export class RulesInterface {
         
         // Meld the card to the stack
         targetStack.meld(card);
-        
-        console.log(`Card ${card.cName} melded to player ${playerId}'s ${card.cColor} stack`);
-        return true;
+
+        console.log(`${card.cName} melded to ${this.State.getPlayerInfo(playerIndex).username}'s ${card.cColor} stack`);
     }
 
-    //
-    tuckCard() {}
-    dogmaCard() {}
+    // Removes a card from a location and places on the bottom of the provided player's stack of the card's color.
+    tuckCard(card: Card, location: Card[], playerIndex: number): void {
+        // First, remove the card from its current location
+        if (location instanceof Stack) {
+            location.removeCard(card);
+        } 
+        else {
+            const index = location.findIndex(c => c.cID === card.cID);
+            location.splice(index, 1);
+        }
+
+        // Now get the appropriate stack
+        let targetStack = this.State.getPlayerStack(playerIndex, card.cColor);
+        
+        // If no stack exists for this color, create a new one
+        if (!targetStack) {
+            targetStack = new Stack(card.cColor);
+            const playerStacks = this.State.getPlayerStacks(playerIndex);
+            playerStacks.push(targetStack);
+        }
+        
+        // tuck the card to the stack
+        targetStack.tuck(card);
+
+        console.log(`${card.cName} tucked to ${this.State.getPlayerInfo(playerIndex).username}'s ${card.cColor} stack`);
+    }
+
+    dogmaCard(card: Card) {}
     selfExecuteCard() {}
-    achieveCard() {}
-    chooseCard() {}
-    chooseValue() {}
-    transferCard() {}
+    achieveCard(card: Card) {}
+    choose() {}
+    choosePlayer() {}
+    chooseCards(cards: Card[]) {}
+    chooseValue(value: number) {}
+    chooseColor() {}
+
+    // Transfers a card from one location to another
+    transferCard(card: Card, fromLocation: Card[] | Stack, toLocation: Card[] | Stack): void {
+        // Remove the card from its current location
+        if (fromLocation instanceof Stack) {
+            fromLocation.removeCard(card);
+        } 
+        else {
+            const index = fromLocation.findIndex(c => c.cID === card.cID);
+            fromLocation.splice(index, 1);
+        }
+
+        // Add the card to the new location
+        if (toLocation instanceof Stack) {
+            toLocation.meld(card);
+        } 
+        else {
+            toLocation.push(card);
+        }
+
+        console.log(`${card.cName} transferred from ${fromLocation} to ${toLocation}`);
+    }
+
     exchangeCard() {}
-    junkCard() {}
+    
+    // Removes a card from a location
+    junkCard(card: Card, location: Card[] | Stack): void {
+        // Remove the card from its current location
+        if (location instanceof Stack) {
+            location.removeCard(card);
+        } 
+        else {
+            const index = location.findIndex(c => c.cID === card.cID);
+            location.splice(index, 1);
+        }
+    }
+
     parley() {}
 
     // Echos of the Past
@@ -88,7 +134,7 @@ export class RulesInterface {
     auspiceCard() {}
 
     //Figures in the Sand
-    decreeCard() {}
+    decreeCard(card: Card) {}
     fadeCard() {}
 
     //Cities of Destiny

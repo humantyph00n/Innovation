@@ -1,5 +1,6 @@
 import { GameState } from "./GameState"
 import { Card } from "./Card";
+import { Stack } from "./Stack";
 
 export class PlayerInterface {
     private ID: number;
@@ -10,11 +11,11 @@ export class PlayerInterface {
         this.State = data.gameState;
     }
 
-    drawCard() { this.State.drawCard(); }
-    meldCard( cardToMeld: Card ) { this.State.meldCard( cardToMeld );}
-    dogmaCard( cardToDogma: Card ) { this.State.dogmaCard( cardToDogma );}
-    achieveCard( cardToAchieve: Card ) { this.State.achieveCard( cardToAchieve );}
-    decreeCard( cardToDecree: Card ) { this.State.decreeCard( cardToDecree );}
-    chooseCard( cardChosen: Card ) { this.State.chooseCard( cardChosen );}
-    chooseValue( valueChosen: number ) { this.State.chooseValue( valueChosen );}
+    drawCard() { this.State.RulesInterface.drawCard(); }
+    meldCard( cardToMeld: Card, location: Card[] | Stack ) { this.State.RulesInterface.meldCard( cardToMeld, location, this.ID );}
+    dogmaCard( cardToDogma: Card ) { this.State.RulesInterface.dogmaCard( cardToDogma );}
+    achieveCard( cardToAchieve: Card ) { this.State.RulesInterface.achieveCard( cardToAchieve );}
+    decreeCard( cardToDecree: Card ) { this.State.RulesInterface.decreeCard( cardToDecree );}
+    chooseCards( cardsChosen: Card[] ) { this.State.RulesInterface.chooseCards( cardsChosen );}
+    chooseValue( valueChosen: number ) { this.State.RulesInterface.chooseValue( valueChosen );}
 }

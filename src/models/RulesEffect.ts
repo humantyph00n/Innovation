@@ -22,29 +22,31 @@ export class DrawCardEffect extends RulesEffect {
 }
 
 export class MeldCardEffect extends RulesEffect {
-    private PlayerID: number;
     private Card: Card;
+    private Location: Card[];
+    private PlayerIndex: number;
 
-    constructor(data: { gameState, playerID, card }) {
+    constructor(data: { gameState, card, location, playerIndex }) {
         super( data.gameState );
-        this.PlayerID = data.playerID;
         this.Card = data.card;
+        this.Location = data.location;
+        this.PlayerIndex = data.playerIndex;
     }
 
-    public OnActivate () { this.State.meldCard( this.Card ); }
+    public OnActivate () { this.State.RulesInterface.meldCard( this.Card, this.Location, this.PlayerIndex ); }
 }
 
 export class DogmaCardEffect extends RulesEffect {
-    private PlayerID: number;
+    private PlayerIndex: number;
     private Card: Card;
 
-    constructor(data: { gameState, playerID, card }) {
+    constructor(data: { gameState, playerIndex, card }) {
         super( data.gameState );
-        this.PlayerID = data.playerID;
+        this.PlayerIndex = data.playerIndex;
         this.Card = data.card;
     }
 
-    public OnActivate () { this.State.dogmaCard( this.Card ); }
+    public OnActivate () { this.State.RulesInterface.dogmaCard( this.Card ); }
 }
 
 export class AchieveCardEffect extends RulesEffect {
@@ -57,5 +59,20 @@ export class AchieveCardEffect extends RulesEffect {
         this.Card = data.card;
     }
 
-    public OnActivate () { this.State.achieveCard( this.Card ); }
+    public OnActivate () { this.State.RulesInterface.achieveCard( this.Card ); }
+}
+
+export class TuckCardEffect extends RulesEffect {
+    private Card: Card;
+    private Location: Card[];
+    private PlayerIndex: number;
+
+    constructor(data: { gameState, card, location, playerIndex }) {
+        super( data.gameState );
+        this.Card = data.card;
+        this.Location = data.location;
+        this.PlayerIndex = data.playerIndex;
+    }
+
+    public OnActivate () { this.State.RulesInterface.tuckCard( this.Card, this.Location, this.PlayerIndex ); }
 }

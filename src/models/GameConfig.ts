@@ -1,18 +1,18 @@
 export class GameConfig {
-    private gcNumberofPlayers: number;
+    private gcPlayers: number[];
     private gcExpansions: string[];
     private gcTeams: boolean;
     private gcParley: boolean;
 
-    constructor(data: { numberOfPlayers, expansions, teams, parley }) {
-        this.gcNumberofPlayers = data.numberOfPlayers;
+    constructor(data: { players: number[], expansions: string[], teams: boolean, parley: boolean }) {
+        this.gcPlayers = data.players;
         this.gcExpansions = data.expansions;
         this.gcTeams = data.teams;
         this.gcParley = data.parley;
     }
 
-    GetNumberOfPlayers() {
-        return this.gcNumberofPlayers;
+    GetPlayers() {
+        return this.gcPlayers;
     }
 
     GetExpansions() {
