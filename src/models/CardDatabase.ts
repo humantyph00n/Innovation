@@ -1,6 +1,5 @@
 import { promises as fs } from "fs";
 import { Card } from "./Card";
-import { loadEnvFile } from "process";
 
 export class CardDatabase {
     private static instance: CardDatabase;
@@ -15,11 +14,9 @@ export class CardDatabase {
         return CardDatabase.instance;
     }
 
-    /**
-     * Load cards from a JSON file. The file is expected to have a top-level
-     * { cards: [ ... ] } array (like `src/base.json`).
-     * Stores the parsed data into the cards Map organized by cardSet.
-     */
+    //Load cards from a JSON file. The file is expected to have a top-level
+    // { cards: [ ... ] } array (like `src/base.json`).
+    // Stores the parsed data into the cards Map organized by cardSet.
     public async loadFromFile(cardSet: string, filePath: string) {
 		// Open and read file
         const raw = await fs.readFile(filePath, { encoding: "utf8" });
@@ -36,8 +33,10 @@ export class CardDatabase {
             throw new Error(`Invalid card file format: expected top-level "cards" array in ${filePath}`);
         }
 
-		if ( this.cards[cardSet] )
+        // Initialize the array for this cardSet if not already present
+		if (!this.cards[cardSet])
 			this.cards[cardSet] = [];
+
         // Map each JSON object to a Card instance using the Card.fromJSON helper
         // then store the cards in the Map with the cardSet as the key
         this.cards.set(cardSet, parsed.cards.map((c: any) => Card.fromJSON(c)));

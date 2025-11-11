@@ -7,6 +7,7 @@ export class RulesEffect {
     constructor (data: { gameState }) {
         this.State = data.gameState;
     }
+    
     public OnActivate () {}
 }
 

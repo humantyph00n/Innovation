@@ -8,6 +8,7 @@ import { CardDatabase } from "./CardDatabase";
 import { Card } from "./Card";
 import { Stack } from "./Stack";
 import { RulesInterface } from "./RulesInterface";
+import { StateEffect } from "./StateEffect";
 
 const gameStates = [];
 
@@ -42,6 +43,9 @@ export class GameState {
     private gsSpecialAchievements: Map<string, Map<string, Card>>;
     private gsDecrees: Map<Decrees, Card>;
     private gsMuseums: Card [];
+
+    private gsStateEffectsDirty: boolean;
+    private mCachedStateEffects: StateEffect[];
 
     constructor(data: { 
         instanceID: number;
@@ -150,7 +154,22 @@ export class GameState {
         return this.gsRulesInterface;
     }
 
-    static retriveAll() {
+    public MarkStateEffectDirty(): void {
+        this.gsStateEffectsDirty = true;
+    }
+    
+    public GetStateEffects(): StateEffect[] {
+        if ( this.gsStateEffectsDirty ) {
+            this.gsStateEffectsDirty = false;
+            
+            // Recalculate state effects
+            this.mCachedStateEffects = [];
+            }
+
+        return this.mCachedStateEffects;
+    }
+
+    static retrieveAll() {
         return gameStates;
     }
 
