@@ -7,7 +7,6 @@ import { RulesEngine } from "./RulesEngine";
 import { CardDatabase } from "./CardDatabase";
 import { Card } from "./Card";
 import { Stack } from "./Stack";
-import { RulesStateMachine } from "./RulesStateMachine";
 import { RulesInterface } from "./RulesInterface";
 
 const gameStates = [];

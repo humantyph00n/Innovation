@@ -1,5 +1,5 @@
+import { GameStatus, EventTrigger } from "../types/enums"
 import { GameState } from "./GameState"
-import { RulesStateMachine } from "./RulesStateMachine"
 
 export class TimginEngine {
     private State: GameState;
@@ -9,15 +9,23 @@ export class TimginEngine {
         this.State = data.gameState;
     }
     
-    StartGame () {
+    public StartGame () {
 
     }
 
-    CheckPoint() {
+    public CheckPoint() {
 
     }
 
-    FireTrigger() {
+    public FireTrigger( trigger: EventTrigger ) {
         
     }
+
+    public FireCardTrigger() {
+        
+    }
+}
+
+export class RulesStateMachine {
+    private status: GameStatus;
 }
