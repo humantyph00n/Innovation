@@ -1,5 +1,5 @@
 
-import { CardSet, BaseSpecialAchievement, EchosSpecialAchievement, CitiesSpecialAchievement, UnseenSpecialAchievement, Decrees, PlayerStatus, CardColor, SplayDirection } from "../types/enums"
+import { CardSet, Decrees, PlayerStatus, CardColor, SplayDirection, GameStatus } from "../types/enums"
 import { GameConfig } from "./GameConfig";
 import { PlayerInterface } from "./PlayerInterface";
 import { GameHistory } from "./GameHistory";
@@ -9,6 +9,7 @@ import { Card } from "./Card";
 import { Stack } from "./Stack";
 import { RulesInterface } from "./RulesInterface";
 import { StateEffect } from "./StateEffect";
+import { TimginEngine } from "./TimingEngine";
 
 const gameStates = [];
 
@@ -19,8 +20,10 @@ export class GameState {
     private gsPlayerInterfaces: PlayerInterface []; // Interfaces players use to interact with the GameState
     private gsTurn: number; // The current turn
     private gsDecidingPlayer: number; // Index of player currently making a decision
+    private gsStatus: GameStatus;
 
     private gsRules: RulesEngine;
+    private gsTimingEngine: TimginEngine;
     private gsRulesInterface: RulesInterface;
     private gsCardDatabase: CardDatabase;
     private gsHistory: GameHistory;
@@ -85,6 +88,10 @@ export class GameState {
             this.gsShowcases[i] = [];
             this.gsSafes[i] = null;
         }
+    }
+
+    public GetStatus(): GameStatus {
+        return this.gsStatus;
     }
 
     // getDecidingPlayer(): { userId: number; username: string } {
@@ -244,4 +251,27 @@ export class GameState {
 
     saveGameState() {}
     loadGameState() {}
+
+    private async StartGame() {
+        this.gsTimingEngine.StartGame();
+
+        // Loop continuously while the game is running
+        while (this.gsStatus !== GameStatus.COMPLETED) {
+            this.gsTimingEngine.Update(); // Update the game state
+        }
+    }
+
+    // async private RunUntilInput() {
+    //     do {
+    //         while ( this.gsTimingEngine.GetWaitState() == null )
+    //         {
+    //             this.gsTimingEngine.Update();
+    //             if ( this.gsTimingEngine.GetMatchState() ==  GameStatus.COMPLETED )
+    //             {
+    //                 // Clean up and shutdown the GameState
+    //                 return;
+    //             }
+    //         }
+    //     } while ( this.gsTimingEngine.GetWaitState() == null )
+    // }
 }
