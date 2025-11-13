@@ -113,7 +113,7 @@ const isAuthenticated = (req, res, next) => {
 
 // Initialize CardDatabase singleton then load the cardsets
 const cardDatabase = CardDatabase.getInstance();
-cardDatabase.loadFromFile( CardSet.BASE, '../../src/base,json');
+cardDatabase.loadFromFile( CardSet.BASE, '../../src/base.json');
 
 // Routes
 app.get('/', (req, res) => {

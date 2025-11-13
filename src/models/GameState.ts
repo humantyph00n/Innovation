@@ -1,5 +1,5 @@
 
-import { CardSet, Decrees, PlayerStatus, CardColor, SplayDirection, GameStatus } from "../types/enums"
+import { CardSet, Decrees, CardColor, SplayDirection, GameStatus } from "../types/enums"
 import { GameConfig } from "./GameConfig";
 import { PlayerInterface } from "./PlayerInterface";
 import { GameHistory } from "./GameHistory";
@@ -14,23 +14,28 @@ import { TimginEngine } from "./TimingEngine";
 const gameStates = [];
 
 export class GameState {
-    // private GameServer: server; // Server hosting the GameState instance
-    private gsInstanceID: number; // ID of the GameState instance
-    private gsConfig: GameConfig; // Configuration of the GameState
-    private gsPlayerInterfaces: PlayerInterface []; // Interfaces players use to interact with the GameState
-    private gsTurn: number; // The current turn
+    private gsServer: any;          // Server hosting the GameState instance
+    private gsInstanceID: number;   // ID of the GameState instance
+    private gsConfig: GameConfig;   // Configuration of the GameState
+    private gsCardDB: CardDatabase; // Reference to the CardDatabase instance
+
+    private gsStatus: GameStatus;     // Current dtatus of the GameState
+    private gsTurn: number;           // The current turn
     private gsDecidingPlayer: number; // Index of player currently making a decision
-    private gsStatus: GameStatus;
 
     private gsRules: RulesEngine;
     private gsTimingEngine: TimginEngine;
     private gsRulesInterface: RulesInterface;
-    private gsCardDatabase: CardDatabase;
-    private gsHistory: GameHistory;
+    private gsHistory: GameHistory; // Record of all game actions
 
-    // Player properties as arrays (previously in PlayerState)
-    private gsPlayerIDs: number[];
-    private gsPlayerNames: string[];
+    private gsInnovations: Map<string, Map<number, Card []>>;
+    private gsAchievements: Card [];
+    private gsSpecialAchievements: Map<string, Map<string, Card>>;
+    private gsDecrees: Map<Decrees, Card>;
+    private gsMuseums: Card [];
+
+    // Player properties as arrays
+    private gsPlayerInterfaces: PlayerInterface []; // Interfaces players use to interact with the GameState
     private gsHands: Card[][];
     private gsStacks: Stack[][];
     private gsScorePiles: Card[][];
@@ -41,31 +46,28 @@ export class GameState {
     private gsShowcases: Card[][];
     private gsSafes: Card[][];
 
-    private gsAges: Map<string, Map<number, Card []>>;
-    private gsAchievements: Map<number, Card>;
-    private gsSpecialAchievements: Map<string, Map<string, Card>>;
-    private gsDecrees: Map<Decrees, Card>;
-    private gsMuseums: Card [];
-
     private gsStateEffectsDirty: boolean;
     private mCachedStateEffects: StateEffect[];
 
-    constructor(data: { 
+    constructor(data: {
+        server?: any;
         instanceID: number;
         gameConfig: GameConfig;
-        userIds: number[];
-        usernames: string[];
     }) {
+        // Game State configuration
+        this.gsServer = data.server;
         this.gsInstanceID = data.instanceID;
         this.gsConfig = data.gameConfig;
+        this.gsCardDB = CardDatabase.getInstance();
 
         // Initialize ages and achievements 
-        this.gsAges = new Map<string, Map<number, Card[]>>();
-        this.SetupAges();
+        this.gsInnovations = new Map<string, Map<number, Card[]>>();
+        this.gsAchievements = [];
+        this.gsSpecialAchievements = new Map<string, Map<string, Card>>();
+        this.SetupGame();
         
         // Initialize player arrays
-        this.gsPlayerIDs = data.gameConfig.GetPlayers();
-        this.gsPlayerNames = data.usernames;
+        // this.gsPlayerIDs = data.gameConfig.GetPlayers();
         this.gsHands = [];
         this.gsStacks = [];
         this.gsScorePiles = [];
@@ -77,7 +79,7 @@ export class GameState {
         this.gsSafes = [];
         
         // Initialize arrays for each player
-        for (let i = 0; i < this.gsPlayerIDs.length; i++) {
+        for (let i = 0; i < this.gsConfig.GetPlayers().length; i++) {
             this.gsHands[i] = [];
             this.gsStacks[i] = [];
             this.gsScorePiles[i] = [];
@@ -101,55 +103,66 @@ export class GameState {
     //     };
     // }
 
-    // Load ages from CardDatabase into gsAges structure
-    LoadAgesFromDB() {
-        const ageMap = new Map<number, Card[]>();
+    // Setup innovations by loading from DB and shuffling
+    SetupGame(): void {
+        // Load and setup Ages
+        this.LoadInnovationsFromDB();
+        this.gsInnovations.forEach((ageMap) => {
+            ageMap.forEach((age) => {
+                // Shuffle each age in place
+                this.ShuffleAge(age);
+            });
+        });
 
-        // Initialize ages 1-10 (or your max age)
-        for (let age = 1; age <= 10; age++) {
-            const innovations = [];
-            ageMap.set(age, innovations);
+        // Setup Achievements
+        this.gsInnovations[CardSet.BASE].forEach((age) => {
+            if (age !== 0 || age.length) this.gsAchievements.push(age.splice(0, 1));
+        });
+
+        // Setup Special Achievements
+        
+    }
+
+    // Load ages from CardDatabase into gsInnovations structure
+    LoadInnovationsFromDB() {
+        this.loadCardSet(CardSet.BASE);
+
+        for (const expansion of this.gsConfig.GetExpansions()) {
+            this.loadCardSet(expansion);
         }
+    }
 
-        this.gsAges.set(CardSet.BASE, ageMap);
+    private loadCardSet(cardSet: string) {
+        const cards = this.gsCardDB.getCardsBySet(cardSet);
+        if (!cards) return;
 
-        const expansions = this.gsConfig.GetExpansions();
-        for (const expansion of expansions) {
-            // Create a new Map for each expansion
-            const ageMap = new Map<number, Card[]>();
-
-            // Initialize ages 1-10 (or your max age)
-            for (let age = 1; age <= 10; age++) {
-                const innovations = [];
-                ageMap.set(age, innovations);
+        // Use reduce for functional grouping
+        const ageMap = cards.reduce((map, card) => {
+            if (!map.has(card.cAge)) {
+                map.set(card.cAge, []);
             }
+            map.get(card.cAge).push(card);
 
-            this.gsAges.set(expansion, ageMap);
+            return map;
+        }, new Map<number, Card[]>());
+
+        // Ensure all ages 1-10 exist even if empty
+        for (let age = 1; age <= 10; age++) {
+            ageMap.has(age) ? this.gsInnovations[cardSet].set(age, ageMap[age]) : this.gsInnovations[cardSet].set(age, []);
         }
     }
     
     // Shuffle cards within an age
-    ShuffleAge(age: Card[]) {
+    private ShuffleAge(age: Card[]) {
         for (let i = age.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
             [age[i], age[j]] = [age[j], age[i]];
         }
     }
 
-    // Setup ages by loading from DB and shuffling
-    SetupAges(): void {
-        this.LoadAgesFromDB();
-        this.gsAges.forEach((ageMap) => {
-            ageMap.forEach((age) => {
-                // Shuffle each age in place
-                this.ShuffleAge(age);
-            });
-        });
-    }
-
     // Get the ages map
     getAges(): Map<string, Map<number, Card []>> {
-        return this.gsAges;
+        return this.gsInnovations;
     }
 
     // Accessors for RulesEngine and RulesInterface
@@ -235,19 +248,19 @@ export class GameState {
     }
 
     // Get player info by index
-    getPlayerInfo(playerIndex: number): { userId: number; username: string } | null {
-        if (playerIndex < 0 || playerIndex >= this.gsConfig.GetPlayers().length) return null;
+    // getPlayerInfo(playerIndex: number): { userId: number; username: string } | null {
+    //     if (playerIndex < 0 || playerIndex >= this.gsConfig.GetPlayers().length) return null;
         
-        return {
-            userId: this.gsPlayerIDs[playerIndex],
-            username: this.gsPlayerNames[playerIndex]
-        };
-    }
+    //     return {
+    //         userId: this.gsConfig.GetPlayers()[playerIndex],
+    //         username: this.gsPlayerNames[playerIndex]
+    //     };
+    // }
 
     // Find player index by userId
-    getPlayerIndexByUserId(userId: number): number {
-        return this.gsPlayerIDs.indexOf(userId);
-    }
+    // getPlayerIndexByUserId(userId: number): number {
+    //     return this.gsPlayerIDs.indexOf(userId);
+    // }
 
     saveGameState() {}
     loadGameState() {}

@@ -3,16 +3,22 @@ import { CardColor, IconType, CardSet, DogmaEffectType } from '../types/enums';
 
 // Represents a single effect within a Dogma
 export interface DogmaEffect {
-  type: DogmaEffectType;
-  text: string;
-  actions?: string[];           // List of action identifiers for the rules engine
-  conditions?: Record<string, any>;  // Conditions for the effect
+  type: DogmaEffectType;            // Whether the dogma is non-demand, demand, or compel
+  text: string;                     // Text of the dogma
+  actions?: string[];               // List of action identifiers for the rules engine
+  conditions?: Record<string, any>; // Conditions for the effect
 }
 
 // Represents the complete Dogma of a card
 export interface Dogma {
-  iconType: IconType;  // The icon type that determines sharing/immunity
-  effects: DogmaEffect[];
+  iconType: IconType;     // The icon type that determines sharing/immunity
+  effects: DogmaEffect[]; // Effects of the dogma
+}
+
+// Represents a static trigger of a card
+export interface StaticTrigger {
+  triggerCond: string; // Conditions necessary for triggering
+  effects: string;     // Effect of meeting conditions
 }
 
 /**
@@ -24,34 +30,37 @@ export interface Dogma {
  * Values can be:
  * - Icon names in square brackets: "[castle]", "[crown]", etc.
  * - Integer values as strings: "1", "2", etc.
- * - Dogma effect descriptions as strings
+ * - Echo effect descriptions as strings (dogmas)
  * - null/undefined for empty slots
  */
 export class Card {
   public readonly cID: number;
   public readonly cSet: CardSet;
+  public readonly cAge?: number;
   public readonly cName: string;
-  public readonly cAge: number;
-  public readonly cColor: CardColor;
+  public readonly cColor?: CardColor;
   public readonly cSlots: Map<string, string>;
   public readonly cDogma?: Dogma;
+  public readonly cTrigger?: StaticTrigger;
 
   constructor(data: {
     id: number;
     set: CardSet;
+    age?: number;
     name: string;
-    age: number;
-    color: CardColor;
+    color?: CardColor;
     slots: Map<string, string>;
     dogma?: Dogma;
+    trigger?: StaticTrigger;
   }) {
     this.cID = data.id;
     this.cSet = data.set;
-    this.cName = data.name;
     this.cAge = data.age;
+    this.cName = data.name;
     this.cColor = data.color;
     this.cSlots = data.slots;
     this.cDogma = data.dogma;
+    this.cTrigger = data.trigger;
   }
 
   // Create a Card instance from JSON data

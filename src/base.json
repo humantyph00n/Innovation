@@ -1,2785 +1,2935 @@
 {
-  "version": "1.0.0",
-  "set": "base",
   "cards": [
     {
-      "id": "001",
-      "name": "Agriculture",
-      "age": 1,
-      "color": "yellow",
-      "slots": {
-        "bottomLeft": "[leaf]",
-        "bottomCenter": "[leaf]",
-        "bottomRight": "[leaf]"
-      },
+      "name": "Agriculture", 
+      "color": "yellow", 
+      "age": 1, 
       "dogma": {
-        "iconType": "[leaf]",
+        "iconType": "[leaf]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may return a card from your hand. If you do draw and score a card of value one higher than the card you returned.",
+            "text": "You may return a card from your hand. If you do draw and score a card of value one higher than the card you returned.", 
+            "type": "non_demand", 
             "actions": [
               "base_agriculture_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "002",
-      "name": "Archery",
-      "age": 1,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[castle]",
-        "bottomLeft": "[lightbulb]",
-        "bottomRight": "[castle]"
-      },
+        "bottomLeft": "[leaf]", 
+        "bottomRight": "[leaf]", 
+        "bottomCenter": "[leaf]"
+      }, 
+      "id": "001"
+    }, 
+    {
+      "name": "Archery", 
+      "color": "red", 
+      "age": 1, 
       "dogma": {
-        "iconType": "[castle]",
+        "iconType": "[castle]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you draw and a [1].  Then transfer the highest card in your hand to my hand.",
+            "text": "I demand you draw and a [1].  Then transfer the highest card in your hand to my hand.", 
+            "type": "demand", 
             "actions": [
               "base_archery_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "003",
-      "name": "City States",
-      "age": 1,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[crown]",
-        "bottomCenter": "[crown]",
+        "topLeft": "[castle]", 
+        "bottomLeft": "[lightbulb]", 
         "bottomRight": "[castle]"
-      },
+      }, 
+      "id": "002"
+    }, 
+    {
+      "name": "City States", 
+      "color": "purple", 
+      "age": 1, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer a top card with a [castle] from your board to my board if you have at least four [castle] on your board! If you do, draw a [1].",
+            "text": "I demand you transfer a top card with a [castle] from your board to my board if you have at least four [castle] on your board! If you do, draw a [1].", 
+            "type": "demand", 
             "actions": [
               "base_city_states_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "004",
-      "name": "Clothing",
-      "age": 1,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[crown]",
-        "bottomCenter": "[leaf]",
-        "bottomRight": "[leaf]"
-      },
+        "bottomLeft": "[crown]", 
+        "bottomRight": "[castle]", 
+        "bottomCenter": "[crown]"
+      }, 
+      "id": "003"
+    }, 
+    {
+      "name": "Clothing", 
+      "color": "green", 
+      "age": 1, 
       "dogma": {
-        "iconType": "[leaf]",
+        "iconType": "[leaf]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Meld a card from you hand of different color from any card on your board.",
+            "text": "Meld a card from you hand of different color from any card on your board.", 
+            "type": "non_demand", 
             "actions": [
               "base_clothing_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "Draw and score a [1] card for each each color present on your board not on any other player's board.",
+            "text": "Draw and score a [1] card for each each color present on your board not on any other player's board.", 
+            "type": "non_demand", 
             "actions": [
               "base_clothing_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "005",
-      "name": "Code of Laws",
-      "age": 1,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[crown]",
-        "bottomCenter": "[crown]",
-        "bottomRight": "[leaf]"
-      },
+        "bottomLeft": "[crown]", 
+        "bottomRight": "[leaf]", 
+        "bottomCenter": "[leaf]"
+      }, 
+      "id": "004"
+    }, 
+    {
+      "name": "Code of Laws", 
+      "color": "purple", 
+      "age": 1, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may tuck a card from your hand to the same color as any card on your board. If you do, you may splay that color of cards left.",
+            "text": "You may tuck a card from your hand to the same color as any card on your board. If you do, you may splay that color of cards left.", 
+            "type": "non_demand", 
             "actions": [
               "base_codeoflaws_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "006",
-      "name": "Domestication",
-      "age": 1,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[castle]",
-        "bottomLeft": "[crown]",
-        "bottomRight": "[castle]"
-      },
+        "bottomLeft": "[crown]", 
+        "bottomRight": "[leaf]", 
+        "bottomCenter": "[crown]"
+      }, 
+      "id": "005"
+    }, 
+    {
+      "name": "Domestication", 
+      "color": "yellow", 
+      "age": 1, 
       "dogma": {
-        "iconType": "[castle]",
+        "iconType": "[castle]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Meld the lowest card in your hand. Draw a [1].",
+            "text": "Meld the lowest card in your hand. Draw a [1].", 
+            "type": "non_demand", 
             "actions": [
               "base_domestication_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "007",
-      "name": "Masonry",
-      "age": 1,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[castle]",
-        "bottomCenter": "[castle]",
+        "topLeft": "[castle]", 
+        "bottomLeft": "[crown]", 
         "bottomRight": "[castle]"
-      },
+      }, 
+      "id": "006"
+    }, 
+    {
+      "name": "Masonry", 
+      "color": "yellow", 
+      "age": 1, 
       "dogma": {
-        "iconType": "[castle]",
+        "iconType": "[castle]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may meld any number of cards from your hand, each with a [castle]. If you melded four or more cards, claim the Monument achievement.",
+            "text": "You may meld any number of cards from your hand, each with a [castle]. If you melded four or more cards, claim the Monument achievement.", 
+            "type": "non_demand", 
             "actions": [
               "base_masonry_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "008",
-      "name": "Metalworking",
-      "age": 1,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[castle]",
-        "bottomLeft": "[castle]",
-        "bottomRight": "[castle]"
-      },
+        "topLeft": "[castle]", 
+        "bottomRight": "[castle]", 
+        "bottomCenter": "[castle]"
+      }, 
+      "id": "007"
+    }, 
+    {
+      "name": "Metalworking", 
+      "color": "red", 
+      "age": 1, 
       "dogma": {
-        "iconType": "[castle]",
+        "iconType": "[castle]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw and reveal a [1]. If it has a [castle], score it and repeat this Dogma effect. Otherwise, keep it.",
+            "text": "Draw and reveal a [1]. If it has a [castle], score it and repeat this Dogma effect. Otherwise, keep it.", 
+            "type": "non_demand", 
             "actions": [
               "base_metalworking_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "009",
-      "name": "Mysticism",
-      "age": 1,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[castle]",
-        "bottomCenter": "[castle]",
+        "topLeft": "[castle]", 
+        "bottomLeft": "[castle]", 
         "bottomRight": "[castle]"
-      },
+      }, 
+      "id": "008"
+    }, 
+    {
+      "name": "Mysticism", 
+      "color": "purple", 
+      "age": 1, 
       "dogma": {
-        "iconType": "[castle]",
+        "iconType": "[castle]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw a [1]. If it is the same color as any card on your board, meld it and draw a [1].",
+            "text": "Draw a [1]. If it is the same color as any card on your board, meld it and draw a [1].", 
+            "type": "non_demand", 
             "actions": [
               "base_mysticism_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "010",
-      "name": "Oars",
-      "age": 1,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[castle]",
-        "bottomLeft": "[crown]",
-        "bottomRight": "[castle]"
-      },
+        "bottomLeft": "[castle]", 
+        "bottomRight": "[castle]", 
+        "bottomCenter": "[castle]"
+      }, 
+      "id": "009"
+    }, 
+    {
+      "name": "Oars", 
+      "color": "red", 
+      "age": 1, 
       "dogma": {
-        "iconType": "[castle]",
+        "iconType": "[castle]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand that you transfer a card with a [crown] from your hand to my score pile! If you do, draw a [1].",
+            "text": "I demand that you transfer a card with a [crown] from your hand to my score pile! If you do, draw a [1].", 
+            "type": "demand", 
             "actions": [
               "base_oars_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "If no cards were transferred due to this demand, draw a [1].",
+            "text": "If no cards were transferred due to this demand, draw a [1].", 
+            "type": "non_demand", 
             "actions": [
               "base_oars_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "011",
-      "name": "Pottery",
-      "age": 1,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[leaf]",
-        "bottomCenter": "[leaf]",
-        "bottomRight": "[leaf]"
-      },
+        "topLeft": "[castle]", 
+        "bottomLeft": "[crown]", 
+        "bottomRight": "[castle]"
+      }, 
+      "id": "010"
+    }, 
+    {
+      "name": "Pottery", 
+      "color": "blue", 
+      "age": 1, 
       "dogma": {
-        "iconType": "[leaf]",
+        "iconType": "[leaf]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "you may return up to three cards from your hand. If you returned any cards, draw and score a card of value equal to the number of cards you returned.",
+            "text": "you may return up to three cards from your hand. If you returned any cards, draw and score a card of value equal to the number of cards you returned.", 
+            "type": "non_demand", 
             "actions": [
               "base_pottery_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "Draw a [1].",
+            "text": "Draw a [1].", 
+            "type": "non_demand", 
             "actions": [
               "base_pottery_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "012",
-      "name": "Sailing",
-      "age": 1,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[crown]",
-        "bottomLeft": "[crown]",
-        "bottomRight": "[leaf]"
-      },
+        "bottomLeft": "[leaf]", 
+        "bottomRight": "[leaf]", 
+        "bottomCenter": "[leaf]"
+      }, 
+      "id": "011"
+    }, 
+    {
+      "name": "Sailing", 
+      "color": "green", 
+      "age": 1, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw and meld a [1].",
+            "text": "Draw and meld a [1].", 
+            "type": "non_demand", 
             "actions": [
               "base_sailing_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "013",
-      "name": "The Wheel",
-      "age": 1,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[castle]",
-        "bottomCenter": "[castle]",
-        "bottomRight": "[castle]"
-      },
+        "topLeft": "[crown]", 
+        "bottomLeft": "[crown]", 
+        "bottomRight": "[leaf]"
+      }, 
+      "id": "012"
+    }, 
+    {
+      "name": "The Wheel", 
+      "color": "green", 
+      "age": 1, 
       "dogma": {
-        "iconType": "[castle]",
+        "iconType": "[castle]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw two [1].",
+            "text": "Draw two [1].", 
+            "type": "non_demand", 
             "actions": [
               "base_the_wheel_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "014",
-      "name": "Tools",
-      "age": 1,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[lightbulb]",
-        "bottomRight": "[castle]"
-      },
+        "bottomLeft": "[castle]", 
+        "bottomRight": "[castle]", 
+        "bottomCenter": "[castle]"
+      }, 
+      "id": "013"
+    }, 
+    {
+      "name": "Tools", 
+      "color": "blue", 
+      "age": 1, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw a [2].",
+            "text": "Draw a [2].", 
+            "type": "non_demand", 
             "actions": [
               "base_tools_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "015",
-      "name": "Writing",
-      "age": 1,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[lightbulb]",
-        "bottomRight": "[crown]"
-      },
+        "bottomLeft": "[lightbulb]", 
+        "bottomRight": "[castle]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "014"
+    }, 
+    {
+      "name": "Writing", 
+      "color": "blue", 
+      "age": 1, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may return three cards from your hand. If you do, draw and meld a [3].",
+            "text": "You may return three cards from your hand. If you do, draw and meld a [3].", 
+            "type": "non_demand", 
             "actions": [
               "base_writing_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may return a [3] from your hand. If you do, draw three [1].",
+            "text": "You may return a [3] from your hand. If you do, draw three [1].", 
+            "type": "non_demand", 
             "actions": [
               "base_writing_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "016",
-      "name": "Calendar",
-      "age": 2,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[leaf]",
-        "bottomCenter": "[leaf]",
-        "bottomRight": "[lightbulb]"
-      },
+        "bottomLeft": "[lightbulb]", 
+        "bottomRight": "[crown]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "015"
+    }, 
+    {
+      "name": "Calendar", 
+      "color": "blue", 
+      "age": 2, 
       "dogma": {
-        "iconType": "[leaf]",
+        "iconType": "[leaf]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "If you have more cards in your score pile than in your hand, draw two [3].",
+            "text": "If you have more cards in your score pile than in your hand, draw two [3].", 
+            "type": "non_demand", 
             "actions": [
               "base_calendar_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "017",
-      "name": "Canal Building",
-      "age": 2,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[crown]",
-        "bottomCenter": "[leaf]",
-        "bottomRight": "[crown]"
-      },
+        "bottomLeft": "[leaf]", 
+        "bottomRight": "[lightbulb]", 
+        "bottomCenter": "[leaf]"
+      }, 
+      "id": "016"
+    }, 
+    {
+      "name": "Canal Building", 
+      "color": "yellow", 
+      "age": 2, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may exchange all the highest cards in your hand with all the highest cards in your score pile.",
+            "text": "You may exchange all the highest cards in your hand with all the highest cards in your score pile.", 
+            "type": "non_demand", 
             "actions": [
               "base_canal_building_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "018",
-      "name": "Construction",
-      "age": 2,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[castle]",
-        "bottomCenter": "[castle]",
-        "bottomRight": "[castle]"
-      },
+        "bottomLeft": "[crown]", 
+        "bottomRight": "[crown]", 
+        "bottomCenter": "[leaf]"
+      }, 
+      "id": "017"
+    }, 
+    {
+      "name": "Construction", 
+      "color": "red", 
+      "age": 2, 
       "dogma": {
-        "iconType": "[castle]",
+        "iconType": "[castle]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand that you transfer two cards from your hand to my hand, then draw a [2]!",
+            "text": "I demand that you transfer two cards from your hand to my hand, then draw a [2]!", 
+            "type": "demand", 
             "actions": [
               "base_construction_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "If you are the only player with five top cards, claim the Empire achievement",
+            "text": "If you are the only player with five top cards, claim the Empire achievement", 
+            "type": "non_demand", 
             "actions": [
               "base_construction_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "019",
-      "name": "Currency",
-      "age": 2,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[leaf]",
-        "bottomLeft": "[crown]",
-        "bottomRight": "[crown]"
-      },
+        "topLeft": "[castle]", 
+        "bottomRight": "[castle]", 
+        "bottomCenter": "[castle]"
+      }, 
+      "id": "018"
+    }, 
+    {
+      "name": "Currency", 
+      "color": "green", 
+      "age": 2, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may return any number of cards from your hand. If you do, draw and score a [2] card for every different value of card you returned.",
+            "text": "You may return any number of cards from your hand. If you do, draw and score a [2] card for every different value of card you returned.", 
+            "type": "non_demand", 
             "actions": [
               "base_currency_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "020",
-      "name": "Fermenting",
-      "age": 2,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[leaf]",
-        "bottomLeft": "[leaf]",
-        "bottomRight": "[castle]"
-      },
+        "topLeft": "[leaf]", 
+        "bottomLeft": "[crown]", 
+        "bottomRight": "[crown]"
+      }, 
+      "id": "019"
+    }, 
+    {
+      "name": "Fermenting", 
+      "color": "yellow", 
+      "age": 2, 
       "dogma": {
-        "iconType": "[leaf]",
+        "iconType": "[leaf]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw and tuck a [2] card for every two [leaf] icons on your board.",
+            "text": "Draw and tuck a [2] card for every two [leaf] icons on your board.", 
+            "type": "non_demand", 
             "actions": [
               "base_fermenting_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "021",
-      "name": "Mapmaking",
-      "age": 2,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[crown]",
-        "bottomCenter": "[crown]",
+        "topLeft": "[leaf]", 
+        "bottomLeft": "[leaf]", 
         "bottomRight": "[castle]"
-      },
+      }, 
+      "id": "020"
+    }, 
+    {
+      "name": "Mapmaking", 
+      "color": "green", 
+      "age": 2, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer a [1] from your score pile to my score pile.",
+            "text": "I demand you transfer a [1] from your score pile to my score pile.", 
+            "type": "demand", 
             "actions": [
               "base_mapmaking_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "If any card was transferred due to this demand, draw and score a [1].",
+            "text": "If any card was transferred due to this demand, draw and score a [1].", 
+            "type": "non_demand", 
             "actions": [
               "base_mapmaking_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "022",
-      "name": "Mathematics",
-      "age": 2,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[crown]",
-        "bottomRight": "[lightbulb]"
-      },
+        "bottomLeft": "[crown]", 
+        "bottomRight": "[castle]", 
+        "bottomCenter": "[crown]"
+      }, 
+      "id": "021"
+    }, 
+    {
+      "name": "Mathematics", 
+      "color": "blue", 
+      "age": 2, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may return a card from your hand. If you do, draw and meld a card of value one higher than the card you returned.",
+            "text": "You may return a card from your hand. If you do, draw and meld a card of value one higher than the card you returned.", 
+            "type": "non_demand", 
             "actions": [
               "base_mathematics_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "023",
-      "name": "Monotheism",
-      "age": 2,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[castle]",
-        "bottomCenter": "[castle]",
-        "bottomRight": "[castle]"
-      },
+        "bottomLeft": "[lightbulb]", 
+        "bottomRight": "[lightbulb]", 
+        "bottomCenter": "[crown]"
+      }, 
+      "id": "022"
+    }, 
+    {
+      "name": "Monotheism", 
+      "color": "purple", 
+      "age": 2, 
       "dogma": {
-        "iconType": "[castle]",
+        "iconType": "[castle]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer a top card on your board of a different color from any card on my board to my score pile! If you do, draw and tuck a [1]!",
+            "text": "I demand you transfer a top card on your board of a different color from any card on my board to my score pile! If you do, draw and tuck a [1]!", 
+            "type": "demand", 
             "actions": [
               "base_monotheism_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "Draw and tuck a [1].",
+            "text": "Draw and tuck a [1].", 
+            "type": "non_demand", 
             "actions": [
               "base_monotheism_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "024",
-      "name": "Philosophy",
-      "age": 2,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[lightbulb]",
-        "bottomRight": "[lightbulb]"
-      },
+        "bottomLeft": "[castle]", 
+        "bottomRight": "[castle]", 
+        "bottomCenter": "[castle]"
+      }, 
+      "id": "023"
+    }, 
+    {
+      "name": "Philosophy", 
+      "color": "purple", 
+      "age": 2, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may splay left any one color of your cards.",
+            "text": "You may splay left any one color of your cards.", 
+            "type": "non_demand", 
             "actions": [
               "base_philosophy_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may score a card from your hand.",
+            "text": "You may score a card from your hand.", 
+            "type": "non_demand", 
             "actions": [
               "base_philosophy_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "025",
-      "name": "Road Building",
-      "age": 2,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[castle]",
-        "bottomCenter": "[castle]",
-        "bottomRight": "[castle]"
-      },
+        "bottomLeft": "[lightbulb]", 
+        "bottomRight": "[lightbulb]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "024"
+    }, 
+    {
+      "name": "Road Building", 
+      "color": "red", 
+      "age": 2, 
       "dogma": {
-        "iconType": "[castle]",
+        "iconType": "[castle]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may meld one or two cards from your hand. If you melded two, you may transfer your top red card to another player's board.  In exchange, transfer that player's top green card to your board.",
+            "text": "You may meld one or two cards from your hand. If you melded two, you may transfer your top red card to another player's board.  In exchange, transfer that player's top green card to your board.", 
+            "type": "non_demand", 
             "actions": [
               "base_road_building_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "026",
-      "name": "Alchemy",
-      "age": 3,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[leaf]",
-        "bottomCenter": "[castle]",
-        "bottomRight": "[castle]"
-      },
+        "topLeft": "[castle]", 
+        "bottomRight": "[castle]", 
+        "bottomCenter": "[castle]"
+      }, 
+      "id": "025"
+    }, 
+    {
+      "name": "Alchemy", 
+      "color": "blue", 
+      "age": 3, 
       "dogma": {
-        "iconType": "[castle]",
+        "iconType": "[castle]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw and reveal a [4] for every 3 [castle] icons on your board. if any of the drawn cards are red, return all the cards drawn and all cards in your hand. Otherwise, keep them.",
+            "text": "Draw and reveal a [4] for every 3 [castle] icons on your board. if any of the drawn cards are red, return all the cards drawn and all cards in your hand. Otherwise, keep them.", 
+            "type": "non_demand", 
             "actions": [
               "base_alchemy_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "Meld a card from your hand and score a card from your hand.",
+            "text": "Meld a card from your hand and score a card from your hand.", 
+            "type": "non_demand", 
             "actions": [
               "base_alchemy_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "027",
-      "name": "Compass",
-      "age": 3,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[crown]",
-        "bottomCenter": "[crown]",
-        "bottomRight": "[leaf]"
-      },
+        "bottomLeft": "[leaf]", 
+        "bottomRight": "[castle]", 
+        "bottomCenter": "[castle]"
+      }, 
+      "id": "026"
+    }, 
+    {
+      "name": "Compass", 
+      "color": "green", 
+      "age": 3, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer a top card non-green card with a [leaf] from your board to my board, and then transfer a top card without a [leaf] from my board to your board.",
+            "text": "I demand you transfer a top card non-green card with a [leaf] from your board to my board, and then transfer a top card without a [leaf] from my board to your board.", 
+            "type": "demand", 
             "actions": [
               "base_compass_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "028",
-      "name": "Education",
-      "age": 3,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[lightbulb]",
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[lightbulb]"
-      },
+        "bottomLeft": "[crown]", 
+        "bottomRight": "[leaf]", 
+        "bottomCenter": "[crown]"
+      }, 
+      "id": "027"
+    }, 
+    {
+      "name": "Education", 
+      "color": "purple", 
+      "age": 3, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may return the highest card from your score pile.  If you do, draw a card of value two higher than the highest card remaining in your score pile.",
+            "text": "You may return the highest card from your score pile.  If you do, draw a card of value two higher than the highest card remaining in your score pile.", 
+            "type": "non_demand", 
             "actions": [
               "base_education_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "029",
-      "name": "Engineering",
-      "age": 3,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[castle]",
-        "topCenter": "[lightbulb]",
-        "bottomLeft": "[castle]"
-      },
+        "topLeft": "[lightbulb]", 
+        "bottomLeft": "[lightbulb]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "028"
+    }, 
+    {
+      "name": "Engineering", 
+      "color": "red", 
+      "age": 3, 
       "dogma": {
-        "iconType": "[castle]",
+        "iconType": "[castle]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer all top cards with a [castle] icon from your board to my score pile.",
+            "text": "I demand you transfer all top cards with a [castle] icon from your board to my score pile.", 
+            "type": "demand", 
             "actions": [
               "base_engineering_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may splay your red cards left.",
+            "text": "You may splay your red cards left.", 
+            "type": "non_demand", 
             "actions": [
               "base_engineering_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "030",
-      "name": "Feudalism",
-      "age": 3,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[castle]",
-        "bottomCenter": "[leaf]",
-        "bottomRight": "[castle]"
-      },
+        "topLeft": "[castle]", 
+        "topCenter": "[lightbulb]", 
+        "bottomLeft": "[castle]"
+      }, 
+      "id": "029"
+    }, 
+    {
+      "name": "Feudalism", 
+      "color": "purple", 
+      "age": 3, 
       "dogma": {
-        "iconType": "[castle]",
+        "iconType": "[castle]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer a card with a [castle] icon from your hand to my hand.",
+            "text": "I demand you transfer a card with a [castle] icon from your hand to my hand.", 
+            "type": "demand", 
             "actions": [
               "base_feudalism_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may splay your yellow or purple cards left.",
+            "text": "You may splay your yellow or purple cards left.", 
+            "type": "non_demand", 
             "actions": [
               "base_feudalism_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "031",
-      "name": "Machinery",
-      "age": 3,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[leaf]",
-        "bottomLeft": "[leaf]",
-        "bottomRight": "[castle]"
-      },
+        "bottomLeft": "[castle]", 
+        "bottomRight": "[castle]", 
+        "bottomCenter": "[leaf]"
+      }, 
+      "id": "030"
+    }, 
+    {
+      "name": "Machinery", 
+      "color": "yellow", 
+      "age": 3, 
       "dogma": {
-        "iconType": "[leaf]",
+        "iconType": "[leaf]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you exchange all cards in your hand with all the highest cards in my hand.",
+            "text": "I demand you exchange all cards in your hand with all the highest cards in my hand.", 
+            "type": "demand", 
             "actions": [
               "base_machinery_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "Score a card from your hand with a [castle]. You may splay your red cards left",
+            "text": "Score a card from your hand with a [castle]. You may splay your red cards left", 
+            "type": "non_demand", 
             "actions": [
               "base_machinery_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "032",
-      "name": "Medicine",
-      "age": 3,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[crown]",
-        "bottomLeft": "[leaf]",
-        "bottomCenter": "[leaf]"
-      },
+        "topLeft": "[leaf]", 
+        "bottomLeft": "[leaf]", 
+        "bottomRight": "[castle]"
+      }, 
+      "id": "031"
+    }, 
+    {
+      "name": "Medicine", 
+      "color": "yellow", 
+      "age": 3, 
       "dogma": {
-        "iconType": "[leaf]",
+        "iconType": "[leaf]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you exchange the highest card in your score pilewith the lowest card in my score pile.",
+            "text": "I demand you exchange the highest card in your score pilewith the lowest card in my score pile.", 
+            "type": "demand", 
             "actions": [
               "base_medicine_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "033",
-      "name": "Optics",
-      "age": 3,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[crown]",
-        "bottomLeft": "[crown]",
-        "bottomCenter": "[crown]"
-      },
+        "topLeft": "[crown]", 
+        "bottomLeft": "[leaf]", 
+        "bottomCenter": "[leaf]"
+      }, 
+      "id": "032"
+    }, 
+    {
+      "name": "Optics", 
+      "color": "red", 
+      "age": 3, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw and meld a [3]. If it has a [crown], draw and score a [4].  Otherwise, transfer a card from your score pile to the score pile of an opponent with fewer points than you.",
+            "text": "Draw and meld a [3]. If it has a [crown], draw and score a [4].  Otherwise, transfer a card from your score pile to the score pile of an opponent with fewer points than you.", 
+            "type": "non_demand", 
             "actions": [
               "base_optics_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "034",
-      "name": "Paper",
-      "age": 3,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[lightbulb]",
-        "bottomRight": "[crown]"
-      },
+        "topLeft": "[crown]", 
+        "bottomLeft": "[crown]", 
+        "bottomCenter": "[crown]"
+      }, 
+      "id": "033"
+    }, 
+    {
+      "name": "Paper", 
+      "color": "green", 
+      "age": 3, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may splay your green or blue cards left.",
+            "text": "You may splay your green or blue cards left.", 
+            "type": "non_demand", 
             "actions": [
               "base_paper_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "Draw a [4] for every color you have splayed left.",
+            "text": "Draw a [4] for every color you have splayed left.", 
+            "type": "non_demand", 
             "actions": [
               "base_paper_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "035",
-      "name": "Translation",
-      "age": 3,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[crown]",
-        "bottomCenter": "[crown]",
-        "bottomRight": "[crown]"
-      },
+        "bottomLeft": "[lightbulb]", 
+        "bottomRight": "[crown]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "034"
+    }, 
+    {
+      "name": "Translation", 
+      "color": "blue", 
+      "age": 3, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may meld all the cards in your score pile.  If you meld one, you must meld them all.",
+            "text": "You may meld all the cards in your score pile.  If you meld one, you must meld them all.", 
+            "type": "non_demand", 
             "actions": [
               "base_translation_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "If each top card on your board has a [crown], claim the World achievement.",
+            "text": "If each top card on your board has a [crown], claim the World achievement.", 
+            "type": "non_demand", 
             "actions": [
               "base_translation_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "036",
-      "name": "Anatomy",
-      "age": 4,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[leaf]",
-        "bottomLeft": "[leaf]",
-        "bottomCenter": "[leaf]"
-      },
+        "bottomLeft": "[crown]", 
+        "bottomRight": "[crown]", 
+        "bottomCenter": "[crown]"
+      }, 
+      "id": "035"
+    }, 
+    {
+      "name": "Anatomy", 
+      "color": "yellow", 
+      "age": 4, 
       "dogma": {
-        "iconType": "[leaf]",
+        "iconType": "[leaf]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you you return a card from your score pile! If you do, return a top card of equal value from your board!",
+            "text": "I demand you you return a card from your score pile! If you do, return a top card of equal value from your board!", 
+            "type": "demand", 
             "actions": [
               "base_anatomy_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "037",
-      "name": "Colonialism",
-      "age": 4,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[factory]",
-        "bottomCenter": "[lightbulb]",
-        "bottomRight": "[factory]"
-      },
+        "topLeft": "[leaf]", 
+        "bottomLeft": "[leaf]", 
+        "bottomCenter": "[leaf]"
+      }, 
+      "id": "036"
+    }, 
+    {
+      "name": "Colonialism", 
+      "color": "red", 
+      "age": 4, 
       "dogma": {
-        "iconType": "[factory]",
+        "iconType": "[factory]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw and tuck a [3]. If it has a [crown], repeat this dogma effect.",
+            "text": "Draw and tuck a [3]. If it has a [crown], repeat this dogma effect.", 
+            "type": "non_demand", 
             "actions": [
               "base_colonialism_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "038",
-      "name": "Enterprise",
-      "age": 4,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[crown]",
-        "bottomCenter": "[crown]",
-        "bottomRight": "[crown]"
-      },
+        "bottomLeft": "[factory]", 
+        "bottomRight": "[factory]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "037"
+    }, 
+    {
+      "name": "Enterprise", 
+      "color": "purple", 
+      "age": 4, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer a top non-purple card with a [crown] from your board to my board! If you do, draw and meld a [4]!",
+            "text": "I demand you transfer a top non-purple card with a [crown] from your board to my board! If you do, draw and meld a [4]!", 
+            "type": "demand", 
             "actions": [
               "base_enterprise_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may splay your green cards right.",
+            "text": "You may splay your green cards right.", 
+            "type": "non_demand", 
             "actions": [
               "base_enterprise_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "039",
-      "name": "Experimentation",
-      "age": 4,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[lightbulb]",
-        "bottomRight": "[lightbulb]"
-      },
+        "bottomLeft": "[crown]", 
+        "bottomRight": "[crown]", 
+        "bottomCenter": "[crown]"
+      }, 
+      "id": "038"
+    }, 
+    {
+      "name": "Experimentation", 
+      "color": "blue", 
+      "age": 4, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw and meld a [5].",
+            "text": "Draw and meld a [5].", 
+            "type": "non_demand", 
             "actions": [
               "base_experimentation_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "040",
-      "name": "Gunpowder",
-      "age": 4,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[factory]",
-        "bottomCenter": "[crown]",
-        "bottomRight": "[factory]"
-      },
+        "bottomLeft": "[lightbulb]", 
+        "bottomRight": "[lightbulb]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "039"
+    }, 
+    {
+      "name": "Gunpowder", 
+      "color": "red", 
+      "age": 4, 
       "dogma": {
-        "iconType": "[factory]",
+        "iconType": "[factory]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer a top card with a [castle] from your board to my score pile!",
+            "text": "I demand you transfer a top card with a [castle] from your board to my score pile!", 
+            "type": "demand", 
             "actions": [
               "base_gunpowder_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "If any card was transferred due to this demand, draw and score a [2].",
+            "text": "If any card was transferred due to this demand, draw and score a [2].", 
+            "type": "non_demand", 
             "actions": [
               "base_gunpowder_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "041",
-      "name": "Invention",
-      "age": 4,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[lightbulb]",
-        "bottomRight": "[factory]"
-      },
+        "bottomLeft": "[factory]", 
+        "bottomRight": "[factory]", 
+        "bottomCenter": "[crown]"
+      }, 
+      "id": "040"
+    }, 
+    {
+      "name": "Invention", 
+      "color": "green", 
+      "age": 4, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may splay right any one color of your cards currently splayed left. If you do, draw and score a [4].",
+            "text": "You may splay right any one color of your cards currently splayed left. If you do, draw and score a [4].", 
+            "type": "non_demand", 
             "actions": [
               "base_invention_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "If you have all five colors splayed, each in any direction, claim the Wonder achievement.",
+            "text": "If you have all five colors splayed, each in any direction, claim the Wonder achievement.", 
+            "type": "non_demand", 
             "actions": [
               "base_invention_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "042",
-      "name": "Navigation",
-      "age": 4,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[crown]",
-        "bottomCenter": "[crown]",
-        "bottomRight": "[crown]"
-      },
+        "bottomLeft": "[lightbulb]", 
+        "bottomRight": "[factory]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "041"
+    }, 
+    {
+      "name": "Navigation", 
+      "color": "green", 
+      "age": 4, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer a [2] or [3] from your score pile to my score pile!",
+            "text": "I demand you transfer a [2] or [3] from your score pile to my score pile!", 
+            "type": "demand", 
             "actions": [
               "base_navigation_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "043",
-      "name": "Perspective",
-      "age": 4,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[lightbulb]",
-        "bottomRight": "[leaf]"
-      },
+        "bottomLeft": "[crown]", 
+        "bottomRight": "[crown]", 
+        "bottomCenter": "[crown]"
+      }, 
+      "id": "042"
+    }, 
+    {
+      "name": "Perspective", 
+      "color": "yellow", 
+      "age": 4, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may return a card from your hand. If you do, score a card in your hand for every two [lightbulb] icons on your board.",
+            "text": "You may return a card from your hand. If you do, score a card in your hand for every two [lightbulb] icons on your board.", 
+            "type": "non_demand", 
             "actions": [
               "base_perspective_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "044",
-      "name": "Printing Press",
-      "age": 4,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[lightbulb]",
-        "bottomRight": "[crown]"
-      },
+        "bottomLeft": "[lightbulb]", 
+        "bottomRight": "[leaf]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "043"
+    }, 
+    {
+      "name": "Printing Press", 
+      "color": "blue", 
+      "age": 4, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may return a card from your score pile. If you do, draw a card of value two higher than the top purple card on your board.",
+            "text": "You may return a card from your score pile. If you do, draw a card of value two higher than the top purple card on your board.", 
+            "type": "non_demand", 
             "actions": [
               "base_printing_press_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may splay your blue cards right.",
+            "text": "You may splay your blue cards right.", 
+            "type": "non_demand", 
             "actions": [
               "base_printing_press_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "045",
-      "name": "Reformation",
-      "age": 4,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[leaf]",
-        "bottomLeft": "[leaf]",
-        "bottomRight": "[leaf]"
-      },
+        "bottomLeft": "[lightbulb]", 
+        "bottomRight": "[crown]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "044"
+    }, 
+    {
+      "name": "Reformation", 
+      "color": "purple", 
+      "age": 4, 
       "dogma": {
-        "iconType": "[leaf]",
+        "iconType": "[leaf]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may tuck a card from your hand for every two [leaf] icons on your board.",
+            "text": "You may tuck a card from your hand for every two [leaf] icons on your board.", 
+            "type": "non_demand", 
             "actions": [
               "base_reformation_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may splay your yellow or purple cards right.",
+            "text": "You may splay your yellow or purple cards right.", 
+            "type": "non_demand", 
             "actions": [
               "base_reformation_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "046",
-      "name": "Astronomy",
-      "age": 5,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[crown]",
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[lightbulb]"
-      },
+        "topLeft": "[leaf]", 
+        "bottomLeft": "[leaf]", 
+        "bottomRight": "[leaf]"
+      }, 
+      "id": "045"
+    }, 
+    {
+      "name": "Astronomy", 
+      "color": "purple", 
+      "age": 5, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw and reveal a [6]. If the card is green or blue, meld it and repeat this dogma effect.",
+            "text": "Draw and reveal a [6]. If the card is green or blue, meld it and repeat this dogma effect.", 
+            "type": "non_demand", 
             "actions": [
               "base_astronomy_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "If all non-purple top cards are [6] or higher, claim the Universe achievement.",
+            "text": "If all non-purple top cards are [6] or higher, claim the Universe achievement.", 
+            "type": "non_demand", 
             "actions": [
               "base_astronomy_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "047",
-      "name": "Banking",
-      "age": 5,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[factory]",
-        "bottomLeft": "[crown]",
-        "bottomRight": "[crown]"
-      },
+        "topLeft": "[crown]", 
+        "bottomLeft": "[lightbulb]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "046"
+    }, 
+    {
+      "name": "Banking", 
+      "color": "green", 
+      "age": 5, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer a top non-green card with a [factory] from your board to my board! If you do, draw and score a [5].",
+            "text": "I demand you transfer a top non-green card with a [factory] from your board to my board! If you do, draw and score a [5].", 
+            "type": "demand", 
             "actions": [
               "base_banking_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may splay your green cards right.",
+            "text": "You may splay your green cards right.", 
+            "type": "non_demand", 
             "actions": [
               "base_banking_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "048",
-      "name": "Chemistry",
-      "age": 5,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[factory]",
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[factory]"
-      },
+        "topLeft": "[factory]", 
+        "bottomLeft": "[crown]", 
+        "bottomRight": "[crown]"
+      }, 
+      "id": "047"
+    }, 
+    {
+      "name": "Chemistry", 
+      "color": "blue", 
+      "age": 5, 
       "dogma": {
-        "iconType": "[factory]",
+        "iconType": "[factory]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may splay your blue cards right.",
+            "text": "You may splay your blue cards right.", 
+            "type": "non_demand", 
             "actions": [
               "base_chemistry_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "Draw and score a card of value one higher than the highest top card on your board and then return a card from your score pile.",
+            "text": "Draw and score a card of value one higher than the highest top card on your board and then return a card from your score pile.", 
+            "type": "non_demand", 
             "actions": [
               "base_chemistry_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "049",
-      "name": "Coal",
-      "age": 5,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[factory]",
-        "bottomLeft": "[factory]",
+        "topLeft": "[factory]", 
+        "bottomLeft": "[lightbulb]", 
         "bottomCenter": "[factory]"
-      },
+      }, 
+      "id": "048"
+    }, 
+    {
+      "name": "Coal", 
+      "color": "red", 
+      "age": 5, 
       "dogma": {
-        "iconType": "[factory]",
+        "iconType": "[factory]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw and tuck a [5].",
+            "text": "Draw and tuck a [5].", 
+            "type": "non_demand", 
             "actions": [
               "base_coal_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may splay your red cards right.",
+            "text": "You may splay your red cards right.", 
+            "type": "non_demand", 
             "actions": [
               "base_coal_2"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may score any one of your top cards. If you do, also score the card beneath it.",
+            "text": "You may score any one of your top cards. If you do, also score the card beneath it.", 
+            "type": "non_demand", 
             "actions": [
               "base_coal_3"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "050",
-      "name": "Measurement",
-      "age": 5,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[lightbulb]",
-        "bottomLeft": "[leaf]",
-        "bottomCenter": "[lightbulb]"
-      },
+        "topLeft": "[factory]", 
+        "bottomLeft": "[factory]", 
+        "bottomCenter": "[factory]"
+      }, 
+      "id": "049"
+    }, 
+    {
+      "name": "Measurement", 
+      "color": "green", 
+      "age": 5, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may return a card from your hand. If you do, splay any of one color of your cards right, and draw a card of value equal to the number of cards of the color on your board.",
+            "text": "You may return a card from your hand. If you do, splay any of one color of your cards right, and draw a card of value equal to the number of cards of the color on your board.", 
+            "type": "non_demand", 
             "actions": [
               "base_measurement_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "051",
-      "name": "Physics",
-      "age": 5,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[factory]",
-        "bottomLeft": "[lightbulb]",
+        "topLeft": "[lightbulb]", 
+        "bottomLeft": "[leaf]", 
         "bottomCenter": "[lightbulb]"
-      },
+      }, 
+      "id": "050"
+    }, 
+    {
+      "name": "Physics", 
+      "color": "blue", 
+      "age": 5, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw three [6] and reveal them.  If two or more are of the same color, return the drawn cards and all the cards in your hand.  Otherwise, keep them.",
+            "text": "Draw three [6] and reveal them.  If two or more are of the same color, return the drawn cards and all the cards in your hand.  Otherwise, keep them.", 
+            "type": "non_demand", 
             "actions": [
               "base_physics_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "052",
-      "name": "Societies",
-      "age": 5,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[crown]",
-        "bottomCenter": "[lightbulb]",
-        "bottomRight": "[crown]"
-      },
+        "topLeft": "[factory]", 
+        "bottomLeft": "[lightbulb]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "051"
+    }, 
+    {
+      "name": "Societies", 
+      "color": "purple", 
+      "age": 5, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer a top non-purple card with a [lightbulb] from your board to my board! If you do, draw and score a [5].",
+            "text": "I demand you transfer a top non-purple card with a [lightbulb] from your board to my board! If you do, draw and score a [5].", 
+            "type": "demand", 
             "actions": [
               "base_societies_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "053",
-      "name": "Statistics",
-      "age": 5,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[leaf]",
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[leaf]"
-      },
+        "topLeft": "[crown]", 
+        "bottomRight": "[crown]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "052"
+    }, 
+    {
+      "name": "Statistics", 
+      "color": "yellow", 
+      "age": 5, 
       "dogma": {
-        "iconType": "[leaf]",
+        "iconType": "[leaf]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer the highest card from your score pile to your hand! If you do, and have only one card in hand afterwards repeat this demand!",
+            "text": "I demand you transfer the highest card from your score pile to your hand! If you do, and have only one card in hand afterwards repeat this demand!", 
+            "type": "demand", 
             "actions": [
               "base_statistics_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may splay your yellow cards right.",
+            "text": "You may splay your yellow cards right.", 
+            "type": "non_demand", 
             "actions": [
               "base_statistics_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "054",
-      "name": "Steam Engine",
-      "age": 5,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[factory]",
-        "bottomCenter": "[crown]",
-        "bottomRight": "[factory]"
-      },
+        "topLeft": "[leaf]", 
+        "bottomLeft": "[lightbulb]", 
+        "bottomCenter": "[leaf]"
+      }, 
+      "id": "053"
+    }, 
+    {
+      "name": "Steam Engine", 
+      "color": "yellow", 
+      "age": 5, 
       "dogma": {
-        "iconType": "[factory]",
+        "iconType": "[factory]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw and tuck two [4], then score your bottom yellow card.",
+            "text": "Draw and tuck two [4], then score your bottom yellow card.", 
+            "type": "non_demand", 
             "actions": [
               "base_steam_engine_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "055",
-      "name": "The Pirate Code",
-      "age": 5,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[crown]",
-        "bottomLeft": "[factory]",
+        "bottomLeft": "[factory]", 
+        "bottomRight": "[factory]", 
         "bottomCenter": "[crown]"
-      },
+      }, 
+      "id": "054"
+    }, 
+    {
+      "name": "The Pirate Code", 
+      "color": "red", 
+      "age": 5, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer two cards of value [4] from you score pile to my score pile!",
+            "text": "I demand you transfer two cards of value [4] from you score pile to my score pile!", 
+            "type": "demand", 
             "actions": [
               "base_the_pirate_code_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "If any card was transferred due to the demand, score the lowest top card with a [crown] from your board.",
+            "text": "If any card was transferred due to the demand, score the lowest top card with a [crown] from your board.", 
+            "type": "non_demand", 
             "actions": [
               "base_the_pirate_code_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "056",
-      "name": "Atomic Theory",
-      "age": 6,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[lightbulb]",
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[lightbulb]"
-      },
+        "topLeft": "[crown]", 
+        "bottomLeft": "[factory]", 
+        "bottomCenter": "[crown]"
+      }, 
+      "id": "055"
+    }, 
+    {
+      "name": "Atomic Theory", 
+      "color": "blue", 
+      "age": 6, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may splay your blue cards right.",
+            "text": "You may splay your blue cards right.", 
+            "type": "non_demand", 
             "actions": [
               "base_atomic_theory_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "Draw and meld a [7].",
+            "text": "Draw and meld a [7].", 
+            "type": "non_demand", 
             "actions": [
               "base_atomic_theory_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "057",
-      "name": "Canning",
-      "age": 6,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[factory]",
-        "bottomCenter": "[leaf]",
-        "bottomRight": "[factory]"
-      },
+        "topLeft": "[lightbulb]", 
+        "bottomLeft": "[lightbulb]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "056"
+    }, 
+    {
+      "name": "Canning", 
+      "color": "yellow", 
+      "age": 6, 
       "dogma": {
-        "iconType": "[factory]",
+        "iconType": "[factory]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may draw and tuck a [6]. If you do score all your top cards without a [factory].",
+            "text": "You may draw and tuck a [6]. If you do score all your top cards without a [factory].", 
+            "type": "non_demand", 
             "actions": [
               "base_canning_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may splay your yellow cards right.",
+            "text": "You may splay your yellow cards right.", 
+            "type": "non_demand", 
             "actions": [
               "base_canning_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "058",
-      "name": "Classification",
-      "age": 6,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[lightbulb]",
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[lightbulb]"
-      },
+        "bottomLeft": "[factory]", 
+        "bottomRight": "[factory]", 
+        "bottomCenter": "[leaf]"
+      }, 
+      "id": "057"
+    }, 
+    {
+      "name": "Classification", 
+      "color": "green", 
+      "age": 6, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Reveal the color of a card from your hand. Take into your hand all cards of that color from all other players' hands. Then, meld all cards of that color from your hand.",
+            "text": "Reveal the color of a card from your hand. Take into your hand all cards of that color from all other players' hands. Then, meld all cards of that color from your hand.", 
+            "type": "non_demand", 
             "actions": [
               "base_classification_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "059",
-      "name": "Democracy",
-      "age": 6,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[crown]",
-        "bottomLeft": "[lightbulb]",
+        "topLeft": "[lightbulb]", 
+        "bottomLeft": "[lightbulb]", 
         "bottomCenter": "[lightbulb]"
-      },
+      }, 
+      "id": "058"
+    }, 
+    {
+      "name": "Democracy", 
+      "color": "purple", 
+      "age": 6, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may return any number of cards from your hand. If you have returned more cards than any other player due to Democracy this phase, draw and score a [8].",
+            "text": "You may return any number of cards from your hand. If you have returned more cards than any other player due to Democracy this phase, draw and score a [8].", 
+            "type": "non_demand", 
             "actions": [
               "base_democracy_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "060",
-      "name": "Emancipation",
-      "age": 6,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[factory]",
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[factory]"
-      },
+        "topLeft": "[crown]", 
+        "bottomLeft": "[lightbulb]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "059"
+    }, 
+    {
+      "name": "Emancipation", 
+      "color": "purple", 
+      "age": 6, 
       "dogma": {
-        "iconType": "[factory]",
+        "iconType": "[factory]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer a card from your hand to my score pile! If you do, draw a [6].",
+            "text": "I demand you transfer a card from your hand to my score pile! If you do, draw a [6].", 
+            "type": "demand", 
             "actions": [
               "base_emancipation_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may splay your red or purple cards right.",
+            "text": "You may splay your red or purple cards right.", 
+            "type": "non_demand", 
             "actions": [
               "base_emancipation_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "061",
-      "name": "Encyclopedia",
-      "age": 6,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[crown]",
-        "bottomCenter": "[crown]",
-        "bottomRight": "[crown]"
-      },
+        "topLeft": "[factory]", 
+        "bottomLeft": "[lightbulb]", 
+        "bottomCenter": "[factory]"
+      }, 
+      "id": "060"
+    }, 
+    {
+      "name": "Encyclopedia", 
+      "color": "blue", 
+      "age": 6, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may meld all the highest cards from your score pile.  If you meld one of the highest, you must meld all of the highest.",
+            "text": "You may meld all the highest cards from your score pile.  If you meld one of the highest, you must meld all of the highest.", 
+            "type": "non_demand", 
             "actions": [
               "base_encyclopedia_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "062",
-      "name": "Industrialization",
-      "age": 6,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[crown]",
-        "bottomLeft": "[factory]",
-        "bottomCenter": "[factory]"
-      },
+        "bottomLeft": "[crown]", 
+        "bottomRight": "[crown]", 
+        "bottomCenter": "[crown]"
+      }, 
+      "id": "061"
+    }, 
+    {
+      "name": "Industrialization", 
+      "color": "red", 
+      "age": 6, 
       "dogma": {
-        "iconType": "[factory]",
+        "iconType": "[factory]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw and tuck a [6] for every two [factory] icons on your board.",
+            "text": "Draw and tuck a [6] for every two [factory] icons on your board.", 
+            "type": "non_demand", 
             "actions": [
               "base_industrialization_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may splay your red or purple cards right.",
+            "text": "You may splay your red or purple cards right.", 
+            "type": "non_demand", 
             "actions": [
               "base_industrialization_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "063",
-      "name": "Machine Tools",
-      "age": 6,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[factory]",
-        "bottomLeft": "[factory]",
-        "bottomRight": "[factory]"
-      },
+        "topLeft": "[crown]", 
+        "bottomLeft": "[factory]", 
+        "bottomCenter": "[factory]"
+      }, 
+      "id": "062"
+    }, 
+    {
+      "name": "Machine Tools", 
+      "color": "red", 
+      "age": 6, 
       "dogma": {
-        "iconType": "[factory]",
+        "iconType": "[factory]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw and score a card of value equal to the highest card in your score pile.",
+            "text": "Draw and score a card of value equal to the highest card in your score pile.", 
+            "type": "non_demand", 
             "actions": [
               "base_machine_tools_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "064",
-      "name": "Metric System",
-      "age": 6,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[factory]",
-        "bottomCenter": "[crown]",
-        "bottomRight": "[crown]"
-      },
+        "topLeft": "[factory]", 
+        "bottomLeft": "[factory]", 
+        "bottomRight": "[factory]"
+      }, 
+      "id": "063"
+    }, 
+    {
+      "name": "Metric System", 
+      "color": "green", 
+      "age": 6, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "If your green cards are splayed right, you may splay any color of your cards right.",
+            "text": "If your green cards are splayed right, you may splay any color of your cards right.", 
+            "type": "non_demand", 
             "actions": [
               "base_metric_system_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may splay your green cards right.",
+            "text": "You may splay your green cards right.", 
+            "type": "non_demand", 
             "actions": [
               "base_metric_system_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "065",
-      "name": "Vaccination",
-      "age": 6,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[leaf]",
-        "bottomLeft": "[factory]",
-        "bottomCenter": "[leaf]"
-      },
+        "bottomLeft": "[factory]", 
+        "bottomRight": "[crown]", 
+        "bottomCenter": "[crown]"
+      }, 
+      "id": "064"
+    }, 
+    {
+      "name": "Vaccination", 
+      "color": "yellow", 
+      "age": 6, 
       "dogma": {
-        "iconType": "[leaf]",
+        "iconType": "[leaf]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you you return all the lowest cards from your score pile! If you returned, draw and meld a [6]!",
+            "text": "I demand you you return all the lowest cards from your score pile! If you returned, draw and meld a [6]!", 
+            "type": "demand", 
             "actions": [
               "base_vaccination_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "If any card was returned as a result of the demand, draw and meld a [7].",
+            "text": "If any card was returned as a result of the demand, draw and meld a [7].", 
+            "type": "non_demand", 
             "actions": [
               "base_vaccination_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "066",
-      "name": "Bicycle",
-      "age": 7,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[crown]",
-        "bottomLeft": "[crown]",
-        "bottomCenter": "[clock]"
-      },
+        "topLeft": "[leaf]", 
+        "bottomLeft": "[factory]", 
+        "bottomCenter": "[leaf]"
+      }, 
+      "id": "065"
+    }, 
+    {
+      "name": "Bicycle", 
+      "color": "green", 
+      "age": 7, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may exchange all the cards in your hand with all the cards in your score pile. If you exchange one, you must exchange them all.",
+            "text": "You may exchange all the cards in your hand with all the cards in your score pile. If you exchange one, you must exchange them all.", 
+            "type": "non_demand", 
             "actions": [
               "base_bicycle_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "067",
-      "name": "Combustion",
-      "age": 7,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[crown]",
-        "bottomLeft": "[crown]",
-        "bottomCenter": "[factory]"
-      },
+        "topLeft": "[crown]", 
+        "bottomLeft": "[crown]", 
+        "bottomCenter": "[clock]"
+      }, 
+      "id": "066"
+    }, 
+    {
+      "name": "Combustion", 
+      "color": "red", 
+      "age": 7, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer two cards from your score pile to my score pile.",
+            "text": "I demand you transfer two cards from your score pile to my score pile.", 
+            "type": "demand", 
             "actions": [
               "base_combustion_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "068",
-      "name": "Electricity",
-      "age": 7,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[lightbulb]",
-        "bottomLeft": "[factory]",
-        "bottomRight": "[factory]"
-      },
+        "topLeft": "[crown]", 
+        "bottomLeft": "[crown]", 
+        "bottomCenter": "[factory]"
+      }, 
+      "id": "067"
+    }, 
+    {
+      "name": "Electricity", 
+      "color": "green", 
+      "age": 7, 
       "dogma": {
-        "iconType": "[factory]",
+        "iconType": "[factory]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Return all top cards without a [factory], then draw an [8] for each card you returned.",
+            "text": "Return all top cards without a [factory], then draw an [8] for each card you returned.", 
+            "type": "non_demand", 
             "actions": [
               "base_electricity_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "069",
-      "name": "Evolution",
-      "age": 7,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[lightbulb]",
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[lightbulb]"
-      },
+        "topLeft": "[lightbulb]", 
+        "bottomLeft": "[factory]", 
+        "bottomRight": "[factory]"
+      }, 
+      "id": "068"
+    }, 
+    {
+      "name": "Evolution", 
+      "color": "blue", 
+      "age": 7, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may choose to either draw and score an [8] and then return a card from your score pile, or draw a card of value one higher than the highest card in your score pile.",
+            "text": "You may choose to either draw and score an [8] and then return a card from your score pile, or draw a card of value one higher than the highest card in your score pile.", 
+            "type": "non_demand", 
             "actions": [
               "base_evolution_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "070",
-      "name": "Explosives",
-      "age": 7,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[factory]",
-        "bottomCenter": "[factory]",
-        "bottomRight": "[factory]"
-      },
+        "topLeft": "[lightbulb]", 
+        "bottomLeft": "[lightbulb]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "069"
+    }, 
+    {
+      "name": "Explosives", 
+      "color": "red", 
+      "age": 7, 
       "dogma": {
-        "iconType": "[factory]",
+        "iconType": "[factory]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer your three highest cards from your hand to my hand!  If you do, and then you have no cards in hand, draw a [7]!",
+            "text": "I demand you transfer your three highest cards from your hand to my hand!  If you do, and then you have no cards in hand, draw a [7]!", 
+            "type": "demand", 
             "actions": [
               "base_explosives_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "071",
-      "name": "Lighting",
-      "age": 7,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[leaf]",
-        "bottomCenter": "[clock]",
-        "bottomRight": "[leaf]"
-      },
+        "bottomLeft": "[factory]", 
+        "bottomRight": "[factory]", 
+        "bottomCenter": "[factory]"
+      }, 
+      "id": "070"
+    }, 
+    {
+      "name": "Lighting", 
+      "color": "purple", 
+      "age": 7, 
       "dogma": {
-        "iconType": "[leaf]",
+        "iconType": "[leaf]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may tuck up to three cards from your hand.  If you do, draw and score a [7] for every different value of card you tucked",
+            "text": "You may tuck up to three cards from your hand.  If you do, draw and score a [7] for every different value of card you tucked", 
+            "type": "non_demand", 
             "actions": [
               "base_lighting_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "072",
-      "name": "Publications",
-      "age": 7,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[clock]",
-        "bottomRight": "[lightbulb]"
-      },
+        "bottomLeft": "[leaf]", 
+        "bottomRight": "[leaf]", 
+        "bottomCenter": "[clock]"
+      }, 
+      "id": "071"
+    }, 
+    {
+      "name": "Publications", 
+      "color": "blue", 
+      "age": 7, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may rearrange one color of your cards on your board.",
+            "text": "You may rearrange one color of your cards on your board.", 
+            "type": "non_demand", 
             "actions": [
               "base_publications_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may splay your yellow or blue cards up.",
+            "text": "You may splay your yellow or blue cards up.", 
+            "type": "non_demand", 
             "actions": [
               "base_publications_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "073",
-      "name": "Railroad",
-      "age": 7,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[clock]",
-        "bottomLeft": "[factory]",
+        "bottomLeft": "[lightbulb]", 
+        "bottomRight": "[lightbulb]", 
         "bottomCenter": "[clock]"
-      },
+      }, 
+      "id": "072"
+    }, 
+    {
+      "name": "Railroad", 
+      "color": "purple", 
+      "age": 7, 
       "dogma": {
-        "iconType": "[clock]",
+        "iconType": "[clock]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Return all cards from your hand and draw three [6].",
+            "text": "Return all cards from your hand and draw three [6].", 
+            "type": "non_demand", 
             "actions": [
               "base_railroad_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may splay up any one color of your cards currently splayed right.",
+            "text": "You may splay up any one color of your cards currently splayed right.", 
+            "type": "non_demand", 
             "actions": [
               "base_railroad_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "074",
-      "name": "Refrigeration",
-      "age": 7,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[leaf]",
-        "bottomCenter": "[leaf]",
-        "bottomRight": "[crown]"
-      },
+        "topLeft": "[clock]", 
+        "bottomLeft": "[factory]", 
+        "bottomCenter": "[clock]"
+      }, 
+      "id": "073"
+    }, 
+    {
+      "name": "Refrigeration", 
+      "color": "yellow", 
+      "age": 7, 
       "dogma": {
-        "iconType": "[leaf]",
+        "iconType": "[leaf]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you return half (rounded down) of the cards in your hand.",
+            "text": "I demand you return half (rounded down) of the cards in your hand.", 
+            "type": "demand", 
             "actions": [
               "base_refrigeration_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may score a card from your hand.",
+            "text": "You may score a card from your hand.", 
+            "type": "non_demand", 
             "actions": [
               "base_refrigeration_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "075",
-      "name": "Sanitation",
-      "age": 7,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[leaf]",
-        "bottomLeft": "[leaf]",
-        "bottomRight": "[leaf]"
-      },
+        "bottomLeft": "[leaf]", 
+        "bottomRight": "[crown]", 
+        "bottomCenter": "[leaf]"
+      }, 
+      "id": "074"
+    }, 
+    {
+      "name": "Sanitation", 
+      "color": "yellow", 
+      "age": 7, 
       "dogma": {
-        "iconType": "[leaf]",
+        "iconType": "[leaf]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you exchange the two highest cards in your hand for the lowest card in my hand!",
+            "text": "I demand you exchange the two highest cards in your hand for the lowest card in my hand!", 
+            "type": "demand", 
             "actions": [
               "base_sanitation_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "076",
-      "name": "Antibiotics",
-      "age": 8,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[leaf]",
-        "bottomLeft": "[leaf]",
-        "bottomCenter": "[leaf]"
-      },
+        "topLeft": "[leaf]", 
+        "bottomLeft": "[leaf]", 
+        "bottomRight": "[leaf]"
+      }, 
+      "id": "075"
+    }, 
+    {
+      "name": "Antibiotics", 
+      "color": "yellow", 
+      "age": 8, 
       "dogma": {
-        "iconType": "[leaf]",
+        "iconType": "[leaf]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may return up to three cards from your hand.  For every different value card you returned, draw and score two [8].",
+            "text": "You may return up to three cards from your hand.  For every different value card you returned, draw and score two [8].", 
+            "type": "non_demand", 
             "actions": [
               "base_antibiotics_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "077",
-      "name": "Corporations",
-      "age": 8,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[factory]",
-        "bottomCenter": "[factory]",
-        "bottomRight": "[crown]"
-      },
+        "topLeft": "[leaf]", 
+        "bottomLeft": "[leaf]", 
+        "bottomCenter": "[leaf]"
+      }, 
+      "id": "076"
+    }, 
+    {
+      "name": "Corporations", 
+      "color": "green", 
+      "age": 8, 
       "dogma": {
-        "iconType": "[factory]",
+        "iconType": "[factory]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer a top non-green card with a [factory] from your board to my score pile!  If you do draw and meld an [8]!",
+            "text": "I demand you transfer a top non-green card with a [factory] from your board to my score pile!  If you do draw and meld an [8]!", 
+            "type": "demand", 
             "actions": [
               "base_corporations_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "Draw and meld an [8] card.",
+            "text": "Draw and meld an [8] card.", 
+            "type": "non_demand", 
             "actions": [
               "base_corporations_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "078",
-      "name": "Empiricism",
-      "age": 8,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[lightbulb]",
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[lightbulb]"
-      },
+        "bottomLeft": "[factory]", 
+        "bottomRight": "[crown]", 
+        "bottomCenter": "[factory]"
+      }, 
+      "id": "077"
+    }, 
+    {
+      "name": "Empiricism", 
+      "color": "purple", 
+      "age": 8, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Chose two colors, then draw and reveal a [9].  If it is either of the colors you chose, meld it and splay that volor of your cards up.",
+            "text": "Chose two colors, then draw and reveal a [9].  If it is either of the colors you chose, meld it and splay that volor of your cards up.", 
+            "type": "non_demand", 
             "actions": [
               "base_empiricism_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "If you have twenty or more [lightbulb] icons on your board, you win.",
+            "text": "If you have twenty or more [lightbulb] icons on your board, you win.", 
+            "type": "non_demand", 
             "actions": [
               "base_empiricism_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "079",
-      "name": "Flight",
-      "age": 8,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[crown]",
-        "bottomCenter": "[clock]",
-        "bottomRight": "[crown]"
-      },
+        "topLeft": "[lightbulb]", 
+        "bottomLeft": "[lightbulb]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "078"
+    }, 
+    {
+      "name": "Flight", 
+      "color": "red", 
+      "age": 8, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "If your red cards are splayed up,  you may splay any color of your cards up.",
+            "text": "If your red cards are splayed up,  you may splay any color of your cards up.", 
+            "type": "non_demand", 
             "actions": [
               "base_flight_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may splay your red cards up.",
+            "text": "You may splay your red cards up.", 
+            "type": "non_demand", 
             "actions": [
               "base_flight_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "080",
-      "name": "Mass Media",
-      "age": 8,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[lightbulb]",
-        "bottomCenter": "[clock]",
-        "bottomRight": "[lightbulb]"
-      },
+        "topLeft": "[crown]", 
+        "bottomRight": "[crown]", 
+        "bottomCenter": "[clock]"
+      }, 
+      "id": "079"
+    }, 
+    {
+      "name": "Mass Media", 
+      "color": "green", 
+      "age": 8, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may may return a card from your hand.  If you do, choose a value and return all cards of that value from all score piles",
+            "text": "You may may return a card from your hand.  If you do, choose a value and return all cards of that value from all score piles", 
+            "type": "non_demand", 
             "actions": [
               "base_mass_media_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may splay your purple cards up.",
+            "text": "You may splay your purple cards up.", 
+            "type": "non_demand", 
             "actions": [
               "base_mass_media_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "081",
-      "name": "Mobility",
-      "age": 8,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[factory]",
-        "bottomCenter": "[clock]",
-        "bottomRight": "[factory]"
-      },
+        "topLeft": "[lightbulb]", 
+        "bottomRight": "[lightbulb]", 
+        "bottomCenter": "[clock]"
+      }, 
+      "id": "080"
+    }, 
+    {
+      "name": "Mobility", 
+      "color": "red", 
+      "age": 8, 
       "dogma": {
-        "iconType": "[factory]",
+        "iconType": "[factory]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer your two highest non-red cards without a [factory] from your board to my score pile!  If you transferred any cards, draw an [8]!",
+            "text": "I demand you transfer your two highest non-red cards without a [factory] from your board to my score pile!  If you transferred any cards, draw an [8]!", 
+            "type": "demand", 
             "actions": [
               "base_mobility_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "082",
-      "name": "Quantum Theory",
-      "age": 8,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[clock]",
-        "bottomLeft": "[clock]",
+        "bottomLeft": "[factory]", 
+        "bottomRight": "[factory]", 
         "bottomCenter": "[clock]"
-      },
+      }, 
+      "id": "081"
+    }, 
+    {
+      "name": "Quantum Theory", 
+      "color": "blue", 
+      "age": 8, 
       "dogma": {
-        "iconType": "[clock]",
+        "iconType": "[clock]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may return up to two cards from your hand.  If you return two, draw a [10] and then draw and score a [10].",
+            "text": "You may return up to two cards from your hand.  If you return two, draw a [10] and then draw and score a [10].", 
+            "type": "non_demand", 
             "actions": [
               "base_quantum_theory_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "083",
-      "name": "Rocketry",
-      "age": 8,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[clock]",
-        "bottomLeft": "[clock]",
+        "topLeft": "[clock]", 
+        "bottomLeft": "[clock]", 
         "bottomCenter": "[clock]"
-      },
+      }, 
+      "id": "082"
+    }, 
+    {
+      "name": "Rocketry", 
+      "color": "blue", 
+      "age": 8, 
       "dogma": {
-        "iconType": "[clock]",
+        "iconType": "[clock]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Return a card in any other player's score pile for every two [clock] icons on your board.",
+            "text": "Return a card in any other player's score pile for every two [clock] icons on your board.", 
+            "type": "non_demand", 
             "actions": [
               "base_rocketry_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "084",
-      "name": "Skyscrapers",
-      "age": 8,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[factory]",
-        "bottomCenter": "[crown]",
-        "bottomRight": "[crown]"
-      },
+        "topLeft": "[clock]", 
+        "bottomLeft": "[clock]", 
+        "bottomCenter": "[clock]"
+      }, 
+      "id": "083"
+    }, 
+    {
+      "name": "Skyscrapers", 
+      "color": "yellow", 
+      "age": 8, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer a top non-yellow card with a [clock] icon from your board to my board!  If you do, score the card beneath it, and return all other cards from that pile!",
+            "text": "I demand you transfer a top non-yellow card with a [clock] icon from your board to my board!  If you do, score the card beneath it, and return all other cards from that pile!", 
+            "type": "demand", 
             "actions": [
               "base_skyscrapers_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "085",
-      "name": "Socialism",
-      "age": 8,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[leaf]",
-        "bottomLeft": "[leaf]",
-        "bottomCenter": "[leaf]"
-      },
+        "bottomLeft": "[factory]", 
+        "bottomRight": "[crown]", 
+        "bottomCenter": "[crown]"
+      }, 
+      "id": "084"
+    }, 
+    {
+      "name": "Socialism", 
+      "color": "purple", 
+      "age": 8, 
       "dogma": {
-        "iconType": "[leaf]",
+        "iconType": "[leaf]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may tuck all cards from your hand.  If you tuck one, you must tuck them all.  If you tucked at least one purple card, take all the lowest  cards from each other player's hand into your hand.",
+            "text": "You may tuck all cards from your hand.  If you tuck one, you must tuck them all.  If you tucked at least one purple card, take all the lowest  cards from each other player's hand into your hand.", 
+            "type": "non_demand", 
             "actions": [
               "base_socialism_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "086",
-      "name": "Collaboration",
-      "age": 9,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[crown]",
-        "bottomCenter": "[clock]",
-        "bottomRight": "[crown]"
-      },
+        "topLeft": "[leaf]", 
+        "bottomLeft": "[leaf]", 
+        "bottomCenter": "[leaf]"
+      }, 
+      "id": "085"
+    }, 
+    {
+      "name": "Collaboration", 
+      "color": "green", 
+      "age": 9, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you draw two [9] and reveal them.  Transfer the card of my choice to my board, meld the other.",
+            "text": "I demand you draw two [9] and reveal them.  Transfer the card of my choice to my board, meld the other.", 
+            "type": "demand", 
             "actions": [
               "base_collaboration_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "If you have ten or more green cards on your board, you win.",
+            "text": "If you have ten or more green cards on your board, you win.", 
+            "type": "non_demand", 
             "actions": [
               "base_collaboration_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "087",
-      "name": "Composities",
-      "age": 9,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[factory]",
-        "bottomLeft": "[factory]",
-        "bottomRight": "[factory]"
-      },
+        "bottomLeft": "[crown]", 
+        "bottomRight": "[crown]", 
+        "bottomCenter": "[clock]"
+      }, 
+      "id": "086"
+    }, 
+    {
+      "name": "Composities", 
+      "color": "red", 
+      "age": 9, 
       "dogma": {
-        "iconType": "[factory]",
+        "iconType": "[factory]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you transfer all but one card from your hand to my hand!  Also, transfer the highest card from your score pile to my score pile!",
+            "text": "I demand you transfer all but one card from your hand to my hand!  Also, transfer the highest card from your score pile to my score pile!", 
+            "type": "demand", 
             "actions": [
               "base_composities_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "088",
-      "name": "Computers",
-      "age": 9,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[clock]",
-        "bottomCenter": "[clock]",
+        "topLeft": "[factory]", 
+        "bottomLeft": "[factory]", 
         "bottomRight": "[factory]"
-      },
+      }, 
+      "id": "087"
+    }, 
+    {
+      "name": "Computers", 
+      "color": "blue", 
+      "age": 9, 
       "dogma": {
-        "iconType": "[clock]",
+        "iconType": "[clock]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may splay your red cards or green cards up.",
+            "text": "You may splay your red cards or green cards up.", 
+            "type": "non_demand", 
             "actions": [
               "base_computers_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "Draw and meld a [10], then execute its non-demand dogma effects for yourself only.",
+            "text": "Draw and meld a [10], then execute its non-demand dogma effects for yourself only.", 
+            "type": "non_demand", 
             "actions": [
               "base_computers_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "089",
-      "name": "Ecology",
-      "age": 9,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[leaf]",
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[lightbulb]"
-      },
+        "topLeft": "[clock]", 
+        "bottomRight": "[factory]", 
+        "bottomCenter": "[clock]"
+      }, 
+      "id": "088"
+    }, 
+    {
+      "name": "Ecology", 
+      "color": "yellow", 
+      "age": 9, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may return a card from your hand.  If you do, score a card from your hand and draw two [10].",
+            "text": "You may return a card from your hand.  If you do, score a card from your hand and draw two [10].", 
+            "type": "non_demand", 
             "actions": [
               "base_ecology_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "090",
-      "name": "Fission",
-      "age": 9,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[clock]",
-        "bottomCenter": "[clock]",
-        "bottomRight": "[clock]"
-      },
+        "topLeft": "[leaf]", 
+        "bottomLeft": "[lightbulb]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "089"
+    }, 
+    {
+      "name": "Fission", 
+      "color": "red", 
+      "age": 9, 
       "dogma": {
-        "iconType": "[clock]",
+        "iconType": "[clock]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you draw a [10]! If it is red junk all hands, boards, and score piles from the game!  If this occurs, the dogma action is complete.",
+            "text": "I demand you draw a [10]! If it is red junk all hands, boards, and score piles from the game!  If this occurs, the dogma action is complete.", 
+            "type": "demand", 
             "actions": [
               "base_fission_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "Return a top card other than Fisson from any players board.",
+            "text": "Return a top card other than Fisson from any players board.", 
+            "type": "non_demand", 
             "actions": [
               "base_fission_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "091",
-      "name": "Genetics",
-      "age": 9,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[lightbulb]",
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[lightbulb]"
-      },
+        "bottomLeft": "[clock]", 
+        "bottomRight": "[clock]", 
+        "bottomCenter": "[clock]"
+      }, 
+      "id": "090"
+    }, 
+    {
+      "name": "Genetics", 
+      "color": "blue", 
+      "age": 9, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw and meld a [10].  Score all cards beneath it.",
+            "text": "Draw and meld a [10].  Score all cards beneath it.", 
+            "type": "non_demand", 
             "actions": [
               "base_genetics_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "092",
-      "name": "Genetics",
-      "age": 9,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[lightbulb]",
-        "bottomLeft": "[lightbulb]",
+        "topLeft": "[lightbulb]", 
+        "bottomLeft": "[lightbulb]", 
         "bottomCenter": "[lightbulb]"
-      },
+      }, 
+      "id": "091"
+    }, 
+    {
+      "name": "Genetics", 
+      "color": "blue", 
+      "age": 9, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw and meld a [10].  Score all cards beneath it.",
+            "text": "Draw and meld a [10].  Score all cards beneath it.", 
+            "type": "non_demand", 
             "actions": [
               "base_genetics_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "093",
-      "name": "Satellites",
-      "age": 9,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[clock]",
-        "bottomCenter": "[clock]",
-        "bottomRight": "[clock]"
-      },
+        "topLeft": "[lightbulb]", 
+        "bottomLeft": "[lightbulb]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "092"
+    }, 
+    {
+      "name": "Satellites", 
+      "color": "green", 
+      "age": 9, 
       "dogma": {
-        "iconType": "[clock]",
+        "iconType": "[clock]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Return all cards from your hand and draw three [8].",
+            "text": "Return all cards from your hand and draw three [8].", 
+            "type": "non_demand", 
             "actions": [
               "base_satellites_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may splay your purple cards up.",
+            "text": "You may splay your purple cards up.", 
+            "type": "non_demand", 
             "actions": [
               "base_satellites_2"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "Meld a card from your hamd and then execute each of its non-demand dogma effects for yourself only.",
+            "text": "Meld a card from your hamd and then execute each of its non-demand dogma effects for yourself only.", 
+            "type": "non_demand", 
             "actions": [
               "base_satellites_3"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "094",
-      "name": "Specialization",
-      "age": 9,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[factory]",
-        "bottomCenter": "[leaf]",
-        "bottomRight": "[factory]"
-      },
+        "bottomLeft": "[clock]", 
+        "bottomRight": "[clock]", 
+        "bottomCenter": "[clock]"
+      }, 
+      "id": "093"
+    }, 
+    {
+      "name": "Specialization", 
+      "color": "purple", 
+      "age": 9, 
       "dogma": {
-        "iconType": "[factory]",
+        "iconType": "[factory]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Reveal a card from your hand.  Take into your hand the top card of tha color from all other players' boards.",
+            "text": "Reveal a card from your hand.  Take into your hand the top card of tha color from all other players' boards.", 
+            "type": "non_demand", 
             "actions": [
               "base_specialization_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "You may splay your yellow or blue cards up.",
+            "text": "You may splay your yellow or blue cards up.", 
+            "type": "non_demand", 
             "actions": [
               "base_specialization_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "095",
-      "name": "Suburbia",
-      "age": 9,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[crown]",
-        "bottomCenter": "[leaf]",
-        "bottomRight": "[leaf]"
-      },
+        "bottomLeft": "[factory]", 
+        "bottomRight": "[factory]", 
+        "bottomCenter": "[leaf]"
+      }, 
+      "id": "094"
+    }, 
+    {
+      "name": "Suburbia", 
+      "color": "yellow", 
+      "age": 9, 
       "dogma": {
-        "iconType": "[leaf]",
+        "iconType": "[leaf]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may tuck any number of cards from your hand. Draw and score a [1] for each card you tucked.",
+            "text": "You may tuck any number of cards from your hand. Draw and score a [1] for each card you tucked.", 
+            "type": "non_demand", 
             "actions": [
               "base_suburbia_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "096",
-      "name": "A.I.",
-      "age": 10,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[lightbulb]",
-        "bottomLeft": "[lightbulb]",
-        "bottomCenter": "[clock]"
-      },
+        "bottomLeft": "[crown]", 
+        "bottomRight": "[leaf]", 
+        "bottomCenter": "[leaf]"
+      }, 
+      "id": "095"
+    }, 
+    {
+      "name": "A.I.", 
+      "color": "purple", 
+      "age": 10, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw and score a [10].",
+            "text": "Draw and score a [10].", 
+            "type": "non_demand", 
             "actions": [
               "base_ai_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "If Robotics and Software are top cards on any board, the player with the lowest score wins.",
+            "text": "If Robotics and Software are top cards on any board, the player with the lowest score wins.", 
+            "type": "non_demand", 
             "actions": [
               "base_ai_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "097",
-      "name": "Bioengineering",
-      "age": 10,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[lightbulb]",
-        "bottomLeft": "[clock]",
+        "topLeft": "[lightbulb]", 
+        "bottomLeft": "[lightbulb]", 
         "bottomCenter": "[clock]"
-      },
+      }, 
+      "id": "096"
+    }, 
+    {
+      "name": "Bioengineering", 
+      "color": "blue", 
+      "age": 10, 
       "dogma": {
-        "iconType": "[clock]",
+        "iconType": "[clock]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Transfer a top card with a [leaf] from any other players board to your score pile.",
+            "text": "Transfer a top card with a [leaf] from any other players board to your score pile.", 
+            "type": "non_demand", 
             "actions": [
               "base_bioengineering_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "If any player has fewer than three [leaf] icons on their board, the single player with the most [leaf] icons on their board wins.",
+            "text": "If any player has fewer than three [leaf] icons on their board, the single player with the most [leaf] icons on their board wins.", 
+            "type": "non_demand", 
             "actions": [
               "base_bioengineering_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "098",
-      "name": "Databases",
-      "age": 10,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[clock]",
-        "bottomLeft": "[clock]",
+        "topLeft": "[lightbulb]", 
+        "bottomLeft": "[clock]", 
         "bottomCenter": "[clock]"
-      },
+      }, 
+      "id": "097"
+    }, 
+    {
+      "name": "Databases", 
+      "color": "green", 
+      "age": 10, 
       "dogma": {
-        "iconType": "[clock]",
+        "iconType": "[clock]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you return half (rounded up) of the cards in your score pile!",
+            "text": "I demand you return half (rounded up) of the cards in your score pile!", 
+            "type": "demand", 
             "actions": [
               "base_databases_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "099",
-      "name": "Globalization",
-      "age": 10,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[factory]",
-        "bottomLeft": "[factory]",
-        "bottomCenter": "[factory]"
-      },
+        "topLeft": "[clock]", 
+        "bottomLeft": "[clock]", 
+        "bottomCenter": "[clock]"
+      }, 
+      "id": "098"
+    }, 
+    {
+      "name": "Globalization", 
+      "color": "yellow", 
+      "age": 10, 
       "dogma": {
-        "iconType": "[factory]",
+        "iconType": "[factory]", 
         "effects": [
           {
-            "type": "demand",
-            "text": "I demand you return a top card with a [leaf] on your board!",
+            "text": "I demand you return a top card with a [leaf] on your board!", 
+            "type": "demand", 
             "actions": [
               "base_globalization_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "Draw and score a [6].  If no player has more [leaf] icons than [factory] icons, the single player with the most points wins.",
+            "text": "Draw and score a [6].  If no player has more [leaf] icons than [factory] icons, the single player with the most points wins.", 
+            "type": "non_demand", 
             "actions": [
               "base_globalization_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "100",
-      "name": "Miniaturization",
-      "age": 10,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[lightbulb]",
-        "bottomLeft": "[clock]",
-        "bottomCenter": "[lightbulb]"
-      },
+        "topLeft": "[factory]", 
+        "bottomLeft": "[factory]", 
+        "bottomCenter": "[factory]"
+      }, 
+      "id": "099"
+    }, 
+    {
+      "name": "Miniaturization", 
+      "color": "red", 
+      "age": 10, 
       "dogma": {
-        "iconType": "[lightbulb]",
+        "iconType": "[lightbulb]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may return a card from your hand.  If you returned a [10], draw a [10] for every different value of card in your score pile.",
+            "text": "You may return a card from your hand.  If you returned a [10], draw a [10] for every different value of card in your score pile.", 
+            "type": "non_demand", 
             "actions": [
               "base_miniaturization_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "101",
-      "name": "Robotics",
-      "age": 10,
-      "color": "red",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[factory]",
-        "bottomLeft": "[clock]",
-        "bottomCenter": "[factory]"
-      },
+        "topLeft": "[lightbulb]", 
+        "bottomLeft": "[clock]", 
+        "bottomCenter": "[lightbulb]"
+      }, 
+      "id": "100"
+    }, 
+    {
+      "name": "Robotics", 
+      "color": "red", 
+      "age": 10, 
       "dogma": {
-        "iconType": "[factory]",
+        "iconType": "[factory]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Score your top green card. Draw and meld a [10], then execute its non-demand dogma effects for yourself only.",
+            "text": "Score your top green card. Draw and meld a [10], then execute its non-demand dogma effects for yourself only.", 
+            "type": "non_demand", 
             "actions": [
               "base_robotics_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "102",
-      "name": "Self Service",
-      "age": 10,
-      "color": "green",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[crown]",
-        "bottomCenter": "[crown]",
-        "bottomRight": "[crown]"
-      },
+        "topLeft": "[factory]", 
+        "bottomLeft": "[clock]", 
+        "bottomCenter": "[factory]"
+      }, 
+      "id": "101"
+    }, 
+    {
+      "name": "Self Service", 
+      "color": "green", 
+      "age": 10, 
       "dogma": {
-        "iconType": "[crown]",
+        "iconType": "[crown]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Execute the non-demand dogma effects of any other top card on your board for yourself only.",
+            "text": "Execute the non-demand dogma effects of any other top card on your board for yourself only.", 
+            "type": "non_demand", 
             "actions": [
               "base_self_service_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "If you have more achievements than any other player, you win.",
+            "text": "If you have more achievements than any other player, you win.", 
+            "type": "non_demand", 
             "actions": [
               "base_self_service_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "103",
-      "name": "Software",
-      "age": 10,
-      "color": "blue",
+      }, 
+      "trigger": null, 
       "slots": {
-        "topLeft": "[clock]",
-        "bottomLeft": "[clock]",
-        "bottomCenter": "[clock]"
-      },
+        "bottomLeft": "[crown]", 
+        "bottomRight": "[crown]", 
+        "bottomCenter": "[crown]"
+      }, 
+      "id": "102"
+    }, 
+    {
+      "name": "Software", 
+      "color": "blue", 
+      "age": 10, 
       "dogma": {
-        "iconType": "[clock]",
+        "iconType": "[clock]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "Draw and score a [10].",
+            "text": "Draw and score a [10].", 
+            "type": "non_demand", 
             "actions": [
               "base_software_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "Draw and meld two [10], then execute their non-demand dogma effects for yourself only.",
+            "text": "Draw and meld two [10], then execute their non-demand dogma effects for yourself only.", 
+            "type": "non_demand", 
             "actions": [
               "base_software_2"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "104",
-      "name": "Stem Cells",
-      "age": 10,
-      "color": "yellow",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[leaf]",
-        "bottomCenter": "[leaf]",
-        "bottomRight": "[leaf]"
-      },
+        "topLeft": "[clock]", 
+        "bottomLeft": "[clock]", 
+        "bottomCenter": "[clock]"
+      }, 
+      "id": "103"
+    }, 
+    {
+      "name": "Stem Cells", 
+      "color": "yellow", 
+      "age": 10, 
       "dogma": {
-        "iconType": "[leaf]",
+        "iconType": "[leaf]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may score all cards from your hand.  If you score one, you must score them all.",
+            "text": "You may score all cards from your hand.  If you score one, you must score them all.", 
+            "type": "non_demand", 
             "actions": [
               "base_stem_cells_1"
             ]
           }
         ]
-      }
-    },
-    {
-      "id": "105",
-      "name": "The Internet",
-      "age": 10,
-      "color": "purple",
+      }, 
+      "trigger": null, 
       "slots": {
-        "bottomLeft": "[clock]",
-        "bottomCenter": "[clock]",
-        "bottomRight": "[lightbulb]"
-      },
+        "bottomLeft": "[leaf]", 
+        "bottomRight": "[leaf]", 
+        "bottomCenter": "[leaf]"
+      }, 
+      "id": "104"
+    }, 
+    {
+      "name": "The Internet", 
+      "color": "purple", 
+      "age": 10, 
       "dogma": {
-        "iconType": "[clock]",
+        "iconType": "[clock]", 
         "effects": [
           {
-            "type": "non_demand",
-            "text": "You may splay your green cards up.",
+            "text": "You may splay your green cards up.", 
+            "type": "non_demand", 
             "actions": [
               "base_internet_1"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "Draw and score a [10].",
+            "text": "Draw and score a [10].", 
+            "type": "non_demand", 
             "actions": [
               "base_internet_2"
             ]
-          },
+          }, 
           {
-            "type": "non_demand",
-            "text": "Draw and meld a [10] for every two [clock] icons on your board.",
+            "text": "Draw and meld a [10] for every two [clock] icons on your board.", 
+            "type": "non_demand", 
             "actions": [
               "base_internet_3"
             ]
           }
         ]
-      }
+      }, 
+      "trigger": null, 
+      "slots": {
+        "bottomLeft": "[clock]", 
+        "bottomRight": "[lightbulb]", 
+        "bottomCenter": "[clock]"
+      }, 
+      "id": "105"
+    }, 
+    {
+      "name": "Monument", 
+      "color": null, 
+      "age": null, 
+      "dogma": {}, 
+      "trigger": "Claim this special achievement immediately if you tuck or score six cards during a single turn.", 
+      "slots": {}, 
+      "id": "106"
+    }, 
+    {
+      "name": "Empire", 
+      "color": null, 
+      "age": null, 
+      "dogma": {}, 
+      "trigger": "Claim this special achievement immediately if you have three or more icons of all six types: [lightbulb][leaf][factory][clock][crown][castle]", 
+      "slots": {}, 
+      "id": "107"
+    }, 
+    {
+      "name": "World", 
+      "color": null, 
+      "age": null, 
+      "dogma": {}, 
+      "trigger": "Claim this special achievement immediately if you have tweleve or more [clock] on your board.", 
+      "slots": {}, 
+      "id": "108"
+    }, 
+    {
+      "name": "Wonder", 
+      "color": null, 
+      "age": null, 
+      "dogma": {}, 
+      "trigger": "Claim this special achievement immediately if you have five or more colors on your board, and each is splayed either up or right.", 
+      "slots": {}, 
+      "id": "109"
+    }, 
+    {
+      "name": "Universe", 
+      "color": null, 
+      "age": null, 
+      "dogma": {}, 
+      "trigger": "Claim this special achievement immediately if you have five top cards, and each is of value 8 or higher.", 
+      "slots": {}, 
+      "id": "110"
     }
-  ]
+  ], 
+  "version": "1.0.0", 
+  "set": "base"
 }

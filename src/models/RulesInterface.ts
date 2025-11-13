@@ -52,7 +52,7 @@ export class RulesInterface {
         // Meld the card to the stack
         targetStack.meld(card);
 
-        console.log(`${card.cName} melded to ${this.State.getPlayerInfo(playerIndex).username}'s ${card.cColor} stack`);
+        // console.log(`${card.cName} melded to ${this.State.getPlayerInfo(playerIndex).username}'s ${card.cColor} stack`);
     }
 
     // Removes a card from a location and places on the bottom of the provided player's stack of the card's color.
@@ -79,7 +79,7 @@ export class RulesInterface {
         // tuck the card to the stack
         targetStack.tuck(card);
 
-        console.log(`${card.cName} tucked to ${this.State.getPlayerInfo(playerIndex).username}'s ${card.cColor} stack`);
+        // console.log(`${card.cName} tucked to ${this.State.getPlayerInfo(playerIndex).username}'s ${card.cColor} stack`);
     }
 
     dogmaCard(card: Card) {}
