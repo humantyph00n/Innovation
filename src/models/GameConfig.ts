@@ -1,29 +1,31 @@
+import { CardSet } from "../types/enums";
+
 export class GameConfig {
     private gcPlayers: number[];
-    private gcExpansions: string[];
+    private gcExpansions: CardSet[];
     private gcTeams: boolean;
     private gcParley: boolean;
 
-    constructor(data: { players: number[], expansions: string[], teams: boolean, parley: boolean }) {
+    constructor(data: { players: number[], expansions: CardSet[], teams: boolean, parley: boolean }) {
         this.gcPlayers = data.players;
         this.gcExpansions = data.expansions;
         this.gcTeams = data.teams;
         this.gcParley = data.parley;
     }
 
-    GetPlayers() {
+    public GetPlayers(): number[] {
         return this.gcPlayers;
     }
 
-    GetExpansions() {
+    public GetExpansions(): CardSet[] {
         return this.gcExpansions;
     }
 
-    GetTeams() {
+    public GetTeams(): boolean {
         return this.gcTeams;
     }
 
-    GetParley() {
+    public GetParley(): boolean {
         return this.gcParley;
     }
 }

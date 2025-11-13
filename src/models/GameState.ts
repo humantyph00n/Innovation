@@ -104,7 +104,7 @@ export class GameState {
     // }
 
     // Setup innovations by loading from DB and shuffling
-    SetupGame(): void {
+    private SetupGame(): void {
         // Load and setup Ages
         this.LoadInnovationsFromDB();
         this.gsInnovations.forEach((ageMap) => {
@@ -120,11 +120,20 @@ export class GameState {
         });
 
         // Setup Special Achievements
-        
+        this.gsSpecialAchievements[CardSet.BASE] = new Map<string, Card>();
+        this.gsSpecialAchievements[CardSet.BASE].push(this.gsCardDB.getCardByName("Monument"));
+        this.gsSpecialAchievements[CardSet.BASE].push(this.gsCardDB.getCardByName("Empire"));
+        this.gsSpecialAchievements[CardSet.BASE].push(this.gsCardDB.getCardByName("World"));
+        this.gsSpecialAchievements[CardSet.BASE].push(this.gsCardDB.getCardByName("Wonder"));
+        this.gsSpecialAchievements[CardSet.BASE].push(this.gsCardDB.getCardByName("Universe"));
+
+        for (const expansion of this.gsConfig.GetExpansions()) {
+            this.gsSpecialAchievements[expansion] = new Map<string, Card>();
+        }
     }
 
     // Load ages from CardDatabase into gsInnovations structure
-    LoadInnovationsFromDB() {
+    private LoadInnovationsFromDB(): void {
         this.loadCardSet(CardSet.BASE);
 
         for (const expansion of this.gsConfig.GetExpansions()) {
@@ -132,7 +141,7 @@ export class GameState {
         }
     }
 
-    private loadCardSet(cardSet: string) {
+    private loadCardSet(cardSet: CardSet): void {
         const cards = this.gsCardDB.getCardsBySet(cardSet);
         if (!cards) return;
 
@@ -153,10 +162,19 @@ export class GameState {
     }
     
     // Shuffle cards within an age
-    private ShuffleAge(age: Card[]) {
+    private ShuffleAge(age: Card[]): void {
         for (let i = age.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
             [age[i], age[j]] = [age[j], age[i]];
+        }
+    }
+
+    // Load Special Achievements from CardDatabase into gsSpecialAchievements structure
+    private LoadSpecialAchievementsFromDB(cardSet: CardSet): void {
+        this.gsSpecialAchievements[cardSet] = new Map<string, Card>();
+
+        for (const expansion of this.gsConfig.GetExpansions()) {
+            this.loadCardSet(expansion);
         }
     }
 

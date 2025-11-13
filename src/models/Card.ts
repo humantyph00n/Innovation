@@ -64,7 +64,7 @@ export class Card {
   }
 
   // Create a Card instance from JSON data
-  public static fromJSON(json: any): Card {
+  public static fromJSON(json: any, cardSet: CardSet): Card {
     // Convert slots object to Map if needed
     let slotsMap: Map<string, string>;
     if (json.slots instanceof Map) {
@@ -77,7 +77,7 @@ export class Card {
 
     return new Card({
       id: json.id,
-      set: json.set,
+      set: cardSet,
       name: json.name,
       age: json.age,
       color: json.color,

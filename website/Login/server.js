@@ -113,7 +113,14 @@ const isAuthenticated = (req, res, next) => {
 
 // Initialize CardDatabase singleton then load the cardsets
 const cardDatabase = CardDatabase.getInstance();
-cardDatabase.loadFromFile( CardSet.BASE, '../../src/base.json');
+// NOTE: loading card data may be done elsewhere in your app; keep this here for now
+try {
+    // the CardDatabase API expects a file path; adjust if your implementation differs
+    // using an absolute path here for clarity
+    cardDatabase.loadFromFile(CardSet.BASE, 'c:\\Users\\Darin\\Projects\\Innovation\\src\\base.json').catch(err => console.error('Card DB load error:', err));
+} catch (err) {
+    console.error('Card DB load threw:', err);
+}
 
 // Routes
 app.get('/', (req, res) => {
@@ -243,3 +250,77 @@ app.get('/api/check-auth', (req, res) => {
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });
+
+// --- Game routing (HTTP) --------------------------------------------------
+// Simple in-memory registry of GameState instances. Replace with your actual
+// game registry or persistence layer as needed.
+// const { GameState } = require('../../src/models/GameState');
+// const games = new Map(); // gameId -> GameState
+// const gameQueues = new Map(); // gameId -> Promise (simple FIFO chain)
+
+// function enqueueGameAction(gameId, fn) {
+//     const prev = gameQueues.get(gameId) || Promise.resolve();
+//     const next = prev.then(() => fn()).catch(err => {
+//         console.error('Error during game action:', err);
+//     });
+//     gameQueues.set(gameId, next);
+//     // cleanup when done
+//     next.finally(() => {
+//         if (gameQueues.get(gameId) === next) gameQueues.delete(gameId);
+//     });
+//     return next;
+// }
+
+// // Allowlist of GameState methods we permit clients to invoke via routing.
+// // Keep this small and explicit to avoid exposing internal APIs.
+// const allowedActions = new Set([
+//     'drawCard', 'meldCard', 'dogmaCard', 'achieveCard', 'decreeCard',
+//     'chooseCard', 'chooseValue', 'addToPlayerHand', 'removeFromPlayerHand'
+// ]);
+
+// /**
+//  * POST /api/game/action
+//  * body: { gameId: string, action: string, args?: any[] }
+//  * Session must contain userId
+//  */
+// app.post('/api/game/action', isAuthenticated, async (req, res) => {
+//     try {
+//         const { gameId, action, args } = req.body;
+//         if (!gameId || !action) return res.status(400).json({ error: 'gameId and action required' });
+
+//         const game = games.get(gameId);
+//         if (!game) return res.status(404).json({ error: 'game not found' });
+
+//         // Authorize: ensure user is part of the game
+//         const userId = req.session.userId;
+//         const playerIndex = typeof game.getPlayerIndexByUserId === 'function' ? game.getPlayerIndexByUserId(userId) : -1;
+//         if (playerIndex === -1) return res.status(403).json({ error: 'not a participant in game' });
+
+//         if (!allowedActions.has(action)) return res.status(400).json({ error: 'action not allowed' });
+
+//         // Enqueue to serialize modifications to the same game
+//         await enqueueGameAction(gameId, async () => {
+//             // Call the method on the GameState instance
+//             const fn = game[action];
+//             if (typeof fn !== 'function') throw new Error(`Game does not implement ${action}`);
+
+//             // If args provided, assume it's an array to spread; otherwise none.
+//             const result = await fn.apply(game, Array.isArray(args) ? args : []);
+
+//             // Optionally persist or broadcast here (not implemented)
+//             res.json({ success: true, result });
+//         });
+//     } catch (err) {
+//         console.error('Route error:', err);
+//         if (!res.headersSent) res.status(500).json({ error: 'internal_server_error', details: err.message });
+//     }
+// });
+
+// // Helper to register a GameState instance with a stable gameId. Call this
+// // from wherever you create games on the server.
+// function registerGame(gameId, gameStateInstance) {
+//     games.set(gameId, gameStateInstance);
+// }
+
+// // Export registry functions for other modules to use (if required)
+// module.exports.registerGame = registerGame;
