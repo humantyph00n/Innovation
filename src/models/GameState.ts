@@ -61,9 +61,9 @@ export class GameState {
         this.gsCardDB = CardDatabase.getInstance();
 
         // Initialize ages and achievements 
-        this.gsInnovations = new Map<string, Map<number, Card[]>>();
+        this.gsInnovations = new Map();
         this.gsAchievements = [];
-        this.gsSpecialAchievements = new Map<string, Map<string, Card>>();
+        this.gsSpecialAchievements = new Map();
         //this.SetupGame();
         
         // Initialize player arrays
@@ -104,7 +104,7 @@ export class GameState {
     // }
 
     // Setup innovations by loading from DB and shuffling
-    private SetupGame(): void {
+    public SetupGame(): void {
         // Load and setup Ages
         this.LoadInnovationsFromDB();
         this.gsInnovations.forEach((ageMap) => {
@@ -116,7 +116,7 @@ export class GameState {
 
         // Setup Achievements
         this.gsInnovations[CardSet.BASE].forEach((age) => {
-            if (age !== 0 && age !== age.length) this.gsAchievements.push(age.splice(0, 1));
+            if (age !== 0 && age !== age.length) this.gsAchievements.push(age.shift());
         });
 
         // Setup Special Achievements
@@ -147,24 +147,29 @@ export class GameState {
         }
     }
 
+    // Load a specific card set into gsInnovations
     private loadCardSet(cardSet: CardSet): void {
         const cards = this.gsCardDB.getCardsBySet(cardSet);
         if (!cards) return;
 
         // Use reduce for functional grouping
-        const ageMap = cards.reduce((map, card) => {
-            if (!map.has(card.cAge)) {
-                map.set(card.cAge, []);
+        this.gsInnovations[cardSet] = cards.reduce((map, card) => {
+            if (card.cAge !== null) {
+                if (!map.has(card.cAge))
+                    map.set(card.cAge, []);
+
+                map.get(card.cAge).push(card);
             }
-            map.get(card.cAge).push(card);
+            else {
+                // Handle cards without a valid age
+                if (!this.gsSpecialAchievements[cardSet])
+                    this.gsSpecialAchievements[cardSet] = new Map<string, Card>();
+
+                this.gsSpecialAchievements[cardSet].set(card.cName, card);
+            }
 
             return map;
         }, new Map<number, Card[]>());
-
-        // Ensure all ages 1-10 exist even if empty
-        for (let age = 1; age <= 10; age++) {
-            ageMap.has(age) ? this.gsInnovations[cardSet].set(age, ageMap[age]) : this.gsInnovations[cardSet].set(age, []);
-        }
     }
     
     // Shuffle cards within an age

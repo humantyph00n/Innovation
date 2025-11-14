@@ -122,6 +122,8 @@ async function runAsyncTests() {
                 instanceID: 2001,
                 gameConfig: gameConfig
             });
+
+            gameState.SetupGame();
             
             console.log('✓ GameState created with loaded CardDatabase');
             console.log(`  - Ages map size: ${gameState.getAges()?.size || 0}`);
