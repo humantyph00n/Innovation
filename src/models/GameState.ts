@@ -14,7 +14,7 @@ import { TimginEngine } from "./TimingEngine";
 const gameStates = [];
 
 export class GameState {
-    private gsServer: any;          // Server hosting the GameState instance
+    //private gsServer: any;          // Server hosting the GameState instance
     private gsInstanceID: number;   // ID of the GameState instance
     private gsConfig: GameConfig;   // Configuration of the GameState
     private gsCardDB: CardDatabase; // Reference to the CardDatabase instance
@@ -55,7 +55,7 @@ export class GameState {
         gameConfig: GameConfig;
     }) {
         // Game State configuration
-        this.gsServer = data.server;
+        // this.gsServer = data.server;
         this.gsInstanceID = data.instanceID;
         this.gsConfig = data.gameConfig;
         this.gsCardDB = CardDatabase.getInstance();
@@ -64,7 +64,7 @@ export class GameState {
         this.gsInnovations = new Map<string, Map<number, Card[]>>();
         this.gsAchievements = [];
         this.gsSpecialAchievements = new Map<string, Map<string, Card>>();
-        this.SetupGame();
+        //this.SetupGame();
         
         // Initialize player arrays
         // this.gsPlayerIDs = data.gameConfig.GetPlayers();
@@ -116,20 +116,26 @@ export class GameState {
 
         // Setup Achievements
         this.gsInnovations[CardSet.BASE].forEach((age) => {
-            if (age !== 0 || age.length) this.gsAchievements.push(age.splice(0, 1));
+            if (age !== 0 && age !== age.length) this.gsAchievements.push(age.splice(0, 1));
         });
 
         // Setup Special Achievements
-        this.gsSpecialAchievements[CardSet.BASE] = new Map<string, Card>();
-        this.gsSpecialAchievements[CardSet.BASE].push(this.gsCardDB.getCardByName("Monument"));
-        this.gsSpecialAchievements[CardSet.BASE].push(this.gsCardDB.getCardByName("Empire"));
-        this.gsSpecialAchievements[CardSet.BASE].push(this.gsCardDB.getCardByName("World"));
-        this.gsSpecialAchievements[CardSet.BASE].push(this.gsCardDB.getCardByName("Wonder"));
-        this.gsSpecialAchievements[CardSet.BASE].push(this.gsCardDB.getCardByName("Universe"));
+        this.LoadSpecialAchievementsFromDB(CardSet.BASE);
 
-        for (const expansion of this.gsConfig.GetExpansions()) {
-            this.gsSpecialAchievements[expansion] = new Map<string, Card>();
+        if (this.gsConfig.GetExpansions().includes(CardSet.ECHOES))
+            this.LoadSpecialAchievementsFromDB(CardSet.ECHOES);
+
+        if (this.gsConfig.GetExpansions().includes(CardSet.FIGURES)) {
         }
+
+        if (this.gsConfig.GetExpansions().includes(CardSet.CITIES))
+            this.LoadSpecialAchievementsFromDB(CardSet.CITIES);
+
+        if (this.gsConfig.GetExpansions().includes(CardSet.ARTIFACTS)) {
+        }
+
+        if (this.gsConfig.GetExpansions().includes(CardSet.UNSEEN))
+            this.LoadSpecialAchievementsFromDB(CardSet.UNSEEN);
     }
 
     // Load ages from CardDatabase into gsInnovations structure
@@ -283,14 +289,14 @@ export class GameState {
     saveGameState() {}
     loadGameState() {}
 
-    private async StartGame() {
-        this.gsTimingEngine.StartGame();
+    // private async StartGame() {
+    //     this.gsTimingEngine.StartGame();
 
-        // Loop continuously while the game is running
-        while (this.gsStatus !== GameStatus.COMPLETED) {
-            this.gsTimingEngine.Update(); // Update the game state
-        }
-    }
+    //     // Loop continuously while the game is running
+    //     while (this.gsStatus !== GameStatus.COMPLETED) {
+    //         this.gsTimingEngine.Update(); // Update the game state
+    //     }
+    // }
 
     // async private RunUntilInput() {
     //     do {
