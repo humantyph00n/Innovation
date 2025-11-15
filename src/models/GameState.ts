@@ -15,6 +15,7 @@ const gameStates = [];
 
 export class GameState {
     //private gsServer: any;          // Server hosting the GameState instance
+    private seed?: number;          // Seed for random number generation
     private gsInstanceID: number;   // ID of the GameState instance
     private gsConfig: GameConfig;   // Configuration of the GameState
     private gsCardDB: CardDatabase; // Reference to the CardDatabase instance
@@ -28,14 +29,14 @@ export class GameState {
     private gsRulesInterface: RulesInterface;
     private gsHistory: GameHistory; // Record of all game actions
 
-    private gsInnovations: Map<string, Map<number, Card []>>;
-    private gsAchievements: Card [];
+    private gsInnovations: Map<string, Map<number, Card[]>>;
+    private gsAchievements: Card[];
     private gsSpecialAchievements: Map<string, Map<string, Card>>;
-    private gsDecrees: Map<Decrees, Card>;
-    private gsMuseums: Card [];
+    private gsDecrees: Map<string, Card>;
+    private gsMuseums: Card[];
 
     // Player properties as arrays
-    private gsPlayerInterfaces: PlayerInterface []; // Interfaces players use to interact with the GameState
+    private gsPlayerInterfaces: PlayerInterface[]; // Interfaces players use to interact with the GameState
     private gsHands: Card[][];
     private gsStacks: Stack[][];
     private gsScorePiles: Card[][];
@@ -51,11 +52,13 @@ export class GameState {
 
     constructor(data: {
         server?: any;
+        seed?: number;
         instanceID: number;
         gameConfig: GameConfig;
     }) {
         // Game State configuration
         // this.gsServer = data.server;
+        this.seed = data.seed;
         this.gsInstanceID = data.instanceID;
         this.gsConfig = data.gameConfig;
         this.gsCardDB = CardDatabase.getInstance();
@@ -118,24 +121,6 @@ export class GameState {
         this.gsInnovations[CardSet.BASE].forEach((age) => {
             if (age !== 0 && age !== age.length) this.gsAchievements.push(age.shift());
         });
-
-        // Setup Special Achievements
-        this.LoadSpecialAchievementsFromDB(CardSet.BASE);
-
-        if (this.gsConfig.GetExpansions().includes(CardSet.ECHOES))
-            this.LoadSpecialAchievementsFromDB(CardSet.ECHOES);
-
-        if (this.gsConfig.GetExpansions().includes(CardSet.FIGURES)) {
-        }
-
-        if (this.gsConfig.GetExpansions().includes(CardSet.CITIES))
-            this.LoadSpecialAchievementsFromDB(CardSet.CITIES);
-
-        if (this.gsConfig.GetExpansions().includes(CardSet.ARTIFACTS)) {
-        }
-
-        if (this.gsConfig.GetExpansions().includes(CardSet.UNSEEN))
-            this.LoadSpecialAchievementsFromDB(CardSet.UNSEEN);
     }
 
     // Load ages from CardDatabase into gsInnovations structure
@@ -147,8 +132,10 @@ export class GameState {
         }
     }
 
-    // Load a specific card set into gsInnovations
+    // Load a specific card set into gsInnovations and gsSpecialAchievements
     private loadCardSet(cardSet: CardSet): void {
+        if (!this.gsCardDB.getCardsBySet(cardSet)) return;
+
         const cards = this.gsCardDB.getCardsBySet(cardSet);
         if (!cards) return;
 
@@ -161,11 +148,24 @@ export class GameState {
                 map.get(card.cAge).push(card);
             }
             else {
-                // Handle cards without a valid age
-                if (!this.gsSpecialAchievements[cardSet])
-                    this.gsSpecialAchievements[cardSet] = new Map<string, Card>();
+                // Handle cards with a null age
+                switch(cardSet) {
+                    case CardSet.FIGURES:
+                        this.gsDecrees.set(card.cName, card);
+                        break;
 
-                this.gsSpecialAchievements[cardSet].set(card.cName, card);
+                    case CardSet.ARTIFACTS:
+                        this.gsMuseums.push(card);
+                        break;
+
+                    default:
+                        // Special Achievements
+                        if (!this.gsSpecialAchievements[cardSet])
+                            this.gsSpecialAchievements[cardSet] = new Map<string, Card>();
+
+                        this.gsSpecialAchievements[cardSet].set(card.cName, card);
+                        break;
+                }
             }
 
             return map;
@@ -180,17 +180,8 @@ export class GameState {
         }
     }
 
-    // Load Special Achievements from CardDatabase into gsSpecialAchievements structure
-    private LoadSpecialAchievementsFromDB(cardSet: CardSet): void {
-        this.gsSpecialAchievements[cardSet] = new Map<string, Card>();
-
-        for (const expansion of this.gsConfig.GetExpansions()) {
-            this.loadCardSet(expansion);
-        }
-    }
-
     // Get the ages map
-    getAges(): Map<string, Map<number, Card []>> {
+    getAges(): Map<string, Map<number, Card[]>> {
         return this.gsInnovations;
     }
 
