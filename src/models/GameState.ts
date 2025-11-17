@@ -67,7 +67,6 @@ export class GameState {
         this.gsInnovations = new Map();
         this.gsAchievements = [];
         this.gsSpecialAchievements = new Map();
-        //this.SetupGame();
         
         // Initialize player arrays
         // this.gsPlayerIDs = data.gameConfig.GetPlayers();
@@ -108,47 +107,53 @@ export class GameState {
 
     // Setup innovations by loading from DB and shuffling
     public SetupGame(): void {
-        // Load and setup Ages
-        this.LoadInnovationsFromDB();
+        // Load and setup Cards
+        this.LoadCardsFromDB();
+        
+        // Shuffle each age in place
         this.gsInnovations.forEach((ageMap) => {
             ageMap.forEach((age) => {
-                // Shuffle each age in place
                 this.ShuffleAge(age);
             });
         });
 
         // Setup Achievements
-        this.gsInnovations[CardSet.BASE].forEach((age) => {
-            if (age !== 0 && age !== age.length) this.gsAchievements.push(age.shift());
+        this.gsInnovations.get(CardSet.BASE).forEach((cards, age, map) => {
+            if (age !== 0 && age !== map.size) this.gsAchievements.push(cards.shift());
+        });
+
+        // Deal starting hands
+        this.gsHands.forEach((hand) => {
+            hand.push(this.gsInnovations.get(CardSet.BASE).get(1).shift());
+            hand.push(this.gsInnovations.get(CardSet.BASE).get(1).shift());
         });
     }
 
     // Load ages from CardDatabase into gsInnovations structure
-    private LoadInnovationsFromDB(): void {
-        this.loadCardSet(CardSet.BASE);
+    private LoadCardsFromDB(): void {
+        this.LoadCardSet(CardSet.BASE);
 
         for (const expansion of this.gsConfig.GetExpansions()) {
-            this.loadCardSet(expansion);
+            this.LoadCardSet(expansion);
         }
     }
 
     // Load a specific card set into gsInnovations and gsSpecialAchievements
-    private loadCardSet(cardSet: CardSet): void {
-        if (!this.gsCardDB.getCardsBySet(cardSet)) return;
-
+    private LoadCardSet(cardSet: CardSet): void {
         const cards = this.gsCardDB.getCardsBySet(cardSet);
         if (!cards) return;
 
         // Use reduce for functional grouping
-        this.gsInnovations[cardSet] = cards.reduce((map, card) => {
+        this.gsInnovations.set(cardSet, cards.reduce((map, card) => {
             if (card.cAge !== null) {
+                // Handle Innovations
                 if (!map.has(card.cAge))
                     map.set(card.cAge, []);
 
                 map.get(card.cAge).push(card);
             }
             else {
-                // Handle cards with a null age
+                // Handle Special Achievements, Decrees, and Museums
                 switch(cardSet) {
                     case CardSet.FIGURES:
                         this.gsDecrees.set(card.cName, card);
@@ -169,7 +174,7 @@ export class GameState {
             }
 
             return map;
-        }, new Map<number, Card[]>());
+        }, new Map<number, Card[]>()));
     }
     
     // Shuffle cards within an age
@@ -224,7 +229,7 @@ export class GameState {
 
     getPlayerStack(playerIndex: number, color: CardColor): Stack | null {
         if (!this.gsStacks[playerIndex]) return null;
-        return this.gsStacks[playerIndex].find(stack => stack.color === color) || null;
+        return this.gsStacks[playerIndex].find(stack => stack.sColor === color) || null;
     }
 
     getPlayerScorePile(playerIndex: number): Card[] {

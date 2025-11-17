@@ -3,33 +3,33 @@ import { CardColor, SplayDirection, IconType } from '../types/enums';
 
 // Represents a stack of cards of a single color in a player's tableau
 export class Stack {
-  public readonly color: CardColor;
-  public cards: Card[];
-  private splayDirection: SplayDirection;
+  public readonly sColor: CardColor;
+  public sCards: Card[];
+  private sSplayDirection: SplayDirection;
 
   constructor(color: CardColor) {
-    this.color = color;
-    this.cards = [];
-    this.splayDirection = SplayDirection.NONE;
+    this.sColor = color;
+    this.sCards = [];
+    this.sSplayDirection = SplayDirection.NONE;
   }
 
   // Get all cards in the stack (bottom to top)
   public getCards(): Card[] {
-    return [...this.cards];
+    return [...this.sCards];
   }
 
   /**
    * Get the top card of the stack
    */
   public getTopCard(): Card | null {
-    return this.cards.length > 0 ? this.cards[this.cards.length - 1] : null;
+    return this.sCards.length > 0 ? this.sCards[this.sCards.length - 1] : null;
   }
 
   /**
    * Get the bottom card of the stack
    */
   public getBottomCard(): Card | null {
-    return this.cards.length > 0 ? this.cards[0] : null;
+    return this.sCards.length > 0 ? this.sCards[0] : null;
   }
 
   /**
@@ -37,47 +37,47 @@ export class Stack {
    */
   public getSplayDirection(): SplayDirection {
     // If there are 1 or fewer cards, the stack is not splayed
-    if (this.cards.length <= 1) {
+    if (this.sCards.length <= 1) {
       return SplayDirection.NONE;
     }
-    return this.splayDirection;
+    return this.sSplayDirection;
   }
 
   /**
    * Set the splay direction
    */
   public setSplayDirection(direction: SplayDirection): void {
-    this.splayDirection = direction;
+    this.sSplayDirection = direction;
   }
 
   /**
    * Add a card to the top of the stack (meld)
    */
   public meld(card: Card): void {
-    if (card.cColor !== this.color) {
-      throw new Error(`Cannot meld ${card.cColor} card to ${this.color} stack`);
+    if (card.cColor !== this.sColor) {
+      throw new Error(`Cannot meld ${card.cColor} card to ${this.sColor} stack`);
     }
-    this.cards.push(card);
+    this.sCards.push(card);
   }
 
   /**
    * Add a card to the bottom of the stack (tuck)
    */
   public tuck(card: Card): void {
-    if (card.cColor !== this.color) {
-      throw new Error(`Cannot tuck ${card.cColor} card to ${this.color} stack`);
+    if (card.cColor !== this.sColor) {
+      throw new Error(`Cannot tuck ${card.cColor} card to ${this.sColor} stack`);
     }
-    this.cards.unshift(card);
+    this.sCards.unshift(card);
   }
 
   /**
    * Remove and return the top card
    */
   public removeTopCard(): Card | null {
-    const card = this.cards.pop() || null;
+    const card = this.sCards.pop() || null;
     // Reset splay if only 1 or 0 cards remain
-    if (this.cards.length <= 1) {
-      this.splayDirection = SplayDirection.NONE;
+    if (this.sCards.length <= 1) {
+      this.sSplayDirection = SplayDirection.NONE;
     }
     return card;
   }
@@ -86,23 +86,23 @@ export class Stack {
    * Remove and return the bottom card
    */
   public removeBottomCard(): Card | null {
-    const card = this.cards.shift() || null;
+    const card = this.sCards.shift() || null;
     // Reset splay if only 1 or 0 cards remain
-    if (this.cards.length <= 1) {
-      this.splayDirection = SplayDirection.NONE;
+    if (this.sCards.length <= 1) {
+      this.sSplayDirection = SplayDirection.NONE;
     }
     return card;
   }
 
   // Remove a specific card from the stack
   public removeCard(card: Card): void {
-    const index = this.cards.findIndex(c => c.cID === card.cID);
+    const index = this.sCards.findIndex(c => c.cID === card.cID);
     if (index === -1) return;
-    
-    this.cards.splice(index, 1);
+
+    this.sCards.splice(index, 1);
     // Reset splay if only 1 or 0 cards remain
-    if (this.cards.length <= 1) {
-      this.splayDirection = SplayDirection.NONE;
+    if (this.sCards.length <= 1) {
+      this.sSplayDirection = SplayDirection.NONE;
     }
   }
 
@@ -110,22 +110,22 @@ export class Stack {
    * Get the number of cards in the stack
    */
   public size(): number {
-    return this.cards.length;
+    return this.sCards.length;
   }
 
   /**
    * Check if the stack is empty
    */
   public isEmpty(): boolean {
-    return this.cards.length === 0;
+    return this.sCards.length === 0;
   }
 
   /**
    * Get the highest age among cards in the stack
    */
   public getHighestAge(): number {
-    if (this.cards.length === 0) return 0;
-    return Math.max(...this.cards.map(c => c.cAge));
+    if (this.sCards.length === 0) return 0;
+    return Math.max(...this.sCards.map(c => c.cAge));
   }
 
   /**
@@ -202,8 +202,8 @@ export class Stack {
    */
   public toJSON(): Record<string, any> {
     return {
-      color: this.color,
-      cards: this.cards.map(c => c.cID),
+      color: this.sColor,
+      cards: this.sCards.map(c => c.cID),
       splay: this.getSplayDirection()
     };
   }
@@ -218,12 +218,12 @@ export class Stack {
     for (const cardId of json.cards) {
       const card = cardMap.get(cardId);
       if (card) {
-        stack.cards.push(card);
+        stack.sCards.push(card);
       }
     }
     
     // Set splay direction
-    stack.splayDirection = json.splay || SplayDirection.NONE;
+    stack.sSplayDirection = json.splay || SplayDirection.NONE;
     
     return stack;
   }

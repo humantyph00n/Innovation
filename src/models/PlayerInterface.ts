@@ -15,7 +15,10 @@ export class PlayerInterface {
     meldCard( cardToMeld: Card, location: Card[] | Stack ) { this.State.RulesInterface.meldCard( cardToMeld, location, this.ID );}
     dogmaCard( cardToDogma: Card ) { this.State.RulesInterface.dogmaCard( cardToDogma );}
     achieveCard( cardToAchieve: Card ) { this.State.RulesInterface.achieveCard( cardToAchieve );}
-    decreeCard( cardToDecree: Card ) { this.State.RulesInterface.decreeCard( cardToDecree );}
+    choose() {}
+    choosePlayer() {}
     chooseCards( cardsChosen: Card[] ) { this.State.RulesInterface.chooseCards( cardsChosen );}
     chooseValue( valueChosen: number ) { this.State.RulesInterface.chooseValue( valueChosen );}
+    chooseColor() { this.State.RulesInterface.chooseColor(); }
+    decreeCard( cardToDecree: Card ) { this.State.RulesInterface.decreeCard( cardToDecree );}
 }

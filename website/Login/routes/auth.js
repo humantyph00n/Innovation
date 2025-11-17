@@ -1,0 +1,200 @@
+/**
+ * Auth Routes
+ * Handles: register, login, logout, user info, session checks
+ */
+
+const express = require('express');
+const mongoose = require('mongoose');
+const bcrypt = require('bcryptjs');
+require('dotenv').config();
+
+const router = express.Router();
+
+// MongoDB connection
+mongoose.connect(process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
+  .then(() => console.log('Connected to MongoDB'))
+  .catch(err => console.error('MongoDB connection error:', err));
+
+// User Schema
+const userSchema = new mongoose.Schema({
+    userID: {
+        type: Number,
+        unique: true
+    },
+    username: {
+        type: String,
+        required: true,
+        unique: true,
+        trim: true,
+        minlength: 6
+    },
+    email: {
+        type: String,
+        required: true,
+        unique: true,
+        lowercase: true,
+        trim: true
+    },
+    password: {
+        type: String,
+        required: true,
+        minlength: 8
+    },
+    createdAt: {
+        type: Date,
+        default: Date.now
+    }
+});
+
+const User = mongoose.model('User', userSchema);
+
+const userInfoSchema = new mongoose.Schema({
+    user: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+    gamesCreated: {
+        type: Number
+    },
+    gamesAwaiting: {
+        type: Array
+    },
+    gamesActive: {
+        type: Array
+    },
+    wins: {
+        type: Number
+    },
+    losses: {
+        type: Number
+    }
+});
+
+const UserInfo = mongoose.model('UserInfo', userInfoSchema);
+
+/**
+ * POST /api/auth/register
+ * Register a new user
+ */
+router.post('/register', async (req, res) => {
+  try {
+    const { username, email, password } = req.body;
+
+    // TODO: Validate input
+    if (!username || !email || !password) {
+      return res.status(400).json({ success: false, message: 'Missing required fields' });
+    }
+
+    // Check if user already exists
+    const existingUser = await User.findOne({
+      $or: [{ email }, { username }]
+    });
+
+    if (existingUser) {
+      return res.status(400).json({ error: 'User already exists' });
+    }
+
+    // Salt and hash password
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(password, salt);
+
+    // Create new user
+    const user = new User({
+      username,
+      email,
+      password: hashedPassword
+    });
+
+    await user.save();
+    
+    const userInfo = new UserInfo({
+      user: user._id,
+      gamesCreated: 0,
+      gamesAwaiting: [],
+      gamesActive: [],
+      wins: 0,
+      losses: 0
+    });
+
+    await userInfo.save();
+
+    // Set session
+    req.session.userId = user._id;
+    req.session.username = user.username;
+
+    res.json({ success: true, message: 'Registered successfully', userId: user._id, username: user.username });
+  } catch (err) {
+    console.error('Register error:', err);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+});
+
+/**
+ * POST /api/auth/login
+ * Log in an existing user
+ */
+router.post('/login', async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    // TODO: Validate input
+    if (!email || !password) {
+      return res.status(400).json({ success: false, message: 'Missing email or password' });
+    }
+
+    // TODO: Query DB, verify password hash
+    // For now, mock implementation
+    const userId = Math.floor(Math.random() * 1000000);
+    const username = 'TestUser'; // Mock
+
+    // Set session
+    req.session.userId = userId;
+    req.session.username = username;
+
+    res.json({ success: true, message: 'Logged in successfully', userId, username });
+  } catch (err) {
+    console.error('Login error:', err);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+});
+
+/**
+ * POST /api/auth/logout
+ * Log out the current user
+ */
+router.post('/logout', (req, res) => {
+  req.session.destroy(err => {
+    if (err) {
+      console.error('Logout error:', err);
+      return res.status(500).json({ success: false, message: 'Logout failed' });
+    }
+    res.json({ success: true, message: 'Logged out successfully' });
+  });
+});
+
+// Middleware to check if user is authenticated
+const isAuthenticated = (req, res, next) => {
+    if (req.session.userId) {
+        next();
+    } else {
+        res.status(401).json({ error: 'Please login to access this resource' });
+    }
+};
+
+// Get current user
+app.get('/api/user', isAuthenticated, async (req, res) => {
+  try {
+    const user = await User.findById(req.session.userId).select('-password');
+    res.json(user);
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to fetch user data' });
+  }
+});
+
+// Check authentication status
+app.get('/api/check-auth', (req, res) => {
+  if (req.session.userId) {
+    res.json({ authenticated: true, username: req.session.username });
+  } else {
+    res.json({ authenticated: false });
+  }
+});
+
+module.exports = router;

@@ -1,0 +1,486 @@
+/**
+ * GameManager
+ * 
+ * Central service for managing:
+ * - Table registry (lobbies where players gather)
+ * - Game registry (active games)
+ * - Per-game action queuing (serializes concurrent requests)
+ * - Game lifecycle (create, start, end, save/restore)
+ */
+
+const crypto = require('crypto');
+
+class GameManager {
+  constructor(dependencies = {}) {
+    // Store dependencies (injected models)
+    this.CardDatabase = dependencies.CardDatabase;
+    this.GameStateClass = dependencies.GameStateClass;
+
+    // Registries
+    this.tables = new Map();        // tableId -> { tableObj, players, status }
+    this.games = new Map();         // gameId -> { gameState, tableId, players, status }
+    this.actionQueues = new Map();  // gameId -> Promise (serializes actions)
+    
+    // Tracking
+    this.tableCounter = 0;
+    this.gameCounter = 0;
+  }
+
+  /**
+   * ============ TABLE MANAGEMENT ============
+   */
+
+  /**
+   * Create a new table in the lobby
+   * @param {number} creatorUserId - User creating the table
+   * @param {string} creatorName - Creator's username
+   * @param {object} options - { maxPlayers, gameConfig: { expansions, teams, parley } }
+   * @returns {string} tableId
+   */
+  createTable(creatorUserId, creatorName, options = {}) {
+    const tableId = `table_${this.tableCounter++}_${Date.now()}`;
+    const maxPlayers = options.maxPlayers || 4;
+
+    // Build GameConfig from options
+    const gameConfig = {
+      players: [creatorUserId],
+      expansions: options.expansions || [],
+      teams: options.teams || false,
+      parley: options.parley || false,
+    };
+
+    const tableData = {
+      tableId,
+      creatorUserId,
+      creatorName,
+      maxPlayers,
+      gameConfig,
+      players: [{ userId: creatorUserId, username: creatorName, joinedAt: new Date() }],
+      status: 'waiting', // waiting | starting | started | ended
+      createdAt: new Date(),
+    };
+
+    this.tables.set(tableId, tableData);
+    console.log(`[GameManager] Created table ${tableId} by ${creatorName}`);
+    return tableId;
+  }
+
+  /**
+   * List all open tables (not started)
+   * @returns {array} Array of table summaries
+   */
+  listOpenTables() {
+    const open = [];
+    for (const [tableId, table] of this.tables) {
+      if (table.status === 'waiting') {
+        open.push({
+          tableId,
+          creator: table.creatorName,
+          playerCount: table.players.length,
+          maxPlayers: table.maxPlayers,
+          createdAt: table.createdAt,
+        });
+      }
+    }
+    return open;
+  }
+
+  /**
+   * Get table details
+   * @param {string} tableId
+   * @returns {object|null} Table data or null
+   */
+  getTable(tableId) {
+    return this.tables.get(tableId) || null;
+  }
+
+  /**
+   * Join an existing table
+   * @param {string} tableId
+   * @param {number} userId
+   * @param {string} username
+   * @returns {object} { success: bool, message: string }
+   */
+  joinTable(tableId, userId, username) {
+    const table = this.tables.get(tableId);
+    if (!table) {
+      return { success: false, message: 'Table not found' };
+    }
+
+    if (table.status !== 'waiting') {
+      return { success: false, message: 'Table is not accepting new players' };
+    }
+
+    if (table.players.length >= table.maxPlayers) {
+      return { success: false, message: 'Table is full' };
+    }
+
+    if (table.players.some(p => p.userId === userId)) {
+      return { success: false, message: 'You are already seated at this table' };
+    }
+
+    table.players.push({ userId, username, joinedAt: new Date() });
+    table.gameConfig.players.push(userId);
+
+    console.log(`[GameManager] ${username} joined table ${tableId}`);
+    return { success: true, message: 'Joined table' };
+  }
+
+  /**
+   * Leave a table
+   * @param {string} tableId
+   * @param {number} userId
+   * @returns {object} { success: bool, message: string }
+   */
+  leaveTable(tableId, userId) {
+    const table = this.tables.get(tableId);
+    if (!table) {
+      return { success: false, message: 'Table not found' };
+    }
+
+    const playerIndex = table.players.findIndex(p => p.userId === userId);
+    if (playerIndex === -1) {
+      return { success: false, message: 'You are not at this table' };
+    }
+
+    table.players.splice(playerIndex, 1);
+    table.gameConfig.players.splice(playerIndex, 1);
+
+    // If creator left and table hasn't started, pass control to next player
+    if (userId === table.creatorUserId && table.status === 'waiting') {
+      if (table.players.length > 0) {
+        table.creatorUserId = table.players[0].userId;
+        table.creatorName = table.players[0].username;
+      } else {
+        // No one left, cleanup
+        this.tables.delete(tableId);
+      }
+    }
+
+    console.log(`[GameManager] Player left table ${tableId}`);
+    return { success: true, message: 'Left table' };
+  }
+
+  /**
+   * ============ GAME LIFECYCLE ============
+   */
+
+  /**
+   * Start a game from a table
+   * @param {string} tableId
+   * @param {number} initiatorUserId - User initiating start (must be creator)
+   * @returns {object} { success: bool, gameId?: string, message: string }
+   */
+  startGame(tableId, initiatorUserId) {
+    const table = this.tables.get(tableId);
+    if (!table) {
+      return { success: false, message: 'Table not found' };
+    }
+
+    if (initiatorUserId !== table.creatorUserId) {
+      return { success: false, message: 'Only the table creator can start the game' };
+    }
+
+    if (table.players.length < 2) {
+      return { success: false, message: 'Need at least 2 players to start a game' };
+    }
+
+    if (table.status !== 'waiting') {
+      return { success: false, message: 'Game has already started' };
+    }
+
+    // Mark table as starting
+    table.status = 'starting';
+
+    try {
+      // Create GameState instance
+      const gameId = `game_${this.gameCounter++}_${Date.now()}`;
+      const gameState = new this.GameStateClass({
+        instanceID: this.gameCounter,
+        gameConfig: table.gameConfig,
+      });
+
+      // Setup and initialize the game
+      gameState.SetupGame();
+
+      // Register game
+      this.games.set(gameId, {
+        gameId,
+        gameState,
+        tableId,
+        players: table.players.map(p => ({ userId: p.userId, username: p.username })),
+        status: 'active', // active | paused | completed
+        createdAt: new Date(),
+        currentTurn: 0,
+        decidingPlayer: 0, // index
+      });
+
+      // Initialize action queue for this game
+      this.actionQueues.set(gameId, Promise.resolve());
+
+      table.status = 'started';
+
+      console.log(`[GameManager] Started game ${gameId} from table ${tableId}`);
+      return { success: true, gameId, message: 'Game started' };
+    } catch (err) {
+      console.error(`[GameManager] Error starting game:`, err);
+      table.status = 'waiting'; // Revert
+      return { success: false, message: `Failed to start game: ${err.message}` };
+    }
+  }
+
+  /**
+   * Get game details (snapshot of current state)
+   * @param {string} gameId
+   * @returns {object|null} Game data or null
+   */
+  getGame(gameId) {
+    return this.games.get(gameId) || null;
+  }
+
+  /**
+   * Get game state for a specific player (filtered view)
+   * @param {string} gameId
+   * @param {number} userId
+   * @returns {object|null} Sanitized game state for client
+   */
+  getGameState(gameId, userId) {
+    const game = this.games.get(gameId);
+    if (!game) return null;
+
+    // Find player index
+    const playerIndex = game.players.findIndex(p => p.userId === userId);
+    if (playerIndex === -1) return null; // Not a player in this game
+
+    // Return sanitized state (don't expose opponent hands, etc.)
+    return {
+      gameId,
+      status: game.status,
+      currentTurn: game.currentTurn,
+      decidingPlayer: game.decidingPlayer,
+      decidingPlayerName: game.players[game.decidingPlayer]?.username,
+      playerIndex,
+      players: game.players,
+      playerCount: game.players.length,
+      // Can add more filtered data here as needed
+    };
+  }
+
+  /**
+   * ============ ACTION QUEUEING & EXECUTION ============
+   */
+
+  /**
+   * Enqueue an action for a game (serialized execution)
+   * @param {string} gameId
+   * @param {number} userId - User performing the action
+   * @param {string} action - Action name (e.g., 'play-card', 'end-turn')
+   * @param {object} payload - Action-specific data
+   * @returns {Promise<object>} { success: bool, result?: any, message: string }
+   */
+  async enqueueAction(gameId, userId, action, payload = {}) {
+    const game = this.games.get(gameId);
+    if (!game) {
+      return { success: false, message: 'Game not found' };
+    }
+
+    const playerIndex = game.players.findIndex(p => p.userId === userId);
+    if (playerIndex === -1) {
+      return { success: false, message: 'You are not a player in this game' };
+    }
+
+    // Check if it's this player's turn (if applicable for the action)
+    if (['play-card', 'claim-achievement', 'pass'].includes(action)) {
+      if (game.decidingPlayer !== playerIndex) {
+        return { success: false, message: 'It is not your turn' };
+      }
+    }
+
+    // Queue the action
+    const currentQueue = this.actionQueues.get(gameId) || Promise.resolve();
+    const newQueuePromise = currentQueue.then(() =>
+      this._executeAction(gameId, userId, action, payload)
+    );
+    this.actionQueues.set(gameId, newQueuePromise);
+
+    return newQueuePromise;
+  }
+
+  /**
+   * Internal: execute an action (runs serially per game)
+   * @private
+   */
+  async _executeAction(gameId, userId, action, payload) {
+    try {
+      const game = this.games.get(gameId);
+      if (!game) {
+        return { success: false, message: 'Game not found' };
+      }
+
+      const playerIndex = game.players.findIndex(p => p.userId === userId);
+      const gameState = game.gameState;
+
+      // Dispatch to action handler
+      let result;
+      switch (action) {
+        case 'play-card':
+          result = this._actionPlayCard(gameState, playerIndex, payload);
+          break;
+        case 'claim-achievement':
+          result = this._actionClaimAchievement(gameState, playerIndex, payload);
+          break;
+        case 'pass':
+          result = this._actionPass(gameState, playerIndex, payload);
+          game.decidingPlayer = (game.decidingPlayer + 1) % game.players.length;
+          game.currentTurn += 1;
+          break;
+        case 'end-turn':
+          result = this._actionEndTurn(gameState, playerIndex, payload);
+          game.decidingPlayer = (game.decidingPlayer + 1) % game.players.length;
+          break;
+        default:
+          result = { success: false, message: `Unknown action: ${action}` };
+      }
+
+      // Mark state as dirty if action succeeded
+      if (result.success) {
+        gameState.MarkStateEffectDirty();
+      }
+
+      return result;
+    } catch (err) {
+      console.error(`[GameManager] Error executing action ${action}:`, err);
+      return { success: false, message: `Action failed: ${err.message}` };
+    }
+  }
+
+  /**
+   * Action handlers (private)
+   */
+
+  _actionPlayCard(gameState, playerIndex, payload) {
+    // TODO: Implement card playing logic
+    // - Validate card in hand
+    // - Apply card effects
+    // - Update game state
+    return { success: true, message: 'Card played' };
+  }
+
+  _actionClaimAchievement(gameState, playerIndex, payload) {
+    // TODO: Implement achievement claiming logic
+    const { achievementId } = payload;
+    if (!achievementId) {
+      return { success: false, message: 'Missing achievementId' };
+    }
+    return { success: true, message: 'Achievement claimed' };
+  }
+
+  _actionPass(gameState, playerIndex, payload) {
+    // TODO: Implement pass logic
+    return { success: true, message: 'Player passed' };
+  }
+
+  _actionEndTurn(gameState, playerIndex, payload) {
+    // TODO: Implement end-turn logic
+    return { success: true, message: 'Turn ended' };
+  }
+
+  /**
+   * ============ PERSISTENCE ============
+   */
+
+  /**
+   * Save game state to database
+   * @param {string} gameId
+   * @returns {Promise<object>} { success: bool, message: string }
+   */
+  async saveGame(gameId) {
+    const game = this.games.get(gameId);
+    if (!game) {
+      return { success: false, message: 'Game not found' };
+    }
+
+    try {
+      // TODO: Serialize gameState and save to DB
+      console.log(`[GameManager] Saved game ${gameId}`);
+      return { success: true, message: 'Game saved' };
+    } catch (err) {
+      console.error(`[GameManager] Error saving game:`, err);
+      return { success: false, message: `Failed to save game: ${err.message}` };
+    }
+  }
+
+  /**
+   * Restore game state from database
+   * @param {string} gameId
+   * @returns {Promise<object>} { success: bool, message: string }
+   */
+  async restoreGame(gameId) {
+    try {
+      // TODO: Load game snapshot from DB and restore
+      console.log(`[GameManager] Restored game ${gameId}`);
+      return { success: true, message: 'Game restored' };
+    } catch (err) {
+      console.error(`[GameManager] Error restoring game:`, err);
+      return { success: false, message: `Failed to restore game: ${err.message}` };
+    }
+  }
+
+  /**
+   * ============ CLEANUP ============
+   */
+
+  /**
+   * End a game and optionally save it
+   * @param {string} gameId
+   * @param {boolean} shouldSave - Whether to persist to DB
+   * @returns {Promise<object>} { success: bool, message: string }
+   */
+  async endGame(gameId, shouldSave = true) {
+    const game = this.games.get(gameId);
+    if (!game) {
+      return { success: false, message: 'Game not found' };
+    }
+
+    try {
+      if (shouldSave) {
+        await this.saveGame(gameId);
+      }
+
+      game.status = 'completed';
+      
+      // Clean up action queue after a delay to avoid losing in-flight requests
+      setTimeout(() => {
+        this.actionQueues.delete(gameId);
+      }, 5000);
+
+      console.log(`[GameManager] Ended game ${gameId}`);
+      return { success: true, message: 'Game ended' };
+    } catch (err) {
+      console.error(`[GameManager] Error ending game:`, err);
+      return { success: false, message: `Failed to end game: ${err.message}` };
+    }
+  }
+
+  /**
+   * Get all active games (for debugging/monitoring)
+   * @returns {array}
+   */
+  getActiveGames() {
+    const active = [];
+    for (const [gameId, game] of this.games) {
+      if (game.status !== 'completed') {
+        active.push({
+          gameId,
+          status: game.status,
+          playerCount: game.players.length,
+          currentTurn: game.currentTurn,
+          createdAt: game.createdAt,
+        });
+      }
+    }
+    return active;
+  }
+}
+
+module.exports = { GameManager };

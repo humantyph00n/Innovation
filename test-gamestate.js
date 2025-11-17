@@ -126,7 +126,7 @@ async function runAsyncTests() {
             gameState.SetupGame();
             
             console.log('✓ GameState created with loaded CardDatabase');
-            console.log(`  - Ages map size: ${gameState.getAges()[CardSet.BASE].size || 0}`);
+            console.log(`  - Ages map size: ${gameState.getAges().get(CardSet.BASE).size || 0}`);
             console.log(`  - Player 1 hand size: ${gameState.getPlayerHand(0).length}`);
             console.log(`  - Player 2 hand size: ${gameState.getPlayerHand(1).length}`);
             console.log(`  - Player 1 score: ${gameState.getPlayerTotalScore(0)}`);

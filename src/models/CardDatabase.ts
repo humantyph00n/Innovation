@@ -50,27 +50,27 @@ export class CardDatabase {
         return this.cards.get(cardSet);
     }
 
-    // Get a specific card by its ID from any set
-    public getCardById(cardId: number): Card | undefined {
-        const cardArrays = Array.from(this.cards.values());
-        for (const cards of cardArrays) {
-            const card = cards.find(c => c.cID === cardId);
-            if (card) {
-                return card;
-            }
-        }
-        return undefined;
-    }
+    // // Get a specific card by its ID from any set
+    // public getCardById(cardId: number): Card | undefined {
+    //     const cardArrays = Array.from(this.cards.values());
+    //     for (const cards of cardArrays) {
+    //         const card = cards.find(c => c.cID === cardId);
+    //         if (card) {
+    //             return card;
+    //         }
+    //     }
+    //     return undefined;
+    // }
 
-    // Get a specific card by its Name from any set
-    public getCardByName(cardName: string): Card | undefined {
-        const cardArrays = Array.from(this.cards.values());
-        for (const cards of cardArrays) {
-            const card = cards.find(c => c.cName === cardName);
-            if (card) {
-                return card;
-            }
-        }
-        return undefined;
-    }
+    // // Get a specific card by its Name from any set
+    // public getCardByName(cardName: string): Card | undefined {
+    //     const cardArrays = Array.from(this.cards.values());
+    //     for (const cards of cardArrays) {
+    //         const card = cards.find(c => c.cName === cardName);
+    //         if (card) {
+    //             return card;
+    //         }
+    //     }
+    //     return undefined;
+    // }
 }
