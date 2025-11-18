@@ -7,13 +7,10 @@
  * - Per-game action queuing (serializes concurrent requests)
  * - Game lifecycle (create, start, end, save/restore)
  */
-
-const crypto = require('crypto');
-
 class GameManager {
   constructor(dependencies = {}) {
     // Store dependencies (injected models)
-    this.CardDatabase = dependencies.CardDatabase;
+    // this.CardDatabase = dependencies.CardDatabase;
     this.GameStateClass = dependencies.GameStateClass;
 
     // Registries
@@ -26,42 +23,27 @@ class GameManager {
     this.gameCounter = 0;
   }
 
-  /**
-   * ============ TABLE MANAGEMENT ============
-   */
-
+  //============ TABLE MANAGEMENT ============
+  
   /**
    * Create a new table in the lobby
    * @param {number} creatorUserId - User creating the table
-   * @param {string} creatorName - Creator's username
-   * @param {object} options - { maxPlayers, gameConfig: { expansions, teams, parley } }
+   * @param {string} tableName - Creator's username
    * @returns {string} tableId
    */
-  createTable(creatorUserId, creatorName, options = {}) {
-    const tableId = `table_${this.tableCounter++}_${Date.now()}`;
-    const maxPlayers = options.maxPlayers || 4;
-
-    // Build GameConfig from options
-    const gameConfig = {
-      players: [creatorUserId],
-      expansions: options.expansions || [],
-      teams: options.teams || false,
-      parley: options.parley || false,
-    };
-
+  createTable(creatorUserId, tableName) {
     const tableData = {
-      tableId,
-      creatorUserId,
-      creatorName,
-      maxPlayers,
-      gameConfig,
+      tableId: `table_${this.tableCounter++}_${Date.now()}`,
+      tableName: tableName,
+      maxPlayers: 4,
+      gameConfig: { players: [creatorUserId], expansions: [], teams: false, parley: false },
       players: [{ userId: creatorUserId, username: creatorName, joinedAt: new Date() }],
-      status: 'waiting', // waiting | starting | started | ended
+      tableStatus: 'waiting', // waiting | started
       createdAt: new Date(),
     };
 
     this.tables.set(tableId, tableData);
-    console.log(`[GameManager] Created table ${tableId} by ${creatorName}`);
+    console.log(`[GameManager] Created table ${tableId}`);
     return tableId;
   }
 
@@ -70,19 +52,7 @@ class GameManager {
    * @returns {array} Array of table summaries
    */
   listOpenTables() {
-    const open = [];
-    for (const [tableId, table] of this.tables) {
-      if (table.status === 'waiting') {
-        open.push({
-          tableId,
-          creator: table.creatorName,
-          playerCount: table.players.length,
-          maxPlayers: table.maxPlayers,
-          createdAt: table.createdAt,
-        });
-      }
-    }
-    return open;
+    return this.tables.filter(t => t.status === 'waiting');
   }
 
   /**
@@ -98,17 +68,12 @@ class GameManager {
    * Join an existing table
    * @param {string} tableId
    * @param {number} userId
-   * @param {string} username
    * @returns {object} { success: bool, message: string }
    */
-  joinTable(tableId, userId, username) {
+  joinTable(tableId, userId) {
     const table = this.tables.get(tableId);
     if (!table) {
       return { success: false, message: 'Table not found' };
-    }
-
-    if (table.status !== 'waiting') {
-      return { success: false, message: 'Table is not accepting new players' };
     }
 
     if (table.players.length >= table.maxPlayers) {
@@ -117,6 +82,10 @@ class GameManager {
 
     if (table.players.some(p => p.userId === userId)) {
       return { success: false, message: 'You are already seated at this table' };
+    }
+
+    if (table.status !== 'waiting') {
+      return { success: false, message: 'Table is not accepting new players' };
     }
 
     table.players.push({ userId, username, joinedAt: new Date() });
@@ -190,7 +159,7 @@ class GameManager {
     }
 
     // Mark table as starting
-    table.status = 'starting';
+    table.status = 'started';
 
     try {
       // Create GameState instance
@@ -217,8 +186,6 @@ class GameManager {
 
       // Initialize action queue for this game
       this.actionQueues.set(gameId, Promise.resolve());
-
-      table.status = 'started';
 
       console.log(`[GameManager] Started game ${gameId} from table ${tableId}`);
       return { success: true, gameId, message: 'Game started' };
@@ -290,11 +257,17 @@ class GameManager {
     }
 
     // Check if it's this player's turn (if applicable for the action)
-    if (['play-card', 'claim-achievement', 'pass'].includes(action)) {
+    const turnBasedActions = ['draw', 'meld', 'dogma', 'achieve', 'decree'];
+    const choiceActions = ['choose', 'choosePlayer', 'chooseCards', 'chooseValue', 'chooseColor'];
+    
+    if (turnBasedActions.includes(action)) {
       if (game.decidingPlayer !== playerIndex) {
         return { success: false, message: 'It is not your turn' };
       }
     }
+    
+    // Choice actions may have different validation rules based on game state
+    // TODO: Add validation for choice actions based on pending choices in game state
 
     // Queue the action
     const currentQueue = this.actionQueues.get(gameId) || Promise.resolve();
@@ -306,7 +279,7 @@ class GameManager {
     return newQueuePromise;
   }
 
-  /**
+      /**
    * Internal: execute an action (runs serially per game)
    * @private
    */
@@ -320,26 +293,100 @@ class GameManager {
       const playerIndex = game.players.findIndex(p => p.userId === userId);
       const gameState = game.gameState;
 
-      // Dispatch to action handler
+      // Create PlayerInterface instance for this player
+      const PlayerInterface = require('../models/PlayerInterface').PlayerInterface;
+      const playerInterface = new PlayerInterface({
+        playerID: playerIndex,
+        gameState: gameState
+      });
+
+      // Dispatch action to appropriate PlayerInterface method
       let result;
-      switch (action) {
-        case 'play-card':
-          result = this._actionPlayCard(gameState, playerIndex, payload);
-          break;
-        case 'claim-achievement':
-          result = this._actionClaimAchievement(gameState, playerIndex, payload);
-          break;
-        case 'pass':
-          result = this._actionPass(gameState, playerIndex, payload);
+      try {
+        switch (action) {
+          case 'draw':
+            playerInterface.drawCard();
+            result = { success: true, message: 'Card drawn' };
+            break;
+
+          case 'meld':
+            const { cardId: meldCardId, location } = payload;
+            // TODO: Get card object from gameState and target location
+            // const card = gameState.getCardById(meldCardId);
+            // const targetLocation = location === 'board' ? gameState.getPlayerBoard(playerIndex) : gameState.getPlayerStack(playerIndex);
+            // playerInterface.meldCard(card, targetLocation);
+            result = { success: true, message: 'Card melded' };
+            break;
+
+          case 'dogma':
+            const { cardId: dogmaCardId } = payload;
+            // TODO: Get card object from gameState
+            // const dogmaCard = gameState.getCardById(dogmaCardId);
+            // playerInterface.dogmaCard(dogmaCard);
+            result = { success: true, message: 'Dogma executed' };
+            break;
+
+          case 'achieve':
+            const { cardId: achieveCardId } = payload;
+            // TODO: Get card object from gameState
+            // const achieveCard = gameState.getCardById(achieveCardId);
+            // playerInterface.achieveCard(achieveCard);
+            result = { success: true, message: 'Achievement claimed' };
+            break;
+
+          case 'choose':
+            const { choice } = payload;
+            playerInterface.choose();
+            result = { success: true, message: 'Choice made' };
+            break;
+
+          case 'choosePlayer':
+            const { playerId } = payload;
+            playerInterface.choosePlayer();
+            result = { success: true, message: 'Player chosen' };
+            break;
+
+          case 'chooseCards':
+            const { cardIds } = payload;
+            // TODO: Convert cardIds to Card objects
+            // const cards = cardIds.map(id => gameState.getCardById(id));
+            // playerInterface.chooseCards(cards);
+            result = { success: true, message: 'Cards chosen' };
+            break;
+
+          case 'chooseValue':
+            const { value } = payload;
+            playerInterface.chooseValue(value);
+            result = { success: true, message: 'Value chosen' };
+            break;
+
+          case 'chooseColor':
+            const { color } = payload;
+            playerInterface.chooseColor();
+            result = { success: true, message: 'Color chosen' };
+            break;
+
+          case 'decree':
+            const { cardId: decreeCardId } = payload;
+            // TODO: Get card object from gameState
+            // const decreeCard = gameState.getCardById(decreeCardId);
+            // playerInterface.decreeCard(decreeCard);
+            result = { success: true, message: 'Decree executed' };
+            break;
+
+          default:
+            result = { success: false, message: `Unknown action: ${action}` };
+        }
+
+        // Update turn if action completes a turn
+        if (result.success && ['dogma', 'achieve', 'decree'].includes(action)) {
           game.decidingPlayer = (game.decidingPlayer + 1) % game.players.length;
           game.currentTurn += 1;
-          break;
-        case 'end-turn':
-          result = this._actionEndTurn(gameState, playerIndex, payload);
-          game.decidingPlayer = (game.decidingPlayer + 1) % game.players.length;
-          break;
-        default:
-          result = { success: false, message: `Unknown action: ${action}` };
+        }
+
+      } catch (err) {
+        console.error(`[GameManager] Error in PlayerInterface method:`, err);
+        result = { success: false, message: `Action failed: ${err.message}` };
       }
 
       // Mark state as dirty if action succeeded
@@ -352,37 +399,6 @@ class GameManager {
       console.error(`[GameManager] Error executing action ${action}:`, err);
       return { success: false, message: `Action failed: ${err.message}` };
     }
-  }
-
-  /**
-   * Action handlers (private)
-   */
-
-  _actionPlayCard(gameState, playerIndex, payload) {
-    // TODO: Implement card playing logic
-    // - Validate card in hand
-    // - Apply card effects
-    // - Update game state
-    return { success: true, message: 'Card played' };
-  }
-
-  _actionClaimAchievement(gameState, playerIndex, payload) {
-    // TODO: Implement achievement claiming logic
-    const { achievementId } = payload;
-    if (!achievementId) {
-      return { success: false, message: 'Missing achievementId' };
-    }
-    return { success: true, message: 'Achievement claimed' };
-  }
-
-  _actionPass(gameState, playerIndex, payload) {
-    // TODO: Implement pass logic
-    return { success: true, message: 'Player passed' };
-  }
-
-  _actionEndTurn(gameState, playerIndex, payload) {
-    // TODO: Implement end-turn logic
-    return { success: true, message: 'Turn ended' };
   }
 
   /**

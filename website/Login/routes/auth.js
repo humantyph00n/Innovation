@@ -1,8 +1,5 @@
-/**
- * Auth Routes
- * Handles: register, login, logout, user info, session checks
- */
-
+// Auth Routes
+// Handles: register, login, logout, user, check
 const express = require('express');
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
@@ -11,15 +8,16 @@ require('dotenv').config();
 const router = express.Router();
 
 // MongoDB connection
-mongoose.connect(process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
+mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('Connected to MongoDB'))
   .catch(err => console.error('MongoDB connection error:', err));
 
 // User Schema
 const userSchema = new mongoose.Schema({
-    userID: {
-        type: Number,
-        unique: true
+    userStatus: {
+        type: String,
+        enum: ['active', 'suspended', 'banned'],
+        default: 'active'
     },
     username: {
         type: String,
@@ -69,10 +67,8 @@ const userInfoSchema = new mongoose.Schema({
 
 const UserInfo = mongoose.model('UserInfo', userInfoSchema);
 
-/**
- * POST /api/auth/register
- * Register a new user
- */
+// POST /api/auth/register
+// Register a new user
 router.post('/register', async (req, res) => {
   try {
     const { username, email, password } = req.body;
@@ -92,8 +88,7 @@ router.post('/register', async (req, res) => {
     }
 
     // Salt and hash password
-    const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash(password, salt);
+    const hashedPassword = await bcrypt.hash(password, 10);
 
     // Create new user
     const user = new User({
@@ -126,10 +121,8 @@ router.post('/register', async (req, res) => {
   }
 });
 
-/**
- * POST /api/auth/login
- * Log in an existing user
- */
+// POST /api/auth/login
+// Log in an existing user
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -139,10 +132,25 @@ router.post('/login', async (req, res) => {
       return res.status(400).json({ success: false, message: 'Missing email or password' });
     }
 
-    // TODO: Query DB, verify password hash
-    // For now, mock implementation
-    const userId = Math.floor(Math.random() * 1000000);
-    const username = 'TestUser'; // Mock
+    // Find user by username or email
+    const user = await User.findOne({
+      $or: [{ username }, { email: username }]
+    });
+
+    if (!user) {
+      return res.status(401).json({ error: 'Invalid credentials' });
+    }
+
+    // Check password
+    const isValidPassword = await bcrypt.compare(password, user.password);
+    if (!isValidPassword) {
+      return res.status(401).json({ error: 'Invalid credentials' });
+    }
+
+    // Suspended/Banned check;
+    if (user.userStatus !== 'active') {
+      return res.status(403).json({ success: false, message: `Account is ${user.userStatus}` });
+    }
 
     // Set session
     req.session.userId = userId;
@@ -155,10 +163,8 @@ router.post('/login', async (req, res) => {
   }
 });
 
-/**
- * POST /api/auth/logout
- * Log out the current user
- */
+// POST /api/auth/logout
+// Log out the current user
 router.post('/logout', (req, res) => {
   req.session.destroy(err => {
     if (err) {
@@ -169,17 +175,13 @@ router.post('/logout', (req, res) => {
   });
 });
 
-// Middleware to check if user is authenticated
-const isAuthenticated = (req, res, next) => {
-    if (req.session.userId) {
-        next();
-    } else {
-        res.status(401).json({ error: 'Please login to access this resource' });
-    }
-};
-
 // Get current user
-app.get('/api/user', isAuthenticated, async (req, res) => {
+router.get('/user', async (req, res) => {
+  // Check authentication inline
+  if (!req.session.userId) {
+    return res.status(401).json({ error: 'Please login to access this resource' });
+  }
+  
   try {
     const user = await User.findById(req.session.userId).select('-password');
     res.json(user);
@@ -189,7 +191,7 @@ app.get('/api/user', isAuthenticated, async (req, res) => {
 });
 
 // Check authentication status
-app.get('/api/check-auth', (req, res) => {
+router.get('/check', (req, res) => {
   if (req.session.userId) {
     res.json({ authenticated: true, username: req.session.username });
   } else {

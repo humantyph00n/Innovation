@@ -1,3 +1,4 @@
+
 /**
  * Game Action Routes
  * Handles: in-game actions (play card, claim achievement, pass, end turn, etc.)
@@ -7,26 +8,34 @@
 const express = require('express');
 const router = express.Router();
 
-// Middleware to check if user is authenticated
-const requireAuth = (req, res, next) => {
-  if (req.session.userId) {
-    next();
-  } else {
-    res.status(401).json({ success: false, message: 'Not authenticated' });
-  }
-};
-
 /**
- * POST /api/game/action
+ * POST /api/gameAction
  * Dispatch a game action (queued and executed serially per game)
  * 
  * Body: {
  *   gameId: string,
- *   action: string (e.g., 'play-card', 'claim-achievement', 'pass', 'end-turn'),
+ *   action: string (e.g., 'draw', 'meld', 'dogma', 'achieve', 'choose', 'decree'),
  *   payload: object (action-specific data)
  * }
+ * 
+ * Action Types and Payloads:
+ * - 'draw': {} (no payload needed)
+ * - 'meld': { cardId: number, location: 'board' | 'stack' }
+ * - 'dogma': { cardId: number }
+ * - 'achieve': { cardId: number }
+ * - 'choose': { choice: any } (context-dependent)
+ * - 'choosePlayer': { playerId: number }
+ * - 'chooseCards': { cardIds: number[] }
+ * - 'chooseValue': { value: number }
+ * - 'chooseColor': { color: string }
+ * - 'decree': { cardId: number }
  */
-router.post('/action', requireAuth, async (req, res) => {
+router.post('/gameAction', async (req, res) => {
+  // Check authentication inline
+  if (!req.session.userId) {
+    return res.status(401).json({ error: 'Please login to access this resource' });
+  }
+
   try {
     const { gameId, action, payload } = req.body;
     const gameManager = req.app.locals.gameManager;
@@ -36,6 +45,29 @@ router.post('/action', requireAuth, async (req, res) => {
       return res.status(400).json({
         success: false,
         message: 'Missing gameId or action',
+      });
+    }
+
+    // Map action to PlayerInterface method name
+    const actionMapping = {
+      'draw': 'drawCard',
+      'meld': 'meldCard',
+      'dogma': 'dogmaCard',
+      'achieve': 'achieveCard',
+      'choose': 'choose',
+      'choosePlayer': 'choosePlayer',
+      'chooseCards': 'chooseCards',
+      'chooseValue': 'chooseValue',
+      'chooseColor': 'chooseColor',
+      'decree': 'decreeCard'
+    };
+
+    // Validate action is supported
+    if (!actionMapping[action]) {
+      return res.status(400).json({
+        success: false,
+        message: `Unsupported action: ${action}`,
+        supportedActions: Object.keys(actionMapping)
       });
     }
 
@@ -64,158 +96,74 @@ router.post('/action', requireAuth, async (req, res) => {
 });
 
 /**
- * POST /api/game/play-card
- * Play a card from hand
- * 
- * Body: {
- *   gameId: string,
- *   cardId: number,
- *   targetData?: object (for targeted cards)
+ * GET /api/game/:gameId/validActions
+ * Get the list of valid actions for the current game state
+ *
+ * Returns: {
+ *   success: boolean,
+ *   validActions: string[],
+ *   currentPlayer: number
  * }
  */
-router.post('/play-card', requireAuth, async (req, res) => {
-  try {
-    const { gameId, cardId, targetData } = req.body;
-    const gameManager = req.app.locals.gameManager;
-
-    if (!gameId || cardId === undefined) {
-      return res.status(400).json({
-        success: false,
-        message: 'Missing gameId or cardId',
-      });
-    }
-
-    const result = await gameManager.enqueueAction(gameId, req.session.userId, 'play-card', {
-      cardId,
-      targetData,
-    });
-
-    if (!result.success) {
-      return res.status(400).json(result);
-    }
-
-    res.json({
-      success: true,
-      message: 'Card played',
-      result: result.result,
-    });
-  } catch (err) {
-    console.error('Play card error:', err);
-    res.status(500).json({ success: false, message: 'Failed to play card' });
+router.get('/game/:gameId/validActions', async (req, res) => {
+  // Check authentication inline
+  if (!req.session.userId) {
+    return res.status(401).json({ error: 'Please login to access this resource' });
   }
-});
 
-/**
- * POST /api/game/claim-achievement
- * Claim an achievement
- * 
- * Body: {
- *   gameId: string,
- *   achievementId: number
- * }
- */
-router.post('/claim-achievement', requireAuth, async (req, res) => {
   try {
-    const { gameId, achievementId } = req.body;
+    const { gameId } = req.params;
     const gameManager = req.app.locals.gameManager;
 
-    if (!gameId || !achievementId) {
-      return res.status(400).json({
+    const game = gameManager.getGame(gameId);
+    if (!game) {
+      return res.status(404).json({
         success: false,
-        message: 'Missing gameId or achievementId',
+        message: 'Game not found'
       });
     }
 
-    const result = await gameManager.enqueueAction(gameId, req.session.userId, 'claim-achievement', {
-      achievementId,
-    });
+    // Check if user is a player in this game
+    const playerIndex = game.players.findIndex(p => p.userId === req.session.userId);
+    if (playerIndex === -1) {
+      return res.status(403).json({
+        success: false,
+        message: 'You are not a player in this game'
+      });
+    }
 
-    if (!result.success) {
-      return res.status(400).json(result);
+    // Determine valid actions based on game state
+    const validActions = [];
+    
+    // If it's this player's turn
+    if (game.decidingPlayer === playerIndex) {
+      validActions.push('draw', 'meld', 'dogma', 'achieve');
+      
+      // Check if there are pending choices
+      if (game.gameState.pendingChoice) {
+        const choiceType = game.gameState.pendingChoice.type;
+        if (choiceType === 'player') validActions.push('choosePlayer');
+        else if (choiceType === 'cards') validActions.push('chooseCards');
+        else if (choiceType === 'value') validActions.push('chooseValue');
+        else if (choiceType === 'color') validActions.push('chooseColor');
+        else validActions.push('choose');
+      }
+      
+      // Decree is available if player has decree cards
+      if (game.gameState.hasDecreeCards && game.gameState.hasDecreeCards(playerIndex)) {
+        validActions.push('decree');
+      }
     }
 
     res.json({
       success: true,
-      message: 'Achievement claimed',
-      result: result.result,
+      validActions,
+      currentPlayer: game.decidingPlayer,
+      isYourTurn: game.decidingPlayer === playerIndex
     });
   } catch (err) {
-    console.error('Claim achievement error:', err);
-    res.status(500).json({ success: false, message: 'Failed to claim achievement' });
-  }
-});
-
-/**
- * POST /api/game/pass
- * Player passes their turn
- * 
- * Body: {
- *   gameId: string
- * }
- */
-router.post('/pass', requireAuth, async (req, res) => {
-  try {
-    const { gameId } = req.body;
-    const gameManager = req.app.locals.gameManager;
-
-    if (!gameId) {
-      return res.status(400).json({
-        success: false,
-        message: 'Missing gameId',
-      });
-    }
-
-    const result = await gameManager.enqueueAction(gameId, req.session.userId, 'pass', {});
-
-    if (!result.success) {
-      return res.status(400).json(result);
-    }
-
-    res.json({
-      success: true,
-      message: 'Turn passed',
-      result: result.result,
-    });
-  } catch (err) {
-    console.error('Pass error:', err);
-    res.status(500).json({ success: false, message: 'Failed to pass' });
-  }
-});
-
-/**
- * POST /api/game/end-turn
- * End turn explicitly
- * 
- * Body: {
- *   gameId: string
- * }
- */
-router.post('/end-turn', requireAuth, async (req, res) => {
-  try {
-    const { gameId } = req.body;
-    const gameManager = req.app.locals.gameManager;
-
-    if (!gameId) {
-      return res.status(400).json({
-        success: false,
-        message: 'Missing gameId',
-      });
-    }
-
-    const result = await gameManager.enqueueAction(gameId, req.session.userId, 'end-turn', {});
-
-    if (!result.success) {
-      return res.status(400).json(result);
-    }
-
-    res.json({
-      success: true,
-      message: 'Turn ended',
-      result: result.result,
-    });
-  } catch (err) {
-    console.error('End turn error:', err);
-    res.status(500).json({ success: false, message: 'Failed to end turn' });
+    console.error('Get valid actions error:', err);
+    res.status(500).json({ success: false, message: 'Failed to get valid actions' });
   }
 });
 

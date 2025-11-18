@@ -87,11 +87,11 @@ website/Login/
 
 ## API Endpoints
 
-- `POST /api/register` - Register a new user
-- `POST /api/login` - Login user
-- `POST /api/logout` - Logout user
-- `GET /api/user` - Get current user info (protected)
-- `GET /api/check-auth` - Check authentication status
+- `POST /api/auth/register` - Register a new user
+- `POST /api/auth/login` - Login user
+- `POST /api/auth/logout` - Logout user
+- `GET /api/auth/user` - Get current user info (protected)
+- `GET /api/auth/check` - Check authentication status
 
 ## Security Features
 

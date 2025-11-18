@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (logoutBtn) {
         logoutBtn.addEventListener('click', async () => {
             try {
-                const response = await fetch('/api/logout', {
+                const response = await fetch('/api/auth/logout', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function checkAuthAndLoadUser() {
         try {
             // Check if user is authenticated
-            const authResponse = await fetch('/api/check-auth');
+            const authResponse = await fetch('/api/auth/check');
             const authData = await authResponse.json();
 
             if (!authData.authenticated) {
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             // Load full user data
-            const userResponse = await fetch('/api/user');
+            const userResponse = await fetch('/api/auth/user');
             const userData = await userResponse.json();
 
             if (userResponse.ok) {

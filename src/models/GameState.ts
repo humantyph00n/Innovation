@@ -11,10 +11,8 @@ import { RulesInterface } from "./RulesInterface";
 import { StateEffect } from "./StateEffect";
 import { TimginEngine } from "./TimingEngine";
 
-const gameStates = [];
-
 export class GameState {
-    //private gsServer: any;          // Server hosting the GameState instance
+    // private gsManager: any;         // Manager of the GameState instance
     private seed?: number;          // Seed for random number generation
     private gsInstanceID: number;   // ID of the GameState instance
     private gsConfig: GameConfig;   // Configuration of the GameState
@@ -51,13 +49,13 @@ export class GameState {
     private mCachedStateEffects: StateEffect[];
 
     constructor(data: {
-        server?: any;
+        manager?: any;
         seed?: number;
         instanceID: number;
         gameConfig: GameConfig;
     }) {
         // Game State configuration
-        // this.gsServer = data.server;
+        // this.manager = data.manager;
         this.seed = data.seed;
         this.gsInstanceID = data.instanceID;
         this.gsConfig = data.gameConfig;
@@ -212,10 +210,6 @@ export class GameState {
             }
 
         return this.mCachedStateEffects;
-    }
-
-    static retrieveAll() {
-        return gameStates;
     }
 
     // Helper methods for accessing player data
