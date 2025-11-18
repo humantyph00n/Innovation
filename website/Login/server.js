@@ -20,17 +20,11 @@ app.use(session({
   cookie: { secure: process.env.HTTPSENABLED || false, httpOnly: true, sameSite: 'strict', maxAge: 1000 * 60 * 60 * 24 * 3 } // 3 days
 }));
 
-// Importing route handlers
-const authRouter = require('./routes/auth');             // handles register/login/logout/user
-const tablesRouter = require('./routes/tables');         // create/list/join tables
-const gamesRouter = require('./routes/games');           // start/stop games, game lifecycle
-const gameActionRouter = require('./routes/gameAction'); // POST /api/game/action
-
-// Mount routers under /api
-app.use('/api/auth', authRouter);
-app.use('/api/tables', tablesRouter);
-app.use('/api/games', gamesRouter);
-app.use('/api/gameAction', gameActionRouter);
+// Import and mount routers under /api
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/tables', require('./routes/tables'));
+app.use('/api/games', require('./routes/games'));
+app.use('/api/gameAction', require('./routes/gameAction'));
 
 // GameManager service: registry + per-game queue + helpers
 const { GameManager } = require('../../src/services/GameManager');
@@ -38,7 +32,7 @@ const { GameManager } = require('../../src/services/GameManager');
 // instantiate manager and pass any dependencies (models, card DB, etc.)
 const gameManager = new GameManager({
   // CardDatabase: require('../../src/models/CardDatabase').CardDatabase.getInstance(),
-  GameStateClass: require('../../src/models/GameState').GameState
+  GameSession: require('../../src/models/GameSession').GameSession
 });
 
 // Make manager available to routes (via app.locals)

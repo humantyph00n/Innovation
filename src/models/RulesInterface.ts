@@ -1,12 +1,13 @@
-import { GameState } from "./GameState"
-import { Card } from "./Card"
-import { Stack } from "./Stack"
+import { CardColor } from "../types/enums";
+import { GameSession } from "./GameSession";
+import { Card } from "./Card";
+import { Stack } from "./Stack";
 
 export class RulesInterface {
-    private State: GameState ;
+    private Session: GameSession ;
     
-    constructor(data: { gameState }) {
-        this.State = data.gameState;
+    constructor(data: { GameSession }) {
+        this.Session = data.GameSession;
     }
 
     drawCard() {}
@@ -23,7 +24,7 @@ export class RulesInterface {
         }
                 
         // Meld the card to the stack
-        this.State.getAges()[card.getExpansion()].getAgePile(card.getAge()).push(card);
+        this.Session.getAges()[card.getExpansion()].getAgePile(card.getAge()).push(card);
 
         console.log(`A card was returned to ${card.getAge()} age`);
     }
@@ -40,12 +41,12 @@ export class RulesInterface {
         }
 
         // Now get the appropriate stack
-        let targetStack = this.State.getPlayerStack(playerIndex, card.cColor);
+        let targetStack = this.Session.getPlayerStack(playerIndex, card.cColor);
         
         // If no stack exists for this color, create a new one
         if (!targetStack) {
             targetStack = new Stack(card.cColor);
-            const playerStacks = this.State.getPlayerStacks(playerIndex);
+            const playerStacks = this.Session.getPlayerStacks(playerIndex);
             playerStacks.push(targetStack);
         }
         
@@ -67,12 +68,12 @@ export class RulesInterface {
         }
 
         // Now get the appropriate stack
-        let targetStack = this.State.getPlayerStack(playerIndex, card.cColor);
+        let targetStack = this.Session.getPlayerStack(playerIndex, card.cColor);
         
         // If no stack exists for this color, create a new one
         if (!targetStack) {
             targetStack = new Stack(card.cColor);
-            const playerStacks = this.State.getPlayerStacks(playerIndex);
+            const playerStacks = this.Session.getPlayerStacks(playerIndex);
             playerStacks.push(targetStack);
         }
         
@@ -83,13 +84,13 @@ export class RulesInterface {
     }
 
     dogmaCard(card: Card) {}
-    selfExecuteCard() {}
+    selfExecuteCard(card: Card) {}
     achieveCard(card: Card) {}
-    choose() {}
-    choosePlayer() {}
+    choose(index: number) {}
+    choosePlayer(index: number) {}
     chooseCards(cards: Card[]) {}
     chooseValue(value: number) {}
-    chooseColor() {}
+    chooseColor(color: CardColor) {}
 
     // Transfers a card from one location to another
     transferCard(card: Card, fromLocation: Card[] | Stack, toLocation: Card[] | Stack): void {

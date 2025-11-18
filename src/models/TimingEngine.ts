@@ -1,12 +1,12 @@
 import { GameStatus, EventTrigger } from "../types/enums"
-import { GameState } from "./GameState"
+import { GameSession } from "./GameSession"
 
-export class TimginEngine {
-    private State: GameState;
+export class TimingEngine {
+    private Session: GameSession;
     private StateMachine: RulesStateMachine;
     
-    constructor(data: { gameState }) {
-        this.State = data.gameState;
+    constructor(data: { GameSession }) {
+        this.Session = data.GameSession;
     }
     
     public StartGame () {
@@ -24,20 +24,20 @@ export class TimginEngine {
     // public async Update(): Promise<void> {
     //     while (this.State.GetStatus() !== GameStatus.COMPLETED) {
     //         try {
-    //             const nextState = this.gameState.getNextState();
+    //             const nextState = this.GameSession.getNextState();
                 
     //             switch (nextState.type) {
     //                 case 'WAIT_INPUT':
     //                     const input = await this.waitForPlayerInput(nextState.request);
-    //                     await this.gameState.processPlayerInput(input);
+    //                     await this.GameSession.processPlayerInput(input);
     //                     break;
                         
     //                 case 'EXECUTE_ACTION':
-    //                     await this.gameState.executeAction(nextState.action);
+    //                     await this.GameSession.executeAction(nextState.action);
     //                     break;
                         
     //                 case 'PROCESS_EFFECT':
-    //                     await this.gameState.processEffect(nextState.effect);
+    //                     await this.GameSession.processEffect(nextState.effect);
     //                     break;
     //             }
                 

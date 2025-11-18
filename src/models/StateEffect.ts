@@ -1,13 +1,13 @@
 import { RulesScope, Decrees } from "../types/enums";
 import { Card } from "./Card";
-import { GameState } from "./GameState";
+import { GameSession } from "./GameSession";
 
 export class StateEffect {
-    protected State: GameState;
+    protected Session: GameSession;
     protected Scope: RulesScope;
     
-    constructor(data: { gameState }) {
-        this.State = data.gameState;
+    constructor(data: { GameSession }) {
+        this.Session = data.GameSession;
         this.Scope = RulesScope.INTRINSIC;
     }
 
@@ -23,8 +23,8 @@ export class StateEffect {
 export class ScoreTotalModifer extends StateEffect {
     private Modifier: number;
     
-    constructor(data: { gameState, modifier }) {
-        super( data.gameState );
+    constructor(data: { GameSession, modifier }) {
+        super( data.GameSession );
         this.Modifier = data.modifier;
     }
 
@@ -34,8 +34,8 @@ export class ScoreTotalModifer extends StateEffect {
 export class AchievementTotalModifier extends StateEffect {
     private Modifier: number;
     
-    constructor(data: { gameState, modifier }) {
-        super( data.gameState );
+    constructor(data: { GameSession, modifier }) {
+        super( data.GameSession );
         this.Modifier = data.modifier;
     }
 
@@ -45,8 +45,8 @@ export class AchievementTotalModifier extends StateEffect {
 export class DecreeRequirementModifier extends StateEffect {
     private Decree: Decrees;
     
-    constructor(data: { gameState, decree }) {
-        super( data.gameState );
+    constructor(data: { GameSession, decree }) {
+        super( data.GameSession );
         this.Decree = data.decree;
     }
 
@@ -56,8 +56,8 @@ export class DecreeRequirementModifier extends StateEffect {
 export class AgeValueModifier extends StateEffect {
     private Modifier: number;
     
-    constructor(data: { gameState, modifier }) {
-        super( data.gameState );
+    constructor(data: { GameSession, modifier }) {
+        super( data.GameSession );
         this.Scope = RulesScope.DOGMA;
         this.Modifier = data.modifier;
     }

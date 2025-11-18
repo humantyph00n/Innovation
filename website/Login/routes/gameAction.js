@@ -33,7 +33,7 @@ const router = express.Router();
 router.post('/gameAction', async (req, res) => {
   // Check authentication inline
   if (!req.session.userId) {
-    return res.status(401).json({ error: 'Please login to access this resource' });
+    return res.status(401).json({ error: 'Please login to take actions' });
   }
 
   try {

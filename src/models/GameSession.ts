@@ -9,21 +9,21 @@ import { Card } from "./Card";
 import { Stack } from "./Stack";
 import { RulesInterface } from "./RulesInterface";
 import { StateEffect } from "./StateEffect";
-import { TimginEngine } from "./TimingEngine";
+import { TimingEngine } from "./TimingEngine";
 
-export class GameState {
-    // private gsManager: any;         // Manager of the GameState instance
-    private seed?: number;          // Seed for random number generation
-    private gsInstanceID: number;   // ID of the GameState instance
-    private gsConfig: GameConfig;   // Configuration of the GameState
+export class GameSession {
+    // private gsManager: any;         // Manager of the GameSession instance
+    private gsSeed?: number;          // Seed for random number generation
+    private gsInstanceID: number;   // ID of the GameSession instance
+    private gsConfig: GameConfig;   // Configuration of the GameSession
     private gsCardDB: CardDatabase; // Reference to the CardDatabase instance
 
-    private gsStatus: GameStatus;     // Current dtatus of the GameState
+    private gsStatus: GameStatus;     // Current dtatus of the GameSession
     private gsTurn: number;           // The current turn
     private gsDecidingPlayer: number; // Index of player currently making a decision
 
     private gsRules: RulesEngine;
-    private gsTimingEngine: TimginEngine;
+    private gsTimingEngine: TimingEngine;
     private gsRulesInterface: RulesInterface;
     private gsHistory: GameHistory; // Record of all game actions
 
@@ -34,7 +34,7 @@ export class GameState {
     private gsMuseums: Card[];
 
     // Player properties as arrays
-    private gsPlayerInterfaces: PlayerInterface[]; // Interfaces players use to interact with the GameState
+    private gsPlayerInterfaces: PlayerInterface[]; // Interfaces players use to interact with the GameSession
     private gsHands: Card[][];
     private gsStacks: Stack[][];
     private gsScorePiles: Card[][];
@@ -56,7 +56,7 @@ export class GameState {
     }) {
         // Game State configuration
         // this.manager = data.manager;
-        this.seed = data.seed;
+        this.gsSeed = data.seed;
         this.gsInstanceID = data.instanceID;
         this.gsConfig = data.gameConfig;
         this.gsCardDB = CardDatabase.getInstance();
@@ -281,8 +281,8 @@ export class GameState {
     //     return this.gsPlayerIDs.indexOf(userId);
     // }
 
-    saveGameState() {}
-    loadGameState() {}
+    saveGameSession() {}
+    loadGameSession() {}
 
     // private async StartGame() {
     //     this.gsTimingEngine.StartGame();
@@ -300,7 +300,7 @@ export class GameState {
     //             this.gsTimingEngine.Update();
     //             if ( this.gsTimingEngine.GetMatchState() ==  GameStatus.COMPLETED )
     //             {
-    //                 // Clean up and shutdown the GameState
+    //                 // Clean up and shutdown the GameSession
     //                 return;
     //             }
     //         }

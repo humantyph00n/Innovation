@@ -1,11 +1,11 @@
-import { GameState } from "./GameState";
+import { GameSession } from "./GameSession";
 import { Card } from "./Card";
 
 export class RulesEffect {
-    protected State: GameState;
+    protected Session: GameSession;
 
-    constructor (data: { gameState }) {
-        this.State = data.gameState;
+    constructor (data: { GameSession }) {
+        this.Session = data.GameSession;
     }
     
     public OnActivate () {}
@@ -14,12 +14,12 @@ export class RulesEffect {
 export class DrawCardEffect extends RulesEffect {
     private PlayerID: number;
 
-    constructor(data: { gameState, playerID }) {
-        super( data.gameState );
+    constructor(data: { GameSession, playerID }) {
+        super( data.GameSession );
         this.PlayerID = data.playerID;
     }
 
-    public OnActivate () { this.State.RulesInterface.drawCard(); }
+    public OnActivate () { this.Session.RulesInterface.drawCard(); }
 }
 
 export class MeldCardEffect extends RulesEffect {
@@ -27,40 +27,40 @@ export class MeldCardEffect extends RulesEffect {
     private Location: Card[];
     private PlayerIndex: number;
 
-    constructor(data: { gameState, card, location, playerIndex }) {
-        super( data.gameState );
+    constructor(data: { GameSession, card, location, playerIndex }) {
+        super( data.GameSession );
         this.Card = data.card;
         this.Location = data.location;
         this.PlayerIndex = data.playerIndex;
     }
 
-    public OnActivate () { this.State.RulesInterface.meldCard( this.Card, this.Location, this.PlayerIndex ); }
+    public OnActivate () { this.Session.RulesInterface.meldCard( this.Card, this.Location, this.PlayerIndex ); }
 }
 
 export class DogmaCardEffect extends RulesEffect {
     private PlayerIndex: number;
     private Card: Card;
 
-    constructor(data: { gameState, playerIndex, card }) {
-        super( data.gameState );
+    constructor(data: { GameSession, playerIndex, card }) {
+        super( data.GameSession );
         this.PlayerIndex = data.playerIndex;
         this.Card = data.card;
     }
 
-    public OnActivate () { this.State.RulesInterface.dogmaCard( this.Card ); }
+    public OnActivate () { this.Session.RulesInterface.dogmaCard( this.Card ); }
 }
 
 export class AchieveCardEffect extends RulesEffect {
     private PlayerID: number;
     private Card: Card;
 
-    constructor(data: { gameState, playerID, card }) {
-        super( data.gameState );
+    constructor(data: { GameSession, playerID, card }) {
+        super( data.GameSession );
         this.PlayerID = data.playerID;
         this.Card = data.card;
     }
 
-    public OnActivate () { this.State.RulesInterface.achieveCard( this.Card ); }
+    public OnActivate () { this.Session.RulesInterface.achieveCard( this.Card ); }
 }
 
 export class TuckCardEffect extends RulesEffect {
@@ -68,12 +68,12 @@ export class TuckCardEffect extends RulesEffect {
     private Location: Card[];
     private PlayerIndex: number;
 
-    constructor(data: { gameState, card, location, playerIndex }) {
-        super( data.gameState );
+    constructor(data: { GameSession, card, location, playerIndex }) {
+        super( data.GameSession );
         this.Card = data.card;
         this.Location = data.location;
         this.PlayerIndex = data.playerIndex;
     }
 
-    public OnActivate () { this.State.RulesInterface.tuckCard( this.Card, this.Location, this.PlayerIndex ); }
+    public OnActivate () { this.Session.RulesInterface.tuckCard( this.Card, this.Location, this.PlayerIndex ); }
 }

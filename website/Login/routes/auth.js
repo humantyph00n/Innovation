@@ -141,15 +141,15 @@ router.post('/login', async (req, res) => {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
 
+    // Suspended/Banned check;
+    if (user.userStatus !== 'active') {
+      return res.status(403).json({ success: false, message: `Account is ${user.userStatus}` });
+    }
+
     // Check password
     const isValidPassword = await bcrypt.compare(password, user.password);
     if (!isValidPassword) {
       return res.status(401).json({ error: 'Invalid credentials' });
-    }
-
-    // Suspended/Banned check;
-    if (user.userStatus !== 'active') {
-      return res.status(403).json({ success: false, message: `Account is ${user.userStatus}` });
     }
 
     // Set session
@@ -175,6 +175,7 @@ router.post('/logout', (req, res) => {
   });
 });
 
+// GET /api/auth/user
 // Get current user
 router.get('/user', async (req, res) => {
   // Check authentication inline
@@ -187,15 +188,6 @@ router.get('/user', async (req, res) => {
     res.json(user);
   } catch (error) {
     res.status(500).json({ error: 'Failed to fetch user data' });
-  }
-});
-
-// Check authentication status
-router.get('/check', (req, res) => {
-  if (req.session.userId) {
-    res.json({ authenticated: true, username: req.session.username });
-  } else {
-    res.json({ authenticated: false });
   }
 });
 
