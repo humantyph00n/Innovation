@@ -1,3 +1,4 @@
+import { CardSet } from "../types/enums";
 import { GameConfig } from "./GameConfig";
 
 // Player seat information
@@ -8,62 +9,67 @@ interface TableSeat {
 }
 
 // Main Table class
-class GameTable {
-    private tableId: string;
-    private createdAt: Date;
-    private controllingPlayerId: number;
-    private seats: TableSeat[];
-    private maxSeats: number;
-    private gameConfig: GameConfig;
+export class Table {
+    private tTableId: number;
+    private tCreatedAt: Date;
+    private tControllingPlayerId: number;
+    private tName: string;
+    private tSeats: TableSeat[];
+    private tExpansions: CardSet[];
+    private tTeams: boolean;
+    private tParley: boolean;
 
     constructor(
-        tableId: string,
-        creatorId: number,
-        creatorName: string,
-        maxSeats: number,
-        gameConfig: GameConfig
+        tableID: number,
+        creatorID: number,
+        tableName: string
     ) {
-        this.tableId = tableId;
-        this.createdAt = new Date();
-        this.controllingPlayerId = creatorId;
-        this.maxSeats = maxSeats;
-        this.gameConfig = gameConfig;
+        this.tTableId = tableID;
+        this.tCreatedAt = new Date();
+        this.tControllingPlayerId = creatorID;
+        this.tName = tableName;
+        this.tExpansions = [];
+        this.tTeams = false;
         
         // Initialize seats array
-        this.seats = Array(maxSeats).fill(null).map(() => ({
+        this.tSeats = Array(this.getMaxSeats()).fill(null).map(() => ({
             playerId: null,
             playerName: null,
             joinedAt: null
         }));
         
         // Creator automatically takes first seat
-        this.seats[0] = {
+        this.tSeats[0] = {
             playerId: creatorId,
-            playerName: creatorName,
+            playerName: "creatorName",
             joinedAt: new Date()
         };
     }
 
+    public getMaxSeats(): number {
+        return 5 + this.tExpansions.length; // Default max seats
+    }
+
     // Check is player is already seated
     public isTableFull(): boolean {
-        return this.seats.every(seat => seat.playerId !== null);
+        return this.tSeats.every(seat => seat.playerId !== null);
     }
 
     // Join the table
     public joinTable(playerId: number, playerName: string): boolean {
         // Check if player already seated
-        if ( this.seats.some(seat => seat.playerId === playerId) ) {
+        if ( this.tSeats.some(seat => seat.playerId === playerId) ) {
             return false;
         }
         
         // Find first empty seat
-        const emptySeatIndex = this.seats.findIndex(seat => seat.playerId === null);
+        const emptySeatIndex = this.tSeats.findIndex(seat => seat.playerId === null);
         if (emptySeatIndex === -1) {
             return false; // No empty seats
         }
         
         // Seat the player
-        this.seats[emptySeatIndex] = {
+        this.tSeats[emptySeatIndex] = {
             playerId,
             playerName,
             joinedAt: new Date()
@@ -75,20 +81,20 @@ class GameTable {
 
     // Leave the table
     public leaveTable(playerId: number): boolean {
-        const seatIndex = this.seats.findIndex(seat => seat.playerId === playerId);
+        const seatIndex = this.tSeats.findIndex(seat => seat.playerId === playerId);
         if (seatIndex === -1) {
             return false; // Player not at table
         }
         
         // Clear the seat
-        this.seats[seatIndex] = {
+        this.tSeats[seatIndex] = {
             playerId: null,
             playerName: null,
             joinedAt: null
         };
         
         // Handle controller leaving
-        if (playerId === this.controllingPlayerId) {
+        if (playerId === this.tControllingPlayerId) {
             this.passControl();
         }
         
@@ -98,7 +104,7 @@ class GameTable {
 
     // Handle controller leaving
     private passControl(): void {
-        const occupiedSeats = this.seats.filter(seat => seat.playerId !== null);
+        const occupiedSeats = this.tSeats.filter(seat => seat.playerId !== null);
         
         if (occupiedSeats.length !== 0) {
             // Transfer control to player who's been there longest
@@ -108,7 +114,7 @@ class GameTable {
                 return current.joinedAt < oldest.joinedAt ? current : oldest;
             });
 
-            this.controllingPlayerId = longestSeatedPlayer.playerId;
+            this.tControllingPlayerId = longestSeatedPlayer.playerId;
         }
     }
 }

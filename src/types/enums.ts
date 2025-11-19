@@ -1,15 +1,15 @@
 // Core enums for the Innovation game
-export enum GameStatus {
-  LOBBY,
-  STARTED,
-  ACTIVE,
-  COMPLETED
-}
+// export enum GameStatus {
+//   LOBBY,
+//   STARTED,
+//   ACTIVE,
+//   COMPLETED
+// }
 
-export enum GameMode {
-  FFA,  // Free for all
-  TEAM  // team mode
-}
+// export enum GameMode {
+//   FFA,  // Free for all
+//   TEAM  // team mode
+// }
 
 export enum CardSet {
   BASE = 'base',
@@ -100,6 +100,14 @@ export enum EchosSpecialAchievement {
   HISTORY
 }
 
+export enum Decrees {
+  ADVANCEMENT,
+  EXPANSION,
+  RIVALRY,
+  TRADE,
+  WAR
+}
+
 export enum CitiesSpecialAchievement {
   TRADITION,
   REPUTE,
@@ -114,12 +122,4 @@ export enum UnseenSpecialAchievement {
   ANONYMITY,
   FOLKLORE,
   MYSTERY
-}
-
-export enum Decrees {
-  ADVANCEMENT,
-  EXPANSION,
-  RIVALRY,
-  TRADE,
-  WAR
 }

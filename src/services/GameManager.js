@@ -7,10 +7,13 @@
  * - Per-game action queuing (serializes concurrent requests)
  * - Game lifecycle (create, start, end, save/restore)
  */
+import { Table } from '../../dist/models/table.js';
+
 class GameManager {
   constructor(dependencies = {}) {
     // Store dependencies (injected models)
     // this.CardDatabase = dependencies.CardDatabase;
+    // this.seed
     this.GameStateClass = dependencies.GameStateClass;
 
     // Registries
@@ -31,20 +34,24 @@ class GameManager {
    * @param {string} tableName - Creator's username
    * @returns {string} tableId
    */
-  createTable(creatorUserId, tableName) {
+  createTable(creatorID, tableName) {
     const tableData = {
-      tableId: `table_${this.tableCounter++}_${Date.now()}`,
-      tableName: tableName,
-      maxPlayers: 4,
-      gameConfig: { players: [creatorUserId], expansions: [], teams: false, parley: false },
-      players: [{ userId: creatorUserId, username: creatorName, joinedAt: new Date() }],
-      tableStatus: 'waiting', // waiting | started
-      createdAt: new Date(),
+      tableID: `${this.tableCounter++}_${Date.now()}`,
+      creatorID: creatorID,
+      tableName: tableName
     };
 
-    this.tables.set(tableId, tableData);
-    console.log(`[GameManager] Created table ${tableId}`);
-    return tableId;
+    this.tables.set(tableID, tableData);
+    console.log(`[GameManager] Created table ${tableID}`);
+    return tableID;
+  }
+
+  /**
+   * List all active tables based on the user
+   * @returns {array} Array of table summaries
+   */
+  listOpenTables() {
+    return this.tables.filter(t => t.status === 'started' && t.play);
   }
 
   /**

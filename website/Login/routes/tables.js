@@ -16,35 +16,8 @@ const requireAuth = (req, res, next) => {
 };
 
 /**
- * POST /api/tables
- * Create a new table
- * Body: { maxPlayers, expansions, teams, parley }
- */
-router.post('/', requireAuth, (req, res) => {
-  try {
-    const { maxPlayers, expansions, teams, parley } = req.body;
-    const gameManager = req.app.locals.gameManager;
-
-    const tableId = gameManager.createTable(
-      req.session.userId,
-      req.session.username,
-      { maxPlayers, expansions, teams, parley }
-    );
-
-    res.status(201).json({
-      success: true,
-      tableId,
-      message: 'Table created successfully',
-    });
-  } catch (err) {
-    console.error('Create table error:', err);
-    res.status(500).json({ success: false, message: 'Failed to create table' });
-  }
-});
-
-/**
  * GET /api/tables
- * List all open tables
+ * List all tables
  */
 router.get('/', requireAuth, (req, res) => {
   try {
@@ -59,6 +32,28 @@ router.get('/', requireAuth, (req, res) => {
   } catch (err) {
     console.error('List tables error:', err);
     res.status(500).json({ success: false, message: 'Failed to list tables' });
+  }
+});
+
+/**
+ * POST /api/tables
+ * Create a new table
+ * Body: { maxPlayers, expansions, teams, parley }
+ */
+router.post('/', requireAuth, (req, res) => {
+  try {
+    const { tableName } = req.body;
+    const gameManager = req.app.locals.gameManager;
+
+    const tableId = gameManager.createTable(
+      req.session.userId,
+      tableName
+    );
+
+    res.sendFile(path.join(__dirname, 'public', 'table.html'));
+  } catch (err) {
+    console.error('Create table error:', err);
+    res.status(500).json({ success: false, message: 'Failed to create table' });
   }
 });
 
