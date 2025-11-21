@@ -7,9 +7,48 @@ document.addEventListener('DOMContentLoaded', () => {
     const emailSpan = document.getElementById('email');
     const memberSinceSpan = document.getElementById('memberSince');
     const messageDiv = document.getElementById('message');
+    const createTableBtn = document.getElementById('createTableBtn');
+    const tableNameInput = document.getElementById('tableNameInput');
 
     // Check authentication and load user data
     checkAuthAndLoadUser();
+
+    // Handle create table
+    if (createTableBtn) {
+        createTableBtn.addEventListener('click', async () => {
+            const tableName = tableNameInput.value.trim();
+            
+            if (!tableName) {
+                showMessage('Please enter a table name', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/tables', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ tableName })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage('Table created successfully! Redirecting...', 'success');
+                    // Redirect to the table page
+                    setTimeout(() => {
+                        window.location.href = data.redirectUrl;
+                    }, 1000);
+                } else {
+                    showMessage(data.message || 'Failed to create table', 'error');
+                }
+            } catch (error) {
+                showMessage('Network error. Please try again.', 'error');
+                console.error('Create table error:', error);
+            }
+        });
+    }
 
     // Handle logout
     if (logoutBtn) {

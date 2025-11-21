@@ -50,7 +50,12 @@ router.post('/', requireAuth, (req, res) => {
       tableName
     );
 
-    res.sendFile(path.join(__dirname, 'public', 'table.html'));
+    // Redirect to the table.html page with the table ID as a query parameter
+    res.json({
+      success: true,
+      tableId: tableId,
+      redirectUrl: `/table.html?id=${tableId}`
+    });
   } catch (err) {
     console.error('Create table error:', err);
     res.status(500).json({ success: false, message: 'Failed to create table' });
