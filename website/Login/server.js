@@ -69,16 +69,16 @@ initializeSession().then(() => {
   app.use('/api/gameAction', require('./routes/gameAction'));
 
   // GameManager service: registry + per-game queue + helpers
-  const { GameManager } = require('../../src/services/GameManager');
+  //const { GameManager } = require('../../src/services/GameManager');
 
   // instantiate manager and pass any dependencies (models, card DB, etc.)
-  const gameManager = new GameManager({
-    // CardDatabase: require('../../src/models/CardDatabase').CardDatabase.getInstance(),
-    GameSession: require('../../dist/models/GameSession').GameSession
-  });
+  // const gameManager = new GameManager({
+  //   // CardDatabase: require('../../src/models/CardDatabase').CardDatabase.getInstance(),
+  //   GameSession: require('../../dist/models/GameSession').GameSession
+  // });
 
   // Make manager available to routes (via app.locals)
-  app.locals.gameManager = gameManager;
+  //app.locals.gameManager = gameManager;
 
   // simple page route
   app.get('/', (req, res) => {
@@ -92,7 +92,7 @@ initializeSession().then(() => {
   });
 
   // Export manager so other modules (tests, workers) can register games
-  module.exports = { gameManager };
+  //module.exports = { gameManager };
   
 }).catch((error) => {
   console.error('Fatal error during initialization:', error);
