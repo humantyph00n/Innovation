@@ -1,0 +1,8 @@
+services:
+  mongo:
+    image: arm64v8/mongo:latest
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./data/db:/data/db # Mounts the named volume 'mongo_data' to the container's data directory

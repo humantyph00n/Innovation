@@ -114,23 +114,23 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Display user information
-    function displayUserInfo(user) {
-        if (usernameSpan) {
-            usernameSpan.textContent = user.username;
-        }
-        if (emailSpan) {
-            emailSpan.textContent = user.email;
-        }
-        if (memberSinceSpan) {
-            const date = new Date(user.createdAt);
-            memberSinceSpan.textContent = date.toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-            });
-        }
-    }
+    // // Display user information
+    // function displayUserInfo(user) {
+    //     if (usernameSpan) {
+    //         usernameSpan.textContent = user.username;
+    //     }
+    //     if (emailSpan) {
+    //         emailSpan.textContent = user.email;
+    //     }
+    //     if (memberSinceSpan) {
+    //         const date = new Date(user.createdAt);
+    //         memberSinceSpan.textContent = date.toLocaleDateString('en-US', {
+    //             year: 'numeric',
+    //             month: 'long',
+    //             day: 'numeric'
+    //         });
+    //     }
+    // }
 
     // Show message function
     function showMessage(text, type) {

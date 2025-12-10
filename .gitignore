@@ -140,3 +140,4 @@ vite.config.ts.timestamp-*
 
 # MongoDB
 website/login/db
+mongodb/data

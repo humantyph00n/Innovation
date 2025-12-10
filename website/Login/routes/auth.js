@@ -125,10 +125,10 @@ router.post('/register', async (req, res) => {
 // Log in an existing user
 router.post('/login', async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { username, password } = req.body;
 
     // TODO: Validate input
-    if (!email || !password) {
+    if (!username || !password) {
       return res.status(400).json({ success: false, message: 'Missing email or password' });
     }
 
@@ -153,10 +153,10 @@ router.post('/login', async (req, res) => {
     }
 
     // Set session
-    req.session.userId = userId;
+    req.session.userId = user._id;
     req.session.username = username;
 
-    res.json({ success: true, message: 'Logged in successfully', userId, username });
+    res.json({ success: true, message: 'Logged in successfully', urserId: user._id, username: user.username });
   } catch (err) {
     console.error('Login error:', err);
     res.status(500).json({ success: false, message: 'Server error' });
@@ -188,6 +188,15 @@ router.get('/user', async (req, res) => {
     res.json(user);
   } catch (error) {
     res.status(500).json({ error: 'Failed to fetch user data' });
+  }
+});
+
+// Check authentication status
+router.get('/check', (req, res) => {
+  if (req.session.userId) {
+    res.json({ authenticated: true, username: req.session.username });
+  } else {
+    res.json({ authenticated: false });
   }
 });
 
