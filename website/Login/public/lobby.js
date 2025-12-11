@@ -1,3 +1,4 @@
+
 // lobby.js - Handles lobby functionality
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -9,9 +10,56 @@ document.addEventListener('DOMContentLoaded', () => {
     const messageDiv = document.getElementById('message');
     const createTableBtn = document.getElementById('createTableBtn');
     const tableNameInput = document.getElementById('tableNameInput');
+    const toggleBtn = document.getElementById('toggleCreateTable');
+    const modal = document.getElementById('createTableModal');
+    const closeModalBtn = document.getElementById('closeModal');
 
     // Check authentication and load user data
     checkAuthAndLoadUser();
+
+    // Open modal when plus button is clicked
+    if (toggleBtn && modal) {
+        toggleBtn.addEventListener('click', () => {
+            modal.style.display = 'flex';
+            // Focus on input field
+            if (tableNameInput) {
+                setTimeout(() => tableNameInput.focus(), 100);
+            }
+        });
+    }
+
+    // Close modal functions
+    function closeModal() {
+        if (modal) {
+            modal.style.display = 'none';
+            if (tableNameInput) {
+                tableNameInput.value = ''; // Clear input
+            }
+        }
+    }
+
+    // Close modal when X button is clicked
+    if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', closeModal);
+    }
+
+    // Close modal when clicking outside
+    if (modal) {
+        modal.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal-overlay')) {
+                closeModal();
+            }
+        });
+    }
+
+    // Add keyboard support for Enter key in input field
+    if (tableNameInput) {
+        tableNameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && createTableBtn) {
+                createTableBtn.click();
+            }
+        });
+    }
 
     // Handle create table
     if (createTableBtn) {
@@ -36,6 +84,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (data.success) {
                     showMessage('Table created successfully! Redirecting...', 'success');
+                    
+                    // Close the modal after successful creation
+                    closeModal();
+                    
                     // Redirect to the table page
                     setTimeout(() => {
                         window.location.href = data.redirectUrl;
@@ -66,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (response.ok) {
                     showMessage('Logging out...', 'success');
                     setTimeout(() => {
-                        window.location.href = '/login.html';
+                        window.location.href = '/';
                     }, 1000);
                 } else {
                     showMessage('Logout failed', 'error');
@@ -86,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const authData = await authResponse.json();
 
             if (!authData.authenticated) {
-                window.location.href = '/login.html';
+                window.location.href = '/';
                 return;
             }
 
@@ -103,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 displayUserInfo(userData);
             } else {
                 if (userResponse.status === 401) {
-                    window.location.href = '/login.html';
+                    window.location.href = '/';
                 } else {
                     showMessage('Failed to load user data', 'error');
                 }
@@ -114,23 +166,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // // Display user information
-    // function displayUserInfo(user) {
-    //     if (usernameSpan) {
-    //         usernameSpan.textContent = user.username;
-    //     }
-    //     if (emailSpan) {
-    //         emailSpan.textContent = user.email;
-    //     }
-    //     if (memberSinceSpan) {
-    //         const date = new Date(user.createdAt);
-    //         memberSinceSpan.textContent = date.toLocaleDateString('en-US', {
-    //             year: 'numeric',
-    //             month: 'long',
-    //             day: 'numeric'
-    //         });
-    //     }
-    // }
+    // Display user information
+    function displayUserInfo(user) {
+        // This function can be used to display user info if needed
+        // Currently commented out as per original code
+    }
 
     // Show message function
     function showMessage(text, type) {

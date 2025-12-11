@@ -41,16 +41,6 @@
         
         <div class="lobby-content">
             <div class="welcome-card">
-                <h1>Create New Table</h1>
-                <div class="create-table-section">
-                    <input type="text" id="tableNameInput" placeholder="Enter table name" class="input-field">
-                    <button id="createTableBtn" class="btn btn-primary">Create Table</button>
-                </div>
-            </div>
-        </div>
-        
-        <div class="lobby-content">
-            <div class="welcome-card">
                 <h1>Active games</h1>
                 <div class="user-info">
                     <h2>User Information</h2>
@@ -74,26 +64,32 @@
         
         <div class="lobby-content">
             <div class="welcome-card">
-                <h1>Open games</h1>
-                <div class="user-info">
-                    <h2>User Information</h2>
-                    <div class="info-grid">
-                        <div class="info-item">
-                            <label>Username:</label>
-                            <span id="username"></span>
-                        </div>
-                        <div class="info-item">
-                            <label>Email:</label>
-                            <span id="email"></span>
-                        </div>
-                        <div class="info-item">
-                            <label>Member Since:</label>
-                            <span id="memberSince"></span>
-                        </div>
-                    </div>
+                <div class="section-header">
+                    <h1>Open tables</h1>
+                    <button id="toggleCreateTable" class="btn-icon-plus" aria-label="Create new table">
+                        <span class="plus-icon">+</span>
+                    </button>
+                </div>
+                
+                <!-- Games list -->
+                <div id="openGamesList" class="games-list">
+                    <!-- Dynamic content: list of open games will be populated here -->
+                    <div class="no-games-message">No open games available. Create one to get started!</div>
                 </div>
             </div>
-        </div>      
+        </div>
+    </div>
+    <!-- Modal for creating table -->
+    <div id="createTableModal" class="modal" style="display: none;">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button id="closeModal" class="modal-close" aria-label="Close modal">×</button>
+            <h2>Create New Table</h2>
+            <input type="text" id="tableNameInput" placeholder="Enter table name" class="input-field">
+            <div class="modal-buttons">
+                <button id="createTableBtn" class="btn btn-primary">Create Table</button>
+            </div>
+        </div>
     </div>
     <script src="lobby.js"></script>
 </body>
