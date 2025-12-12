@@ -1,5 +1,4 @@
 import { CardSet } from "../types/enums";
-import { GameConfig } from "./GameConfig";
 
 // Player seat information
 interface TableSeat {
@@ -30,6 +29,7 @@ export class Table {
         this.tName = tableName;
         this.tExpansions = [];
         this.tTeams = false;
+        this.tParley = false;
         
         // Initialize seats array
         this.tSeats = Array(this.getMaxSeats()).fill(null).map(() => ({
@@ -40,7 +40,7 @@ export class Table {
         
         // Creator automatically takes first seat
         this.tSeats[0] = {
-            playerId: creatorId,
+            playerId: creatorID,
             playerName: "creatorName",
             joinedAt: new Date()
         };
@@ -108,13 +108,11 @@ export class Table {
         
         if (occupiedSeats.length !== 0) {
             // Transfer control to player who's been there longest
-            const longestSeatedPlayer = occupiedSeats.reduce((oldest, current) => {
+            this.tControllingPlayerId = occupiedSeats.reduce((oldest, current) => {
                 if (!oldest.joinedAt) return current;
                 if (!current.joinedAt) return oldest;
                 return current.joinedAt < oldest.joinedAt ? current : oldest;
-            });
-
-            this.tControllingPlayerId = longestSeatedPlayer.playerId;
+            }).playerId;
         }
     }
 }

@@ -4,9 +4,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     const logoutBtn = document.getElementById('logoutBtn');
     const userDisplay = document.getElementById('userDisplay');
-    const usernameSpan = document.getElementById('username');
-    const emailSpan = document.getElementById('email');
-    const memberSinceSpan = document.getElementById('memberSince');
     const messageDiv = document.getElementById('message');
     const createTableBtn = document.getElementById('createTableBtn');
     const tableNameInput = document.getElementById('tableNameInput');

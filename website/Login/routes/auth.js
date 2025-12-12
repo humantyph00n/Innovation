@@ -19,6 +19,10 @@ const userSchema = new mongoose.Schema({
         enum: ['active', 'suspended', 'banned'],
         default: 'active'
     },
+    statusStart: {
+        type: Date,
+        default: Date.now
+    },
     username: {
         type: String,
         required: true,
@@ -49,7 +53,11 @@ const User = mongoose.model('User', userSchema);
 const userInfoSchema = new mongoose.Schema({
     user: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
     gamesCreated: {
-        type: Number
+        type: Number,
+        default: 0
+    },
+    tablesOpen: {
+        type: Array
     },
     gamesAwaiting: {
         type: Array
@@ -58,10 +66,12 @@ const userInfoSchema = new mongoose.Schema({
         type: Array
     },
     wins: {
-        type: Number
+        type: Number,
+        default: 0
     },
     losses: {
-        type: Number
+        type: Number,
+        default: 0
     }
 });
 
@@ -73,7 +83,7 @@ router.post('/register', async (req, res) => {
   try {
     const { username, email, password } = req.body;
 
-    // TODO: Validate input
+    // Validate input
     if (!username || !email || !password) {
       return res.status(400).json({ success: false, message: 'Missing required fields' });
     }
@@ -127,9 +137,9 @@ router.post('/login', async (req, res) => {
   try {
     const { username, password } = req.body;
 
-    // TODO: Validate input
+    // Validate input
     if (!username || !password) {
-      return res.status(400).json({ success: false, message: 'Missing email or password' });
+      return res.status(400).json({ success: false, message: 'Missing username/email or password' });
     }
 
     // Find user by username or email
@@ -180,7 +190,7 @@ router.post('/logout', (req, res) => {
 router.get('/user', async (req, res) => {
   // Check authentication inline
   if (!req.session.userId) {
-    return res.status(401).json({ error: 'Please login to access this resource' });
+    return res.status(401).json({ error: 'Please sign in' });
   }
   
   try {
@@ -191,6 +201,7 @@ router.get('/user', async (req, res) => {
   }
 });
 
+// GET /api/auth/check
 // Check authentication status
 router.get('/check', (req, res) => {
   if (req.session.userId) {
