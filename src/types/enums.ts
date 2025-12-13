@@ -1,10 +1,10 @@
 // Core enums for the Innovation game
-// export enum GameStatus {
-//   LOBBY,
-//   STARTED,
-//   ACTIVE,
-//   COMPLETED
-// }
+export enum GameStatus {
+  LOBBY,
+  STARTED,
+  ACTIVE,
+  COMPLETED
+}
 
 // export enum GameMode {
 //   FFA,  // Free for all

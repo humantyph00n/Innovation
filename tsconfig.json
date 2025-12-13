@@ -3,7 +3,7 @@
         "target": "ESNext", // Or your desired target
         "module": "CommonJS", // Or your desired module system
         "outDir": "./dist/models", // This is the key property
-        "rootDir": "./src/models" // Optional: Specifies the root directory of your source files
+        // "rootDir": "./src/models" // Optional: Specifies the root directory of your source files
     },
     "include": [
         "src/**/*.ts"

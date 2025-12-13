@@ -9,7 +9,7 @@ interface TableSeat {
 
 // Main Table class
 export class Table {
-    private tTableId: number;
+    private tTableID: number;
     private tCreatedAt: Date;
     private tControllingPlayerId: number;
     private tName: string;
@@ -23,7 +23,7 @@ export class Table {
         creatorID: number,
         tableName: string
     ) {
-        this.tTableId = tableID;
+        this.tTableID = tableID;
         this.tCreatedAt = new Date();
         this.tControllingPlayerId = creatorID;
         this.tName = tableName;
@@ -44,6 +44,18 @@ export class Table {
             playerName: "creatorName",
             joinedAt: new Date()
         };
+    }
+
+    public getTableID(): number {
+        return this.tTableID; // return ID
+    }
+
+    public getTableName(): string {
+        return this.tName;
+    }
+
+    public getPlayerCount(): number {
+        return this.tSeats.filter(seat => seat.playerId !== null).length;
     }
 
     public getMaxSeats(): number {

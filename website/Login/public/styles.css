@@ -473,4 +473,52 @@ body {
 .game-item:hover {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     transform: translateX(5px);
+
+/* Table item styling for lobby */
+.table-item {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    animation: slideIn 0.3s ease;
+}
+
+.table-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.table-info h3 {
+    color: #2f1b0c;
+    margin: 0 0 5px 0;
+    font-size: 18px;
+}
+
+.table-info p {
+    color: #666;
+    margin: 0;
+    font-size: 14px;
+}
+
+.table-item .join-btn {
+    padding: 8px 20px;
+    font-size: 14px;
+    min-width: 80px;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
 }

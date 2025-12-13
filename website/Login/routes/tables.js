@@ -50,11 +50,11 @@ router.post('/', requireAuth, (req, res) => {
       tableName
     );
 
-    // Redirect to the table.html page with the table ID as a query parameter
+    // // Redirect to the table.html page with the table ID as a query parameter
     res.json({
       success: true,
-      tableId: tableId,
-      redirectUrl: `/table.html?id=${tableId}`
+      tableId: tableId//,
+      //redirectUrl: `/table.html?id=${tableId}`
     });
   } catch (err) {
     console.error('Create table error:', err);

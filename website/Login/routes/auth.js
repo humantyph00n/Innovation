@@ -8,8 +8,7 @@ require('dotenv').config();
 const router = express.Router();
 
 // MongoDB connection
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => console.log('Connected to MongoDB'))
+mongoose.connect(process.env.MONGODB_URI).then()
   .catch(err => console.error('MongoDB connection error:', err));
 
 // User Schema
