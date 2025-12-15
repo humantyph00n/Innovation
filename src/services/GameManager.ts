@@ -51,6 +51,7 @@ export class GameManager {
   //============ PLAYER MANAGEMENT ============
 
   public registerPlayer(userID, response) {
+    // Only add if not already registered
     if (this.gmPlayers.findIndex(player => player.userID !== userID) === -1)
       this.gmPlayers.push({ userID, response });
   }

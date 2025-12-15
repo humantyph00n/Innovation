@@ -71,7 +71,13 @@ initializeSession().then(() => {
 
   // simple page route
   server.get('/', (req, res) => {
-    if (req.session.userID) res.sendFile(path.join(__dirname, 'public', 'lobby.html'));
+    if (req.session.userID) {
+      res.setHeader('Content-Type', 'text/event-stream');
+      res.setHeader('Cache-Control', 'no-cache');
+      res.setHeader('Connection', 'keep-alive');
+      
+      res.sendFile(path.join(__dirname, 'public', 'lobby.html'));
+    }
     else res.sendFile(path.join(__dirname, 'public', 'login.html'));
   });
 
