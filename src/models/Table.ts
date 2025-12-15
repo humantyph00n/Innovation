@@ -9,10 +9,9 @@ interface TableSeat {
 
 // Main Table class
 export class Table {
-    private tTableID: number;
-    private tCreatedAt: Date;
+    accessor tTableID: number;
+    accessor tName: string;
     private tControllingPlayerId: number;
-    private tName: string;
     private tSeats: TableSeat[];
     private tExpansions: CardSet[];
     private tTeams: boolean;
@@ -24,7 +23,6 @@ export class Table {
         tableName: string
     ) {
         this.tTableID = tableID;
-        this.tCreatedAt = new Date();
         this.tControllingPlayerId = creatorID;
         this.tName = tableName;
         this.tExpansions = [];

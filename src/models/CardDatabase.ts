@@ -2,7 +2,7 @@ import { promises as fs } from "fs";
 import { CardSet } from "../types/enums";
 import { Card } from "./Card";
 
-export class CardDatabase {
+class CardDatabase {
     private static instance: CardDatabase;
     private cards: Map<CardSet, Card[]> = new Map();
 
@@ -74,3 +74,6 @@ export class CardDatabase {
     //     return undefined;
     // }
 }
+
+const cardDatabase = CardDatabase.getInstance();
+export default cardDatabase;

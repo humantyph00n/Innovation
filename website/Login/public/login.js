@@ -1,4 +1,4 @@
-// auth.js - Handles login and registration forms
+// login.js - Handles login form
 
 document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('loginForm');
@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
             };
 
             try {
+                // Submit login formData to server
                 const response = await fetch('/api/auth/login', {
                     method: 'POST',
                     headers: {
@@ -25,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const data = await response.json();
 
+                // Handle response from server
                 if (response.ok) {
                     showMessage('Login successful! Redirecting...', 'success');
                     setTimeout(() => {

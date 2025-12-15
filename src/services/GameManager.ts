@@ -7,29 +7,56 @@
  * - Per-game action queuing (serializes concurrent requests)
  * - Game lifecycle (create, start, end, save/restore)
  */
-import { Table } from '../models/Table';
-import { EventEmitter } from 'events';
+interface Player {
+  userID: number;
+  response: any;
+}
 
-export class GameManager extends EventEmitter {
+import { Table } from '../models/Table';
+import { GameSession } from '../models/GameSession';
+
+export class GameManager {
+  private static instance: GameManager;
+  private gmPlayers: Player[];
   private gmTables: Table[];
   private gmTableCounter: number;
-  private gmGames: [];
+  private gmGames: GameSession[];
   private gmGamesCounter: number;
 
-  constructor(dependencies = {}) {
-    super();
+  private constructor() {
     // Store dependencies (injected models)
     // this.CardDatabase = dependencies.CardDatabase;
     // this.seed
     // this.GameStateClass = dependencies.GameStateClass;
+    this.gmPlayers = [];
 
     // Registries
-    this.gmTables = [];        // tableId -> { tableObj, players, status }
-    this.gmGames = [];         // gameId -> { gameState, tableId, players, status }
+    this.gmTables = [];        // tableID -> { tableObj, players, status }
+    this.gmGames = [];         // gameId -> { gameState, tableID, players, status }
     
     // Tracking
     this.gmTableCounter = 0;
     this.gmGamesCounter = 0;
+  }
+
+  // Get the singleton instance of GameManager
+  public static getInstance(): GameManager {
+    if (!GameManager.instance) {
+      GameManager.instance = new GameManager();
+    }
+
+    return GameManager.instance;
+  }
+
+  //============ PLAYER MANAGEMENT ============
+
+  public registerPlayer(userID, response) {
+    if (this.gmPlayers.findIndex(player => player.userID !== userID) === -1)
+      this.gmPlayers.push({ userID, response });
+  }
+
+  public deregisterPlayer(userID) {
+    this.gmPlayers = this.gmPlayers.filter(player => player.userID !== userID);
   }
 
   //============ TABLE MANAGEMENT ============
@@ -45,16 +72,12 @@ export class GameManager extends EventEmitter {
     this.gmTables.push(newTable);
     console.log(`[GameManager] Created table ${tableName} (ID: ${newTable.getTableID()})`);
     
-    // Emit table created event
-    this.emit('tableCreated', {
-      tableId: newTable.getTableID(),
-      tableName: tableName,
-      creatorId: creatorID,
-      playerCount: 1,
-      maxPlayers: newTable.getMaxSeats()
-    });
-    
     return newTable.getTableID();
+  }
+
+  // Send new table
+  public sendTableList(newTable) {
+    // this.gmPlayers.forEach(player => player.response.write(`data: ${JSON.stringify(newTable)}\n\n`));
   }
 
   /**
@@ -63,36 +86,30 @@ export class GameManager extends EventEmitter {
    */
   public listOpenTables() {
     return this.gmTables.map(table => ({
-      tableId: table.getTableID(),
-      tableName: table.getTableName() || 'Unnamed Table',
+      tableID: table.tTableID,
+      name: table.tName,
       playerCount: table.getPlayerCount(),
       maxPlayers: table.getMaxSeats()
     }));
   }
 
-  /**
-   * Delete a table
-   * @param {number} tableId - ID of the table to delete
-   * @returns {boolean} Success status
-   */
-  public deleteTable(tableId) {
-    const index = this.gmTables.findIndex(table => table.getTableID() === tableId);
-    if (index === -1) {
-      return false;
-    }
+  // /**
+  //  * Delete a table
+  //  * @param {number} tableID - ID of the table to delete
+  //  * @returns {boolean} Success status
+  //  */
+  // public deleteTable(tableID) {
+  //   const index = this.gmTables.findIndex(table => table.getTableID() === tableID);
+  //   if (index === -1) {
+  //     return false;
+  //   }
     
-    const table = this.gmTables[index];
-    this.gmTables.splice(index, 1);
+  //   const table = this.gmTables[index];
+  //   this.gmTables.splice(index, 1);
     
-    // Emit table deleted event
-    this.emit('tableDeleted', {
-      tableId: tableId
-    });
-    
-    console.log(`[GameManager] Deleted table ${tableId}`);
-    return true;
-  }
-}
+  //   console.log(`[GameManager] Deleted table ${tableID}`);
+  //   return true;
+  // }
 
 //   /**
 //    * List all active tables based on the user
@@ -112,21 +129,21 @@ export class GameManager extends EventEmitter {
 
 //   /**
 //    * Get table details
-//    * @param {string} tableId
+//    * @param {string} tableID
 //    * @returns {object|null} Table data or null
 //    */
-//   getTable(tableId) {
-//     return this.tables.get(tableId) || null;
+//   getTable(tableID) {
+//     return this.tables.get(tableID) || null;
 //   }
 
 //   /**
 //    * Join an existing table
-//    * @param {string} tableId
-//    * @param {number} userId
+//    * @param {string} tableID
+//    * @param {number} userID
 //    * @returns {object} { success: bool, message: string }
 //    */
-//   joinTable(tableId, userId) {
-//     const table = this.tables.get(tableId);
+//   joinTable(tableID, userID) {
+//     const table = this.tables.get(tableID);
 //     if (!table) {
 //       return { success: false, message: 'Table not found' };
 //     }
@@ -135,7 +152,7 @@ export class GameManager extends EventEmitter {
 //       return { success: false, message: 'Table is full' };
 //     }
 
-//     if (table.players.some(p => p.userId === userId)) {
+//     if (table.players.some(p => p.userID === userID)) {
 //       return { success: false, message: 'You are already seated at this table' };
 //     }
 
@@ -143,26 +160,26 @@ export class GameManager extends EventEmitter {
 //       return { success: false, message: 'Table is not accepting new players' };
 //     }
 
-//     table.players.push({ userId, username, joinedAt: new Date() });
-//     table.gameConfig.players.push(userId);
+//     table.players.push({ userID, username, joinedAt: new Date() });
+//     table.gameConfig.players.push(userID);
 
-//     console.log(`[GameManager] ${username} joined table ${tableId}`);
+//     console.log(`[GameManager] ${username} joined table ${tableID}`);
 //     return { success: true, message: 'Joined table' };
 //   }
 
 //   /**
 //    * Leave a table
-//    * @param {string} tableId
-//    * @param {number} userId
+//    * @param {string} tableID
+//    * @param {number} userID
 //    * @returns {object} { success: bool, message: string }
 //    */
-//   leaveTable(tableId, userId) {
-//     const table = this.tables.get(tableId);
+//   leaveTable(tableID, userID) {
+//     const table = this.tables.get(tableID);
 //     if (!table) {
 //       return { success: false, message: 'Table not found' };
 //     }
 
-//     const playerIndex = table.players.findIndex(p => p.userId === userId);
+//     const playerIndex = table.players.findIndex(p => p.userID === userID);
 //     if (playerIndex === -1) {
 //       return { success: false, message: 'You are not at this table' };
 //     }
@@ -171,17 +188,17 @@ export class GameManager extends EventEmitter {
 //     table.gameConfig.players.splice(playerIndex, 1);
 
 //     // If creator left and table hasn't started, pass control to next player
-//     if (userId === table.creatorUserId && table.status === 'waiting') {
+//     if (userID === table.creatoruserID && table.status === 'waiting') {
 //       if (table.players.length > 0) {
-//         table.creatorUserId = table.players[0].userId;
+//         table.creatoruserID = table.players[0].userID;
 //         table.creatorName = table.players[0].username;
 //       } else {
 //         // No one left, cleanup
-//         this.tables.delete(tableId);
+//         this.tables.delete(tableID);
 //       }
 //     }
 
-//     console.log(`[GameManager] Player left table ${tableId}`);
+//     console.log(`[GameManager] Player left table ${tableID}`);
 //     return { success: true, message: 'Left table' };
 //   }
 
@@ -191,17 +208,17 @@ export class GameManager extends EventEmitter {
 
 //   /**
 //    * Start a game from a table
-//    * @param {string} tableId
-//    * @param {number} initiatorUserId - User initiating start (must be creator)
+//    * @param {string} tableID
+//    * @param {number} initiatoruserID - User initiating start (must be creator)
 //    * @returns {object} { success: bool, gameId?: string, message: string }
 //    */
-//   startGame(tableId, initiatorUserId) {
-//     const table = this.tables.get(tableId);
+//   startGame(tableID, initiatoruserID) {
+//     const table = this.tables.get(tableID);
 //     if (!table) {
 //       return { success: false, message: 'Table not found' };
 //     }
 
-//     if (initiatorUserId !== table.creatorUserId) {
+//     if (initiatoruserID !== table.creatoruserID) {
 //       return { success: false, message: 'Only the table creator can start the game' };
 //     }
 
@@ -231,8 +248,8 @@ export class GameManager extends EventEmitter {
 //       this.games.set(gameId, {
 //         gameId,
 //         gameState,
-//         tableId,
-//         players: table.players.map(p => ({ userId: p.userId, username: p.username })),
+//         tableID,
+//         players: table.players.map(p => ({ userID: p.userID, username: p.username })),
 //         status: 'active', // active | paused | completed
 //         createdAt: new Date(),
 //         currentTurn: 0,
@@ -242,7 +259,7 @@ export class GameManager extends EventEmitter {
 //       // Initialize action queue for this game
 //       this.actionQueues.set(gameId, Promise.resolve());
 
-//       console.log(`[GameManager] Started game ${gameId} from table ${tableId}`);
+//       console.log(`[GameManager] Started game ${gameId} from table ${tableID}`);
 //       return { success: true, gameId, message: 'Game started' };
 //     } catch (err) {
 //       console.error(`[GameManager] Error starting game:`, err);
@@ -250,6 +267,17 @@ export class GameManager extends EventEmitter {
 //       return { success: false, message: `Failed to start game: ${err.message}` };
 //     }
 //   }
+
+  /**
+   * List all open tables (not started)
+   * @returns {array} Array of table summaries
+   */
+  public listGames() {
+    return this.gmGames.map(game => ({
+      tableID: game.gsInstanceID,
+      tableName: game.gsName
+    }));
+  }
 
 //   /**
 //    * Get game details (snapshot of current state)
@@ -263,15 +291,15 @@ export class GameManager extends EventEmitter {
 //   /**
 //    * Get game state for a specific player (filtered view)
 //    * @param {string} gameId
-//    * @param {number} userId
+//    * @param {number} userID
 //    * @returns {object|null} Sanitized game state for client
 //    */
-//   getGameState(gameId, userId) {
+//   getGameState(gameId, userID) {
 //     const game = this.games.get(gameId);
 //     if (!game) return null;
 
 //     // Find player index
-//     const playerIndex = game.players.findIndex(p => p.userId === userId);
+//     const playerIndex = game.players.findIndex(p => p.userID === userID);
 //     if (playerIndex === -1) return null; // Not a player in this game
 
 //     // Return sanitized state (don't expose opponent hands, etc.)
@@ -295,18 +323,18 @@ export class GameManager extends EventEmitter {
 //   /**
 //    * Enqueue an action for a game (serialized execution)
 //    * @param {string} gameId
-//    * @param {number} userId - User performing the action
+//    * @param {number} userID - User performing the action
 //    * @param {string} action - Action name (e.g., 'play-card', 'end-turn')
 //    * @param {object} payload - Action-specific data
 //    * @returns {Promise<object>} { success: bool, result?: any, message: string }
 //    */
-//   async enqueueAction(gameId, userId, action, payload = {}) {
+//   async enqueueAction(gameId, userID, action, payload = {}) {
 //     const game = this.games.get(gameId);
 //     if (!game) {
 //       return { success: false, message: 'Game not found' };
 //     }
 
-//     const playerIndex = game.players.findIndex(p => p.userId === userId);
+//     const playerIndex = game.players.findIndex(p => p.userID === userID);
 //     if (playerIndex === -1) {
 //       return { success: false, message: 'You are not a player in this game' };
 //     }
@@ -327,7 +355,7 @@ export class GameManager extends EventEmitter {
 //     // Queue the action
 //     const currentQueue = this.actionQueues.get(gameId) || Promise.resolve();
 //     const newQueuePromise = currentQueue.then(() =>
-//       this._executeAction(gameId, userId, action, payload)
+//       this._executeAction(gameId, userID, action, payload)
 //     );
 //     this.actionQueues.set(gameId, newQueuePromise);
 
@@ -338,14 +366,14 @@ export class GameManager extends EventEmitter {
 //    * Internal: execute an action (runs serially per game)
 //    * @private
 //    */
-//   async _executeAction(gameId, userId, action, payload) {
+//   async _executeAction(gameId, userID, action, payload) {
 //     try {
 //       const game = this.games.get(gameId);
 //       if (!game) {
 //         return { success: false, message: 'Game not found' };
 //       }
 
-//       const playerIndex = game.players.findIndex(p => p.userId === userId);
+//       const playerIndex = game.players.findIndex(p => p.userID === userID);
 //       const gameState = game.gameState;
 
 //       // Create PlayerInterface instance for this player
@@ -552,6 +580,4 @@ export class GameManager extends EventEmitter {
 //     }
 //     return active;
 //   }
-// }
-
-module.exports = { GameManager };
+}

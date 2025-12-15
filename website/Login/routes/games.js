@@ -8,7 +8,7 @@ const router = express.Router();
 
 // Middleware to check if user is authenticated
 const requireAuth = (req, res, next) => {
-  if (req.session.userId) {
+  if (req.session.userID) {
     next();
   } else {
     res.status(401).json({ success: false, message: 'Not authenticated' });
@@ -25,7 +25,7 @@ router.post('/:tableId/start', requireAuth, async (req, res) => {
     const { tableId } = req.params;
     const gameManager = req.app.locals.gameManager;
 
-    const result = gameManager.startGame(tableId, req.session.userId);
+    const result = gameManager.startGame(tableId, req.session.userID);
 
     if (!result.success) {
       return res.status(400).json(result);
@@ -85,7 +85,7 @@ router.get('/:gameId/player-view', requireAuth, (req, res) => {
     const { gameId } = req.params;
     const gameManager = req.app.locals.gameManager;
 
-    const gameState = gameManager.getGameState(gameId, req.session.userId);
+    const gameState = gameManager.getGameState(gameId, req.session.userID);
     if (!gameState) {
       return res.status(404).json({ success: false, message: 'Game not found or you are not a player' });
     }

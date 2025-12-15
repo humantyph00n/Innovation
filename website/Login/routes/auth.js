@@ -120,10 +120,10 @@ router.post('/register', async (req, res) => {
     await userInfo.save();
 
     // Set session
-    req.session.userId = user._id;
+    req.session.userID = user._id;
     req.session.username = user.username;
 
-    res.json({ success: true, message: 'Registered successfully', userId: user._id, username: user.username });
+    res.json({ success: true, message: 'Registered successfully', userID: user._id, username: user.username });
   } catch (err) {
     console.error('Register error:', err);
     res.status(500).json({ success: false, message: 'Server error' });
@@ -162,10 +162,14 @@ router.post('/login', async (req, res) => {
     }
 
     // Set session
-    req.session.userId = user._id;
+    req.session.userID = user._id;
     req.session.username = username;
 
-    res.json({ success: true, message: 'Logged in successfully', urserId: user._id, username: user.username });
+    // Register player in GameManager for SSE
+    req.app.locals.gameManager.registerPlayer(user._id, res);
+
+    // Respond with success
+    res.json({ success: true, message: 'Logged in successfully', userID: user._id, username: user.username });
   } catch (err) {
     console.error('Login error:', err);
     res.status(500).json({ success: false, message: 'Server error' });
@@ -175,11 +179,13 @@ router.post('/login', async (req, res) => {
 // POST /api/auth/logout
 // Log out the current user
 router.post('/logout', (req, res) => {
+  const userID = req.session.userID;
   req.session.destroy(err => {
     if (err) {
       console.error('Logout error:', err);
       return res.status(500).json({ success: false, message: 'Logout failed' });
     }
+    req.app.locals.gameManager.deregisterPlayer(userID);
     res.json({ success: true, message: 'Logged out successfully' });
   });
 });
@@ -188,12 +194,12 @@ router.post('/logout', (req, res) => {
 // Get current user
 router.get('/user', async (req, res) => {
   // Check authentication inline
-  if (!req.session.userId) {
+  if (!req.session.userID) {
     return res.status(401).json({ error: 'Please sign in' });
   }
   
   try {
-    const user = await User.findById(req.session.userId).select('-password');
+    const user = await User.findById(req.session.userID).select('-password');
     res.json(user);
   } catch (error) {
     res.status(500).json({ error: 'Failed to fetch user data' });
@@ -203,7 +209,7 @@ router.get('/user', async (req, res) => {
 // GET /api/auth/check
 // Check authentication status
 router.get('/check', (req, res) => {
-  if (req.session.userId) {
+  if (req.session.userID) {
     res.json({ authenticated: true, username: req.session.username });
   } else {
     res.json({ authenticated: false });

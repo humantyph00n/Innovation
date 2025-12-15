@@ -1,4 +1,4 @@
-// auth.js - Handles login and registration forms
+// register.js - Handles registration form
 
 document.addEventListener('DOMContentLoaded', () => {
     const registerForm = document.getElementById('registerForm');
@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
         registerForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             
+            // Extract form data
             const password = document.getElementById('password').value;
             const confirmPassword = document.getElementById('confirmPassword').value;
 
@@ -25,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
             };
 
             try {
+                // Submit registration formData to server
                 const response = await fetch('/api/auth/register', {
                     method: 'POST',
                     headers: {
@@ -35,6 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const data = await response.json();
 
+                // Handle response from server
                 if (response.ok) {
                     showMessage('Registration successful! Redirecting...', 'success');
                     setTimeout(() => {

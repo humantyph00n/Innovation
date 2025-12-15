@@ -8,7 +8,7 @@ const router = express.Router();
 
 // Middleware to check if user is authenticated
 const requireAuth = (req, res, next) => {
-  if (req.session.userId) {
+  if (req.session.userID) {
     next();
   } else {
     res.status(401).json({ success: false, message: 'Not authenticated' });
@@ -21,8 +21,7 @@ const requireAuth = (req, res, next) => {
  */
 router.get('/', requireAuth, (req, res) => {
   try {
-    const gameManager = req.app.locals.gameManager;
-    const tables = gameManager.listOpenTables();
+    const tables = req.app.locals.gameManager.listOpenTables();
 
     res.json({
       success: true,
@@ -43,10 +42,8 @@ router.get('/', requireAuth, (req, res) => {
 router.post('/', requireAuth, (req, res) => {
   try {
     const { tableName } = req.body;
-    const gameManager = req.app.locals.gameManager;
-
-    const tableId = gameManager.createTable(
-      req.session.userId,
+    const tableId = req.app.locals.gameManager.createTable(
+      req.session.userID,
       tableName
     );
 
@@ -69,8 +66,7 @@ router.post('/', requireAuth, (req, res) => {
 router.get('/:tableId', requireAuth, (req, res) => {
   try {
     const { tableId } = req.params;
-    const gameManager = req.app.locals.gameManager;
-    const table = gameManager.getTable(tableId);
+    const table = req.app.locals.gameManager.getTable(tableId);
 
     if (!table) {
       return res.status(404).json({ success: false, message: 'Table not found' });
@@ -93,11 +89,9 @@ router.get('/:tableId', requireAuth, (req, res) => {
 router.post('/:tableId/join', requireAuth, (req, res) => {
   try {
     const { tableId } = req.params;
-    const gameManager = req.app.locals.gameManager;
-
-    const result = gameManager.joinTable(
+    const result = req.app.locals.gameManager.joinTable(
       tableId,
-      req.session.userId,
+      req.session.userID,
       req.session.username
     );
 
@@ -123,9 +117,7 @@ router.post('/:tableId/join', requireAuth, (req, res) => {
 router.post('/:tableId/leave', requireAuth, (req, res) => {
   try {
     const { tableId } = req.params;
-    const gameManager = req.app.locals.gameManager;
-
-    const result = gameManager.leaveTable(tableId, req.session.userId);
+    const result = req.app.locals.gameManager.leaveTable(tableId, req.session.userID);
 
     if (!result.success) {
       return res.status(400).json(result);

@@ -4,7 +4,6 @@ import { GameConfig } from "./GameConfig";
 import { PlayerInterface } from "./PlayerInterface";
 import { GameHistory } from "./GameHistory";
 import { RulesEngine } from "./RulesEngine";
-import { CardDatabase } from "./CardDatabase";
 import { Card } from "./Card";
 import { Stack } from "./Stack";
 import { RulesInterface } from "./RulesInterface";
@@ -12,11 +11,12 @@ import { StateEffect } from "./StateEffect";
 import { TimingEngine } from "./TimingEngine";
 
 export class GameSession {
-    // private gsManager: any;         // Manager of the GameSession instance
+    private gsGameManager: any;         // Manager of the GameSession instance
     private gsSeed?: number;          // Seed for random number generation
-    private gsInstanceID: number;   // ID of the GameSession instance
+    accessor gsInstanceID: number;   // ID of the GameSession instance
+    accessor gsName: string;         // Name of the GameSession
     private gsConfig: GameConfig;   // Configuration of the GameSession
-    private gsCardDB: CardDatabase; // Reference to the CardDatabase instance
+    private gsCardDB: any; // Reference to the CardDatabase instance
 
     private gsStatus: GameStatus;     // Current dtatus of the GameSession
     private gsTurn: number;           // The current turn
@@ -49,17 +49,18 @@ export class GameSession {
     private mCachedStateEffects: StateEffect[];
 
     constructor(data: {
-        manager?: any;
         seed?: number;
         instanceID: number;
+        name: string;
         gameConfig: GameConfig;
     }) {
-        // Game State configuration
-        // this.manager = data.manager;
+        // GameSession configuration
+        this.gsGameManager = require('./../../dist/models/services/GameManager');
         this.gsSeed = data.seed;
         this.gsInstanceID = data.instanceID;
+        this.gsName = data.name;
         this.gsConfig = data.gameConfig;
-        this.gsCardDB = CardDatabase.getInstance();
+        this.gsCardDB = require('./../../dist/models/services/CardDatabase');
 
         // Initialize ages and achievements 
         this.gsInnovations = new Map();
@@ -96,9 +97,9 @@ export class GameSession {
         return this.gsStatus;
     }
 
-    // getDecidingPlayer(): { userId: number; username: string } {
+    // getDecidingPlayer(): { userID: number; username: string } {
     //     return {
-    //         userId: this.userIds[this.gsDecidingPlayer],
+    //         userID: this.userIDs[this.gsDecidingPlayer],
     //         username: this.usernames[this.gsDecidingPlayer]
     //     };
     // }
@@ -267,18 +268,18 @@ export class GameSession {
     }
 
     // Get player info by index
-    // getPlayerInfo(playerIndex: number): { userId: number; username: string } | null {
+    // getPlayerInfo(playerIndex: number): { userID: number; username: string } | null {
     //     if (playerIndex < 0 || playerIndex >= this.gsConfig.GetPlayers().length) return null;
         
     //     return {
-    //         userId: this.gsConfig.GetPlayers()[playerIndex],
+    //         userID: this.gsConfig.GetPlayers()[playerIndex],
     //         username: this.gsPlayerNames[playerIndex]
     //     };
     // }
 
-    // Find player index by userId
-    // getPlayerIndexByUserId(userId: number): number {
-    //     return this.gsPlayerIDs.indexOf(userId);
+    // Find player index by userID
+    // getPlayerIndexByuserID(userID: number): number {
+    //     return this.gsPlayerIDs.indexOf(userID);
     // }
 
     saveGameSession() {}

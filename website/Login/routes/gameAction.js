@@ -32,13 +32,13 @@ const router = express.Router();
  */
 router.post('/gameAction', async (req, res) => {
   // Check authentication inline
-  if (!req.session.userId) {
+  if (!req.session.userID) {
     return res.status(401).json({ error: 'Please login to take actions' });
   }
 
   try {
     const { gameId, action, payload } = req.body;
-    const gameManager = req.app.locals.gameManager;
+    const gameManager = req.server.locals.gameManager;
 
     // Validate required fields
     if (!gameId || !action) {
@@ -74,7 +74,7 @@ router.post('/gameAction', async (req, res) => {
     // Enqueue the action (will serialize per game)
     const result = await gameManager.enqueueAction(
       gameId,
-      req.session.userId,
+      req.session.userID,
       action,
       payload || {}
     );
@@ -107,13 +107,13 @@ router.post('/gameAction', async (req, res) => {
  */
 router.get('/game/:gameId/validActions', async (req, res) => {
   // Check authentication inline
-  if (!req.session.userId) {
+  if (!req.session.userID) {
     return res.status(401).json({ error: 'Please login to access this resource' });
   }
 
   try {
     const { gameId } = req.params;
-    const gameManager = req.app.locals.gameManager;
+    const gameManager = req.server.locals.gameManager;
 
     const game = gameManager.getGame(gameId);
     if (!game) {
@@ -124,7 +124,7 @@ router.get('/game/:gameId/validActions', async (req, res) => {
     }
 
     // Check if user is a player in this game
-    const playerIndex = game.players.findIndex(p => p.userId === req.session.userId);
+    const playerIndex = game.players.findIndex(p => p.userID === req.session.userID);
     if (playerIndex === -1) {
       return res.status(403).json({
         success: false,
