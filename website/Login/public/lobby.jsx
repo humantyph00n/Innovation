@@ -1,10 +1,13 @@
 
 require('dotenv').config();
 
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+
+import Background from "./components/Background";
+import Header from "./components/Header";
 
 function lobby() {
-  const [table, setTable] = useState("");
+  const [tables, setTables] = useState("");
 
   useEffect(() => {
     // listen for lobby data from server
@@ -12,17 +15,35 @@ function lobby() {
 
     eventSource.onmessage = (event) => {
       const data = JSON.parse(event.data);
-      setTable(data.table || "No table assigned");
+      setTables((prevFacts) => [...prevFacts, data.table]);
     }
 
-    return () => eventSource.close();
+    return () => { eventSource.close(); };
   }, []);
 
   return (
-    <div>
-      <h1>Lobby</h1>
-      <p>Your table: {table}</p>
-    </div>
+    <>
+      <Background />
+      <Header />
+      <div class="container">
+        <div class="lobby-content">
+          <div class="welcome-card">
+            <div class="section-header">
+              <h1>Open tables</h1>
+              <button id="toggleCreateTable" class="btn-icon-plus" aria-label="Create new table">
+                <span class="plus-icon">+</span>
+              </button>
+            </div>
+
+            {/* Games list */}
+            <div id="openGamesList" class="games-list">
+              {/* Dynamic content: list of open games will be populated here */}
+              <div class="no-games-message">No open games available. Create one to get started!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
   );
 }
 
