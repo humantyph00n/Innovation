@@ -69,6 +69,17 @@ initializeSession().then(() => {
 
   console.log('[Server] Server routing enabled successfully');
 
+  // lobby route
+  server.get('/lobby', (req, res) => {
+    if (req.session.userID) {
+      // res.setHeader('Content-Type', 'text/event-stream');
+      // res.setHeader('Cache-Control', 'no-cache');
+      // res.setHeader('Connection', 'keep-alive');
+      res.sendFile(path.join(__dirname, 'public', 'lobby.html'));
+    }
+    else res.redirect('/');
+  });
+
   // simple page route
   server.get('/', (req, res) => {
     if (req.session.userID) {

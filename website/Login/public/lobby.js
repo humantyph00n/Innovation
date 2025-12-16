@@ -5,18 +5,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const logoutBtn = document.getElementById('logoutBtn');
     const userDisplay = document.getElementById('userDisplay');
     const messageDiv = document.getElementById('message');
-    const createTableBtn = document.getElementById('createTableBtn');
-    const tableNameInput = document.getElementById('tableNameInput');
-    const toggleBtn = document.getElementById('toggleCreateTable');
+    const openModalBtn = document.getElementById('openModal');
     const modal = document.getElementById('createTableModal');
     const closeModalBtn = document.getElementById('closeModal');
+    const tableNameInput = document.getElementById('tableNameInput');
+    const createTableBtn = document.getElementById('createTableBtn');
 
     // Check authentication
     checkAuth();
 
     // Open modal when plus button is clicked
-    if (toggleBtn && modal) {
-        toggleBtn.addEventListener('click', () => {
+    if (openModalBtn && modal) {
+        openModalBtn.addEventListener('click', () => {
             modal.style.display = 'flex';
             // Focus on input field
             if (tableNameInput) {
