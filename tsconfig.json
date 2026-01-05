@@ -1,14 +1,7 @@
 {
-    "compilerOptions": {
-        "target": "ESNext", // Or your desired target
-        "module": "CommonJS", // Or your desired module system
-        "outDir": "./dist/models", // This is the key property
-        // "rootDir": "./src/models" // Optional: Specifies the root directory of your source files
-    },
-    "include": [
-        "src/**/*.ts"
-    ], // Optional: Specify files to include
-    "exclude": [
-        "node_modules"
-    ] // Optional: Specify files to exclude
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
 }

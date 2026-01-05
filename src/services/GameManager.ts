@@ -12,15 +12,15 @@ interface Player {
   response: any;
 }
 
-import { Table } from '../models/Table';
-import { GameSession } from '../models/GameSession';
+import { Table } from '../Models/Table.js';
+//import { GameSession } from '../models/GameSession';
 
 export class GameManager {
   private static instance: GameManager;
   private gmPlayers: Player[];
   private gmTables: Table[];
   private gmTableCounter: number;
-  private gmGames: GameSession[];
+  //private gmGames: GameSession[];
   private gmGamesCounter: number;
 
   private constructor() {
@@ -32,7 +32,7 @@ export class GameManager {
 
     // Registries
     this.gmTables = [];        // tableID -> { tableObj, players, status }
-    this.gmGames = [];         // gameId -> { gameState, tableID, players, status }
+    //this.gmGames = [];         // gameId -> { gameState, tableID, players, status }
     
     // Tracking
     this.gmTableCounter = 0;
@@ -50,13 +50,13 @@ export class GameManager {
 
   //============ PLAYER MANAGEMENT ============
 
-  public registerPlayer(userID, response) {
+  public registerPlayer(userID: number, response: any) {
     // Only add if not already registered
     if (this.gmPlayers.findIndex(player => player.userID !== userID) === -1)
       this.gmPlayers.push({ userID, response });
   }
 
-  public deregisterPlayer(userID) {
+  public deregisterPlayer(userID: number) {
     this.gmPlayers = this.gmPlayers.filter(player => player.userID !== userID);
   }
 
@@ -67,7 +67,7 @@ export class GameManager {
    * @param {number} creatorID - User creating the table
    * @param {string} tableName - Creator's username
    */
-  public createTable(creatorID, tableName) {
+  public createTable(creatorID: number, tableName: string) {
     const newTable = new Table( this.gmTableCounter++, creatorID, tableName );
 
     this.gmTables.push(newTable);
@@ -77,21 +77,17 @@ export class GameManager {
   }
 
   // Send new table
-  public sendTableList(newTable) {
-    // this.gmPlayers.forEach(player => player.response.write(`data: ${JSON.stringify(newTable)}\n\n`));
-  }
+//   public sendTableList(newTable) {
+//     // this.gmPlayers.forEach(player => player.response.write(`data: ${JSON.stringify(newTable)}\n\n`));
+//   }
 
   /**
    * List all open tables (not started)
    * @returns {array} Array of table summaries
    */
   public listOpenTables() {
-    return this.gmTables.map(table => ({
-      tableID: table.tTableID,
-      name: table.tName,
-      playerCount: table.getPlayerCount(),
-      maxPlayers: table.getMaxSeats()
-    }));
+    return this.gmTables;
+    };
   }
 
   // /**
@@ -269,16 +265,16 @@ export class GameManager {
 //     }
 //   }
 
-  /**
-   * List all open tables (not started)
-   * @returns {array} Array of table summaries
-   */
-  public listGames() {
-    return this.gmGames.map(game => ({
-      tableID: game.gsInstanceID,
-      tableName: game.gsName
-    }));
-  }
+//   /**
+//    * List all open tables (not started)
+//    * @returns {array} Array of table summaries
+//    */
+//   public listGames() {
+//     return this.gmGames.map(game => ({
+//       tableID: game.gsInstanceID,
+//       tableName: game.gsName
+//     }));
+//   }
 
 //   /**
 //    * Get game details (snapshot of current state)
@@ -581,4 +577,4 @@ export class GameManager {
 //     }
 //     return active;
 //   }
-}
+//}

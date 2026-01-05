@@ -1,6 +1,6 @@
 services:
   mongo:
-    image: arm64v8/mongo:latest
+    image: mongo
     container_name: mongodb
     ports:
       - "27017:27017"

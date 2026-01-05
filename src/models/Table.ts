@@ -1,4 +1,4 @@
-import { CardSet } from "../types/enums";
+import { CardSet } from "../Types/enums";
 
 // Player seat information
 interface TableSeat {
@@ -116,13 +116,13 @@ export class Table {
     private passControl(): void {
         const occupiedSeats = this.tSeats.filter(seat => seat.playerId !== null);
         
-        if (occupiedSeats.length !== 0) {
+        if (occupiedSeats.length > 0) {
             // Transfer control to player who's been there longest
             this.tControllingPlayerId = occupiedSeats.reduce((oldest, current) => {
                 if (!oldest.joinedAt) return current;
                 if (!current.joinedAt) return oldest;
                 return current.joinedAt < oldest.joinedAt ? current : oldest;
-            }).playerId;
+            }).playerId!;
         }
     }
 }

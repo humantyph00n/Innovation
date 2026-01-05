@@ -4,28 +4,22 @@
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
-
+        
         {
-            "type": "node",
+            "name": "Launch Chrome",
             "request": "launch",
-            "name": "Launch Program",
+            "type": "chrome",
+            "url": "http://localhost:5173",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
+            "name": "Attach",
+            "port": 9229,
+            "request": "attach",
             "skipFiles": [
                 "<node_internals>/**"
             ],
-            "program": "${workspaceFolder}/website/Login/server.js",
-            "envFile": "${workspaceFolder}/website/Login/.env"
-            // "env": {
-            //     "NODE_ENV": "development",
-
-            //     // MongoDB connection string
-            //     "MONGODB_URI": "mongodb://localhost:27017/loginapp",
-                 
-            //     // Session secret
-            //     "SESSION_SECRET": "your-secret-key-change-this-in-production",
-                
-            //     // Server port
-            //     "PORT": "30128"
-            // }
+            "type": "node"
         }
     ]
 }
