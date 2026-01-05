@@ -6,9 +6,9 @@ import { useRegister } from "../Hooks/useRegister";
 
 import "./Register.css";
 
-function Register({ isAuthenticated }) {
+function Register({ onRegister, isAuthenticated }) {
   const navigate = useNavigate();
-  const { formRef, message, handleSubmit } = useRegister();
+  const { formRef, message, handleSubmit } = useRegister(onRegister);
   
   useEffect(() => {
     if (isAuthenticated) {
@@ -26,16 +26,16 @@ function Register({ isAuthenticated }) {
       <div className="UI">
         <div className="auth-card">
             <h1>Create Account</h1>            
-            <form id="registerForm" className="auth-form">
+            <form ref={formRef} id="registerForm" className="auth-form" onSubmit={handleSubmit}>
                 <div className="form-group">
                     <label htmlFor="username">Username</label>
                     <input 
                         type="text" 
                         id="username" 
                         name="username" 
-                        required 
-                        minLength="3"
-                        placeholder="Choose a username"
+                        required
+                        minLength="6"
+                        placeholder="Choose a username (min 6 characters)"
                     />
                 </div>
                 <div className="form-group">
@@ -54,7 +54,7 @@ function Register({ isAuthenticated }) {
                         type="password" 
                         id="password" 
                         name="password" 
-                        required 
+                        required
                         minLength="6"
                         placeholder="Create a password (min 6 characters)"
                     />
@@ -65,7 +65,7 @@ function Register({ isAuthenticated }) {
                         type="password" 
                         id="confirmPassword" 
                         name="confirmPassword" 
-                        required 
+                        required
                         minLength="6"
                         placeholder="Confirm your password"
                     />

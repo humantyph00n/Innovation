@@ -87,6 +87,15 @@ authRouter.post('/register', async (req, res) => {
     if (!username || !email || !password) {
       return res.status(400).json({ success: false, message: 'Missing required fields' });
     }
+    
+    // Validate field lengths
+    if (username.length < 6) {
+      return res.status(400).json({ success: false, message: 'Username must be at least 6 characters' });
+    }
+    
+    if (password.length < 6) {
+      return res.status(400).json({ success: false, message: 'Password must be at least 6 characters' });
+    }
 
     // Check if user already exists
     const existingUser = await User.findOne({
@@ -94,7 +103,7 @@ authRouter.post('/register', async (req, res) => {
     });
 
     if (existingUser) {
-      return res.status(400).json({ error: 'User already exists' });
+      return res.status(400).json({ success: false, message: 'User already exists' });
     }
 
     // Salt and hash password
@@ -127,7 +136,7 @@ authRouter.post('/register', async (req, res) => {
     res.json({ success: true, message: 'Registered successfully', userID: user._id, username: user.username });
   } catch (err) {
     console.error('Register error:', err);
-    res.status(500).json({ success: false, message: 'Server error' });
+    res.status(500).json({ success: false, message: 'Server error: ' + err.message });
   }
 });
 
