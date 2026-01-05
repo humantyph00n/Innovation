@@ -23,4 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 
-monogodb/data/
+# MongoDB data files
+mongodb/data/
+*.wt
+*.lock
+mongod.lock
