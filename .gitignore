@@ -14,7 +14,6 @@ dist-ssr
 
 # Editor directories and files
 .vscode/*
-monogodb/data/*
 !.vscode/extensions.json
 .idea
 .DS_Store
@@ -23,3 +22,5 @@ monogodb/data/*
 *.njsproj
 *.sln
 *.sw?
+
+monogodb/data/
