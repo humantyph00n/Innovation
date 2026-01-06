@@ -197,7 +197,6 @@ authRouter.post('/logout', (req, res) => {
       return res.status(500).json({ success: false, message: 'Logout failed' });
     }
     req.app.locals.gameManager.deregisterPlayer(userID);
-    console.log(`Current session: ${req.session}`);
     res.json({ success: true, message: 'Logged out successfully' });
   });
 });

@@ -96,7 +96,7 @@ initializeSession().then(() => {
   console.log('[Server] Server routing enabled successfully');
 
   // /table/data route
-  server.get('api/table/data', (req, res) => {
+  server.get('/api/table/data', (req, res) => {
     if (req.session.userID) {
       res.setHeader('Content-Type', 'text/event-stream');
       res.setHeader('Cache-Control', 'no-cache');
