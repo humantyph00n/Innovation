@@ -223,7 +223,11 @@ authRouter.get('/check', (req, res) => {
   console.log('Authenticating: ' + req.session);
   if (req.session.userID) {
     console.log('Authenticated: ' + req.session.userID);
-    res.json({ authenticated: true, username: req.session.username });
+    res.json({
+      authenticated: true,
+      username: req.session.username,
+      userId: req.session.userID
+    });
   } else {
     res.json({ authenticated: false });
   }

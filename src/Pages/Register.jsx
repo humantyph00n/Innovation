@@ -1,23 +1,80 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { useAuth } from '../Services/AuthManager';
 
 import Background from "../Components/Background";
-import { useRegister } from "../Hooks/useRegister";
 
 import "./Register.css";
 
-function Register({ onRegister, isAuthenticated }) {
+function Register() {
+  const formRef = useRef();
+  const [message, setMessage] = useState({ text: '', type: '' });
   const navigate = useNavigate();
-  const { formRef, message, handleSubmit } = useRegister(onRegister);
+  const { register, isAuthenticated, isLoading } = useAuth();
   
+  // Redirect if already authenticated
   useEffect(() => {
-    if (isAuthenticated) {
-      navigate('/lobby');
+    if (isAuthenticated && !isLoading) {
+      navigate('/lobby', { replace: true });
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, isLoading, navigate]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    
+    const formData = {
+      username: formRef.current.username.value,
+      email: formRef.current.email.value,
+      password: formRef.current.password.value,
+      confirmPassword: formRef.current.confirmPassword.value
+    };
+    
+    // Validate password confirmation
+    if (formData.password !== formData.confirmPassword) {
+      setMessage({ text: 'Passwords do not match', type: 'error' });
+      return;
+    }
+    
+    setMessage({ text: 'Creating account...', type: 'info' });
+    
+    const result = await register(formData);
+    
+    if (result.success) {
+      setMessage({ text: 'Registration successful! Redirecting...', type: 'success' });
+      setTimeout(() => {
+        navigate('/lobby', { replace: true });
+      }, 500);
+    } else {
+      setMessage({ text: result.error || 'Registration failed', type: 'error' });
+    }
+  };
+
+  // Auto-clear message after 5 seconds
+  useEffect(() => {
+    if (message.text && message.type !== 'info') {
+      const timer = setTimeout(() => {
+        setMessage({ text: '', type: '' });
+      }, 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [message]);
+
+  if (isLoading) {
+    return (
+      <div style={{
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        height: '100vh',
+        fontSize: '1.2rem'
+      }}>
+        Checking authentication...
+      </div>
+    );
+  }
 
   if (isAuthenticated) {
-    return null; // or a loading spinner while redirecting
+    return null; // Will redirect via useEffect
   }
 
   return (

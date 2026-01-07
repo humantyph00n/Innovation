@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useAuth } from "../Services/AuthManager";
 import Background from "../Components/Background";
 import Header from "../Components/Header";
 import CreateTableModal from "../Components/CreateTableModal";
@@ -6,8 +7,9 @@ import Tables from "../Components/Tables";
 
 import "./Lobby.css";
 
-function Lobby({onLogout}) {
+function Lobby() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { logout } = useAuth();
 
   const toggleModal = () => {
     setIsModalOpen(!isModalOpen);
@@ -17,7 +19,7 @@ function Lobby({onLogout}) {
     <>
       <Background />
       <div className="UI">
-      <Header onLogout={ onLogout }/>
+      <Header onLogout={logout}/>
         <div className="lobby-content">
           <div className="welcome-card">
             <div className="section-header">

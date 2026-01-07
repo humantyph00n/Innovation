@@ -1,36 +1,30 @@
-import { useState } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-
-import ProtectedRoutes from './Components/ProtectedRoutes'
+import { AuthManager } from './Services/AuthManager'
+import ProtectedRoute from './components/ProtectedRoute'
 
 import Login from './Pages/Login'
 import Register from './Pages/Register'
 import Lobby from './Pages/Lobby'
 
 function Innovation() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-
-  function handleLogin() {
-    setIsAuthenticated(true);
-  }
-
-  function handleLogout() {
-    setIsAuthenticated(false);
-  }
-
   return (
-    <>
-      <BrowserRouter>
+    <BrowserRouter>
+      <AuthManager>
         <Routes>
-          <Route element={<ProtectedRoutes isAuthenticated={isAuthenticated} />} >
-            <Route path="/lobby" element={<Lobby onLogout={handleLogout} />} />
-          </Route>
-          <Route path="/register" element={<Register isAuthenticated={isAuthenticated} />} />
-          <Route path="/" element={<Login onLogin={handleLogin} isAuthenticated={isAuthenticated} />} />
+          {/* Public routes */}
+          <Route path="/" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          
+          {/* Protected routes */}
+          <Route path="/lobby" element={<ProtectedRoute> <Lobby /> </ProtectedRoute>} />
+          {/* <Route path="/table" element={<ProtectedRoute> <Lobby /> </ProtectedRoute>} />
+          <Route path="/game" element={<ProtectedRoute> <Lobby /> </ProtectedRoute>} /> */}
+          
+          {/* Catch all - redirect to home */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </BrowserRouter>
-    </>
+      </AuthManager>
+    </BrowserRouter>
   )
 }
 
