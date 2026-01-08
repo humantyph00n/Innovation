@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react'
-
 import List from "../Components/List";
 import TableItem from "../Components/TableItem";
 
@@ -7,7 +6,7 @@ export default function Tables() {
   const [tables, setTables] = useState([]);
 
   useEffect(() => {
-    const eventSource = new EventSource('http://localhost:30128/tables/data');
+    const eventSource = new EventSource('http://localhost:30128/api/tables/data');
 
     eventSource.onmessage = (event) => {
       const data = JSON.parse(event.data);
@@ -23,8 +22,11 @@ export default function Tables() {
   return (
     <>
       <List>
-        {tables.map((table) => <TableItem key={table.id} {...table} />)}
+      {tables.length > 0 ? (
+        tables.map((table) => <TableItem key={table.id} {...table} />)
+      ) : (
         <div className="no-tables-message">No open tables available.</div>
+      )}
       </List>
     </>
   );

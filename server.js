@@ -12,8 +12,8 @@ import { GameManager } from './dist/Services/GameManager.js';
 
 import { authRouter } from './src/Routes/Auth.js';
 import { tablesRouter } from './src/Routes/Tables.js';
-//import gamesRouter from './routes/games.js';
-//import gameActionRouter from './routes/gameAction.js';
+//import { gamesRouter } from './Routes/Games.js';
+//import { gameActionRouter } from './Routes/GameAction.js';
 
 // Create __dirname equivalent for ES modules
 import { fileURLToPath } from 'url';
@@ -53,13 +53,6 @@ async function initializeSession() {
       cookie: { secure: process.env.HTTPSENABLED || false, httpOnly: true, sameSite: 'strict', maxAge: 1000 * 60 * 60 * 24 * 3 } // 3 days
     }));
 
-    // server.use((req, res) => {
-    //   res.header('Access-Control-Allow-Credentials', true);
-    //   res.header('Access-Control-Allow-Origin', req.headers.origin);
-    //   res.header('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
-    //   res.header('Access-Control-Allow-Headers', 'X-Requested-With, X-HTTP-Method-Override, Content-Type, Accept, Authorization');
-    // });
-
     console.log('[Server] Server session configured successfully');
     
     return true;
@@ -94,15 +87,6 @@ initializeSession().then(() => {
   //server.use('/api/gameAction', gameActionRouter);
 
   console.log('[Server] Server routing enabled successfully');
-
-  // /table/data route
-  server.get('/api/table/data', (req, res) => {
-    if (req.session.userID) {
-      res.setHeader('Content-Type', 'text/event-stream');
-      res.setHeader('Cache-Control', 'no-cache');
-      res.setHeader('Connection', 'keep-alive'); 
-    }
-  });
 
   // Start server
   server.listen(process.env.PORT || 30128, () => {
