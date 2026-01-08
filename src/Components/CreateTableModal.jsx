@@ -3,7 +3,7 @@ import { useCreateTable } from "../Hooks/useCreateTable";
 
 import "./CreateTableModal.css";
 
-export default function CreateTableModal({ setIsModalOpen }) {
+function CreateTableModal({ setIsModalOpen }) {
   const { formRef, message, handleSubmit } = useCreateTable();
   const handleClose = (e) => {
     e?.preventDefault();
@@ -33,3 +33,5 @@ export default function CreateTableModal({ setIsModalOpen }) {
     </>
   );
 }
+
+export default CreateTableModal;

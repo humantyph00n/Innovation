@@ -2,7 +2,7 @@
 import "./Header.css";
 import { useLogout } from "../Hooks/useLogout";
 
-export default function Header({onLogout}) {
+function Header({onLogout}) {
   const { handleLogout } = useLogout( onLogout );
 
   return (
@@ -13,3 +13,5 @@ export default function Header({onLogout}) {
     </nav>
   );
 }
+
+export default Header;

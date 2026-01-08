@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../Services/AuthManager';
+import { useAuth } from './AuthManager';
 
 const ProtectedRoute = ({ children, requiredRole, redirectTo = '/' }) => {
   const { isAuthenticated, isLoading, user, setReturnUrl } = useAuth();

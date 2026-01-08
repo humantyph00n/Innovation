@@ -1,14 +1,24 @@
 // src/hooks/useRegister.js
-import { useRef, useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../Components/AuthManager';
 
-export function useRegister( onRegister ) {
-  const formRef = useRef();
+export function useRegister() {
   const [message, setMessage] = useState({ text: '', type: '' });
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
+  const { register, isAuthenticated, isLoading } = useAuth();
+
+  // Redirect if already authenticated
+  useEffect(() => {
+    if (isAuthenticated && !isLoading) {
+      navigate('/lobby', { replace: true });
+    }
+  }, [isAuthenticated, isLoading, navigate]);
+
+  const handleSubmit = async (e, formRef) => {
     e.preventDefault();
+    if (!formRef.current) return;
 
     const formData = {
       username: formRef.current.username.value,
@@ -20,44 +30,39 @@ export function useRegister( onRegister ) {
     // Validate password confirmation
     if (formData.password !== formData.confirmPassword) {
       setMessage({ text: 'Passwords do not match', type: 'error' });
-      return false;
+      return { success: false, error: 'Passwords do not match' };
+    }
+    
+    setMessage({ text: 'Creating account...', type: 'info' });
+    
+    const result = await register(formData);
+    
+    if (result.success) {
+      setMessage({ text: 'Registration successful! Redirecting...', type: 'success' });
+      setTimeout(() => {
+        navigate('/lobby', { replace: true });
+      }, 500);
+    } else {
+      setMessage({ text: result.error || 'Registration failed', type: 'error' });
     }
 
-    try {
-      const response = await fetch('http://localhost:30128/api/auth/register', {
-        method: 'POST',
-        credentials: 'include', // Include credentials (cookies)
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(formData)
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        setMessage({ text: 'Registration successful! Redirecting...', type: 'success' });
-        setTimeout(() => navigate('/'), 1500);
-        return true;
-      } else {
-        setMessage({ text: data.error || data.message || 'Registration failed', type: 'error' });
-        return false;
-      }
-    } catch (error) {
-      setMessage({ text: 'Network error. Please try again.', type: 'error' });
-      console.error('Registration error:', error);
-      return false;
-    }
+    return result;
   };
 
   // Auto-clear message after 5 seconds
-  if (message.text) {
-    setTimeout(() => { setMessage({ text: '', type: '' }); }, 5000);
-  }
+  useEffect(() => {
+    if (message.text && message.type !== 'info') {
+      const timer = setTimeout(() => {
+        setMessage({ text: '', type: '' });
+      }, 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [message]);
 
   return {
-    formRef,
     message,
-    handleSubmit
+    handleSubmit,
+    isAuthenticated,
+    isLoading
   };
 }

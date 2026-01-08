@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { useAuth } from "../Services/AuthManager";
+import { useAuth } from "../Components/AuthManager";
 import Background from "../Components/Background";
 import Header from "../Components/Header";
-import CreateTableModal from "../Components/CreateTableModal";
 import Tables from "../Components/Tables";
+import CreateTableModal from "../Components/CreateTableModal";
 
 import "./Lobby.css";
 

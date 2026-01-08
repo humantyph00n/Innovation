@@ -1,6 +1,6 @@
 import "./TableItem.css";
 
-export default function TableItem({ tableName, tableID, onClick }) {
+function TableItem({ tableName, tableID, onClick }) {
   return (
     <>
       <div className="table-item" onClick={onClick}>
@@ -12,3 +12,5 @@ export default function TableItem({ tableName, tableID, onClick }) {
     </>
   );
 }
+
+export default TableItem;

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import List from "../Components/List";
 import TableItem from "../Components/TableItem";
 
-export default function Tables() {
+function Tables() {
   const [tables, setTables] = useState([]);
 
   useEffect(() => {
@@ -31,3 +31,5 @@ export default function Tables() {
     </>
   );
 }
+
+export default Tables;

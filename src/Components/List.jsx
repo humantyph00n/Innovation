@@ -1,6 +1,6 @@
 import "./List.css";
 
-export default function List() {
+function List() {
   return (
     <>
       <div className="list">
@@ -8,3 +8,5 @@ export default function List() {
     </>
   );
 }
+
+export default List;

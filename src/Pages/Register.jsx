@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '../Services/AuthManager';
+import { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { useRegister } from '../Hooks/useRegister';
 
 import Background from "../Components/Background";
 
@@ -8,56 +8,7 @@ import "./Register.css";
 
 function Register() {
   const formRef = useRef();
-  const [message, setMessage] = useState({ text: '', type: '' });
-  const navigate = useNavigate();
-  const { register, isAuthenticated, isLoading } = useAuth();
-  
-  // Redirect if already authenticated
-  useEffect(() => {
-    if (isAuthenticated && !isLoading) {
-      navigate('/lobby', { replace: true });
-    }
-  }, [isAuthenticated, isLoading, navigate]);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    
-    const formData = {
-      username: formRef.current.username.value,
-      email: formRef.current.email.value,
-      password: formRef.current.password.value,
-      confirmPassword: formRef.current.confirmPassword.value
-    };
-    
-    // Validate password confirmation
-    if (formData.password !== formData.confirmPassword) {
-      setMessage({ text: 'Passwords do not match', type: 'error' });
-      return;
-    }
-    
-    setMessage({ text: 'Creating account...', type: 'info' });
-    
-    const result = await register(formData);
-    
-    if (result.success) {
-      setMessage({ text: 'Registration successful! Redirecting...', type: 'success' });
-      setTimeout(() => {
-        navigate('/lobby', { replace: true });
-      }, 500);
-    } else {
-      setMessage({ text: result.error || 'Registration failed', type: 'error' });
-    }
-  };
-
-  // Auto-clear message after 5 seconds
-  useEffect(() => {
-    if (message.text && message.type !== 'info') {
-      const timer = setTimeout(() => {
-        setMessage({ text: '', type: '' });
-      }, 5000);
-      return () => clearTimeout(timer);
-    }
-  }, [message]);
+  const { message, handleSubmit, isAuthenticated, isLoading } = useRegister();
 
   if (isLoading) {
     return (
@@ -83,7 +34,7 @@ function Register() {
       <div className="UI">
         <div className="auth-card">
             <h1>Create Account</h1>            
-            <form ref={formRef} id="registerForm" className="auth-form" onSubmit={handleSubmit}>
+            <form ref={formRef} id="registerForm" className="auth-form" onSubmit={ e => handleSubmit(e, formRef)}>
                 <div className="form-group">
                     <label htmlFor="username">Username</label>
                     <input 
