@@ -1,7 +1,7 @@
 // src/hooks/useRegister.js
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../Components/AuthManager';
+import { useAuth } from '../Context/AuthContext';
 
 export function useRegister() {
   const [message, setMessage] = useState({ text: '', type: '' });

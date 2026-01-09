@@ -2,10 +2,8 @@ import "./List.css";
 
 function List() {
   return (
-    <>
-      <div className="list">
-      </div>
-    </>
+    <div className="list">
+    </div>
   );
 }
 

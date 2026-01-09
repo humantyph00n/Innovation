@@ -1,7 +1,7 @@
 // src/hooks/useLogin.js
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../Components/AuthManager';
+import { useAuth } from '../Context/AuthContext';
 
 export function useLogin() {
   const [message, setMessage] = useState({ text: '', type: '' });

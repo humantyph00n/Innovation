@@ -1,0 +1,270 @@
+
+/* Modal Container */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
+}
+
+/* Modal Content */
+.modal-content {
+  position: relative;
+  background: #efe8ca;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  padding: 30px;
+  animation: slideUp 0.3s ease;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Modal Sizes */
+.modal-size-small .modal-content {
+  width: 90%;
+  max-width: 300px;
+}
+
+.modal-size-medium .modal-content {
+  width: 90%;
+  max-width: 500px;
+}
+
+.modal-size-large .modal-content {
+  width: 90%;
+  max-width: 800px;
+}
+
+/* Modal Close Button */
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 32px;
+  color: #2f1b0c;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.modal-close:hover {
+  transform: scale(1.2);
+}
+
+/* Modal Title */
+.modal-title {
+  color: #2f1b0c;
+  margin: 0 0 20px 0;
+  font-size: 24px;
+  text-align: center;
+}
+
+/* Modal Body */
+.modal-body {
+  margin-bottom: 20px;
+}
+
+/* Modal Message */
+.modal-message {
+  color: #2f1b0c;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Modal Form */
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Modal Field */
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.modal-field-label {
+  color: #2f1b0c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.modal-field-label .required {
+  color: #d32f2f;
+  margin-left: 2px;
+}
+
+/* Modal Input */
+.modal-input {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  background: white;
+  box-sizing: border-box;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.modal-input:focus {
+  outline: none;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 0 3px rgba(47, 27, 12, 0.1);
+}
+
+.modal-input.error {
+  border: 1px solid #d32f2f;
+}
+
+/* Modal Buttons */
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.modal-button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.modal-button-primary {
+  background: #2f1b0c;
+  color: white;
+}
+
+.modal-button-primary:hover {
+  background: #1a0f06;
+  box-shadow: 0 5px 20px rgba(47, 27, 12, 0.4);
+}
+
+.modal-button-secondary {
+  background: #9e9e9e;
+  color: white;
+}
+
+.modal-button-secondary:hover {
+  background: #757575;
+  box-shadow: 0 5px 20px rgba(158, 158, 158, 0.4);
+}
+
+.modal-button-danger {
+  background: #d32f2f;
+  color: white;
+}
+
+.modal-button-danger:hover {
+  background: #b71c1c;
+  box-shadow: 0 5px 20px rgba(211, 47, 47, 0.4);
+}
+
+.modal-button-success {
+  background: #388e3c;
+  color: white;
+}
+
+.modal-button-success:hover {
+  background: #2e7d32;
+  box-shadow: 0 5px 20px rgba(56, 142, 60, 0.4);
+}
+
+/* Modal Themes */
+.modal-theme-error .modal-title {
+  color: #d32f2f;
+}
+
+.modal-theme-error .modal-content {
+  border-top: 4px solid #d32f2f;
+}
+
+.modal-theme-success .modal-title {
+  color: #388e3c;
+}
+
+.modal-theme-success .modal-content {
+  border-top: 4px solid #388e3c;
+}
+
+.modal-theme-warning .modal-title {
+  color: #f57c00;
+}
+
+.modal-theme-warning .modal-content {
+  border-top: 4px solid #f57c00;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .modal-content {
+    padding: 20px;
+  }
+  
+  .modal-title {
+    font-size: 20px;
+  }
+  
+  .modal-buttons {
+    flex-direction: column;
+  }
+  
+  .modal-button {
+    width: 100%;
+  }
+}

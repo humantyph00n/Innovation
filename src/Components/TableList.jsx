@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react'
-import List from "../Components/List";
-import TableItem from "../Components/TableItem";
+import List from "./List";
+import Table from "./Table";
 
-function Tables() {
+function TableList() {
   const [tables, setTables] = useState([]);
 
   useEffect(() => {
@@ -20,16 +20,14 @@ function Tables() {
   }, []);
 
   return (
-    <>
-      <List>
+    <List>
       {tables.length > 0 ? (
-        tables.map((table) => <TableItem key={table.id} {...table} />)
+        tables.map((table) => <Table key={table.id} {...table} />)
       ) : (
         <div className="no-tables-message">No open tables available.</div>
       )}
-      </List>
-    </>
+    </List>
   );
 }
 
-export default Tables;
+export default TableList;

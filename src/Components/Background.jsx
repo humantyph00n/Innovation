@@ -2,9 +2,7 @@ import "./Background.css";
 
 function Background() {
   return (
-    <>
-      <div className="background"></div>
-    </>
+    <div className="background"></div>
   );
 }
 
