@@ -6,6 +6,7 @@ import ProtectedRoute from './Components/ProtectedRoute'
 import Login from './Pages/Login'
 import Register from './Pages/Register'
 import Lobby from './Pages/Lobby'
+import Modal from './Components/Modal'
 // import Table from './Pages/Table'
 // import Game from './Pages/Game'
 // import Profile from './Pages/Profile'
@@ -29,8 +30,8 @@ function Innovation() {
             {/* Catch all - redirect to home */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-          {/* Global Modal
-          <Modal /> */}
+          {/* Global Modal */}
+          <Modal />
         </ModalProvider>
       </AuthProvider>
     </BrowserRouter>

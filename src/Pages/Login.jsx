@@ -1,14 +1,12 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useLogin } from '../Hooks/useLogin';
-
 import Background from "../Components/Background";
-
 import "./Login.css";
 
 function Login() {
   const formRef = useRef();
-  const { message, handleSubmit, isAuthenticated, isLoading } = useLogin();
+  const { handleSubmit, isAuthenticated, isLoading } = useLogin();
 
   if (isLoading) {
     return (
@@ -61,11 +59,6 @@ function Login() {
           <div className="auth-footer">
             <p>Don't have an account? <Link to="/register">Register here</Link></p>
           </div>
-          {message.text && (
-            <div id="message" className={`message ${message.type}`}>
-              {message.text}
-            </div>
-          )}
         </div>
       </div>
     </>

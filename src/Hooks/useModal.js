@@ -38,6 +38,7 @@ export const useModal = () => {
       buttons: options.buttons || [
         { text: 'OK', action: 'close', variant: 'primary' }
       ],
+      autoClose: options.autoClose,
       ...options
     });
   }, [openModal]);

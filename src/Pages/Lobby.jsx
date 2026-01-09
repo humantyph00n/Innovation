@@ -1,4 +1,4 @@
-import { useAuth } from "../Context/AuthContext";
+
 import { useModal } from "../Hooks/useModal";
 import { useCreateTable } from "../Hooks/useCreateTable";
 import Background from "../Components/Background";
@@ -8,7 +8,6 @@ import TableList from "../Components/TableList";
 import "./Lobby.css";
 
 function Lobby() {
-  const { logout } = useAuth();
   const { showForm } = useModal();
   const { handleSubmit } = useCreateTable();
 
@@ -35,7 +34,6 @@ function Lobby() {
       },
       {
         buttons: [
-          { text: 'Cancel', action: 'close', variant: 'secondary' },
           { text: 'Create Table', action: 'submit', variant: 'primary' }
         ]
       }
@@ -46,7 +44,7 @@ function Lobby() {
     <>
       <Background />
       <div className="UI">
-      <Header onLogout={logout}/>
+      <Header />
         <div className="lobby-content">
           <div className="welcome-card">
             <div className="section-header">

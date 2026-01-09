@@ -1,4 +1,4 @@
-import { createContext, useState, useContext, useCallback } from 'react';
+import { createContext, useState, useContext, useCallback, useRef, useEffect, useMemo } from 'react';
 
 const ModalContext = createContext(null);
 
@@ -13,11 +13,41 @@ export const useModalContext = () => {
 export const ModalProvider = ({ children }) => {
   const [modals, setModals] = useState([]);
   const [activeModal, setActiveModal] = useState(null);
+  const timeoutRefs = useRef({});
 
   // Generate unique modal ID
   const generateModalId = () => {
     return `modal-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
   };
+
+  // Clear all timeouts when component unmounts
+  useEffect(() => {
+    return () => {
+      // Clean up all timeouts on unmount
+      Object.values(timeoutRefs.current).forEach(clearTimeout);
+    };
+  }, []);
+
+  // Close a specific modal
+  const closeModal = useCallback((modalId) => {
+    if (!modalId && activeModal) {
+      modalId = activeModal.id;
+    }
+    
+    // Clear any pending timeout for this modal
+    if (timeoutRefs.current[modalId]) {
+      clearTimeout(timeoutRefs.current[modalId]);
+      delete timeoutRefs.current[modalId];
+    }
+    
+    setModals(prev => prev.filter(modal => modal.id !== modalId));
+    
+    // Update active modal if it was closed
+    if (activeModal?.id === modalId) {
+      const remainingModals = modals.filter(modal => modal.id !== modalId);
+      setActiveModal(remainingModals.length > 0 ? remainingModals[remainingModals.length - 1] : null);
+    }
+  }, [activeModal, modals]);
 
   // Open a new modal
   const openModal = useCallback((config) => {
@@ -34,55 +64,45 @@ export const ModalProvider = ({ children }) => {
     setModals(prev => [...prev, modalConfig]);
     setActiveModal(modalConfig);
     
+    // Set up auto-close if specified
+    if (config.autoClose) {
+      const timeoutId = setTimeout(() => {
+        closeModal(modalId);
+        // Clean up the timeout reference
+        delete timeoutRefs.current[modalId];
+      }, config.autoClose);
+      
+      // Store the timeout ID so we can clear it if needed
+      timeoutRefs.current[modalId] = timeoutId;
+    }
+    
     return modalId;
-  }, []);
-
-  // Close a specific modal
-  const closeModal = useCallback((modalId) => {
-    if (!modalId && activeModal) {
-      modalId = activeModal.id;
-    }
-    
-    setModals(prev => prev.filter(modal => modal.id !== modalId));
-    
-    // Update active modal if it was closed
-    if (activeModal?.id === modalId) {
-      const remainingModals = modals.filter(modal => modal.id !== modalId);
-      setActiveModal(remainingModals[remainingModals.length - 1] || null);
-    }
-  }, [activeModal, modals]);
-
-  // Close all modals
-  const closeAllModals = useCallback(() => {
-    setModals([]);
-    setActiveModal(null);
-  }, []);
+  }, [closeModal]);
 
   // Update modal configuration
   const updateModal = useCallback((modalId, updates) => {
-    setModals(prev => prev.map(modal => 
-      modal.id === modalId 
-        ? { ...modal, ...updates }
-        : modal
-    ));
+    setModals(prev => 
+      prev.map(modal => 
+        modal.id === modalId ? { ...modal, ...updates } : modal
+      )
+    );
     
     if (activeModal?.id === modalId) {
       setActiveModal(prev => ({ ...prev, ...updates }));
     }
   }, [activeModal]);
 
-  // Check if any modal is open
-  const isModalOpen = modals.length > 0;
+  const isModalOpen = useCallback((modalId) => {
+    return modals.some(modal => modal.id === modalId);
+  }, [modals]);
 
-  const value = {
-    modals,
+  const value = useMemo(() => ({
     activeModal,
     openModal,
     closeModal,
-    closeAllModals,
     updateModal,
     isModalOpen,
-  };
+  }), [activeModal, openModal, closeModal, updateModal, isModalOpen]);
 
   return (
     <ModalContext.Provider value={value}>

@@ -1,14 +1,15 @@
 // src/Components/Header.jsx
+import { useAuth } from "../Context/AuthContext";
+
 import "./Header.css";
-import { useLogout } from "../Hooks/useLogout";
 
-function Header({onLogout}) {
-  const { handleLogout } = useLogout( onLogout );
-
+function Header() {
+  const { logout } = useAuth();
+  
   return (
     <nav className="navbar">
       <div className="nav-menu">
-        <button id="logoutBtn" className="btn btn-secondary" onClick={handleLogout}>Logout</button>
+        <button id="logoutBtn" className="btn btn-secondary" onClick={logout}>Logout</button>
       </div>
     </nav>
   );
