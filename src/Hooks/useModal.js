@@ -83,9 +83,7 @@ export const useModal = () => {
       title: title || 'Error',
       content: message,
       theme: 'error',
-      buttons: [
-        { text: 'OK', action: 'close', variant: 'primary' }
-      ],
+      buttons: [],
       ...options
     });
   }, [openModal]);
@@ -96,9 +94,7 @@ export const useModal = () => {
       title: title || 'Success',
       content: message,
       theme: 'success',
-      buttons: [
-        { text: 'OK', action: 'close', variant: 'primary' }
-      ],
+      buttons: [],
       ...options
     });
   }, [openModal]);

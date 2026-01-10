@@ -1,20 +1,21 @@
 // src/hooks/useRegister.js
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../Context/AuthContext';
+import { useModal } from './useModal';
 
 export function useRegister() {
-  const [message, setMessage] = useState({ text: '', type: '' });
   const navigate = useNavigate();
+  const { showSuccess, showError } = useModal();
 
-  const { register, isAuthenticated, isLoading } = useAuth();
+  const { register, isAuthenticated } = useAuth();
 
   // Redirect if already authenticated
   useEffect(() => {
-    if (isAuthenticated && !isLoading) {
+    if (isAuthenticated) {
       navigate('/lobby', { replace: true });
     }
-  }, [isAuthenticated, isLoading, navigate]);
+  }, [isAuthenticated, navigate]);
 
   const handleSubmit = async (e, formRef) => {
     e.preventDefault();
@@ -29,40 +30,32 @@ export function useRegister() {
     
     // Validate password confirmation
     if (formData.password !== formData.confirmPassword) {
-      setMessage({ text: 'Passwords do not match', type: 'error' });
+      showError('Registration failed', 'Passwords do not match', { autoClose: 2500 });
       return { success: false, error: 'Passwords do not match' };
     }
-    
-    setMessage({ text: 'Creating account...', type: 'info' });
-    
-    const result = await register(formData);
-    
-    if (result.success) {
-      setMessage({ text: 'Registration successful! Redirecting...', type: 'success' });
-      setTimeout(() => {
-        navigate('/lobby', { replace: true });
-      }, 500);
-    } else {
-      setMessage({ text: result.error || 'Registration failed', type: 'error' });
-    }
 
-    return result;
+    try {
+      const result = await register(formData);
+
+      if (result.success) {
+        showSuccess('Success', 'Registration successful! Redirecting...', { autoClose: 1500 });
+        setTimeout(() => {
+          navigate('/lobby', { replace: true });
+        }, 500);
+      } else {
+        showError('Registration Error', result.error || 'Registration failed', { autoClose: 2500 });
+      }
+
+      return result;
+    } catch (error) {
+      showError('Error', 'An error occurred during registration. Please try again.', { autoClose: 2500 });
+      console.error('Registration error:', error);
+      return { success: false, error: 'An unexpected error occurred' };
+    }
   };
 
-  // Auto-clear message after 5 seconds
-  useEffect(() => {
-    if (message.text && message.type !== 'info') {
-      const timer = setTimeout(() => {
-        setMessage({ text: '', type: '' });
-      }, 5000);
-      return () => clearTimeout(timer);
-    }
-  }, [message]);
-
   return {
-    message,
     handleSubmit,
-    isAuthenticated,
-    isLoading
+    isAuthenticated
   };
 }

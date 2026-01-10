@@ -33,21 +33,28 @@ export const ModalProvider = ({ children }) => {
     if (!modalId && activeModal) {
       modalId = activeModal.id;
     }
-    
+
     // Clear any pending timeout for this modal
     if (timeoutRefs.current[modalId]) {
       clearTimeout(timeoutRefs.current[modalId]);
       delete timeoutRefs.current[modalId];
     }
-    
-    setModals(prev => prev.filter(modal => modal.id !== modalId));
-    
-    // Update active modal if it was closed
-    if (activeModal?.id === modalId) {
-      const remainingModals = modals.filter(modal => modal.id !== modalId);
-      setActiveModal(remainingModals.length > 0 ? remainingModals[remainingModals.length - 1] : null);
-    }
-  }, [activeModal, modals]);
+
+    // Update both modals and activeModal together
+    setModals(prev => {
+      const filtered = prev.filter(modal => modal.id !== modalId);
+
+      // Also update activeModal if needed
+      setActiveModal(currentActive => {
+        if (currentActive?.id === modalId) {
+          return filtered.length > 0 ? filtered[filtered.length - 1] : null;
+        }
+        return currentActive;
+      });
+
+      return filtered;
+    });
+  }, []); // No dependencies to avoid stale closures
 
   // Open a new modal
   const openModal = useCallback((config) => {

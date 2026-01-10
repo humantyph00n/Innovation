@@ -8,21 +8,7 @@ import "./Register.css";
 
 function Register() {
   const formRef = useRef();
-  const { message, handleSubmit, isAuthenticated, isLoading } = useRegister();
-
-  if (isLoading) {
-    return (
-      <div style={{
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        height: '100vh',
-        fontSize: '1.2rem'
-      }}>
-        Checking authentication...
-      </div>
-    );
-  }
+  const { handleSubmit, isAuthenticated } = useRegister();
 
   if (isAuthenticated) {
     return null; // Will redirect via useEffect
@@ -83,11 +69,6 @@ function Register() {
             <div className="auth-footer">
                 <p>Already have an account? <Link to="/">Login here</Link></p>
             </div>
-          {message.text && (
-            <div id="message" className={`message ${message.type}`}>
-              {message.text}
-            </div>
-          )}
         </div>
       </div>
     </>

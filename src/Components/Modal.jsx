@@ -124,20 +124,6 @@ export default function Modal() {
   const renderButtons = () => {
     const buttons = activeModal?.buttons || [];
     
-    if (buttons.length === 0 && activeModal?.type === 'message') {
-      // Default OK button for message
-      return (
-        <div className="modal-buttons">
-          <button
-            className="modal-button modal-button-primary"
-            onClick={handleClose}
-          >
-            OK
-          </button>
-        </div>
-      );
-    }
-    
     if (buttons.length === 0) return null;
     
     return (

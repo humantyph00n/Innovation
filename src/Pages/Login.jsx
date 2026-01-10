@@ -6,21 +6,7 @@ import "./Login.css";
 
 function Login() {
   const formRef = useRef();
-  const { handleSubmit, isAuthenticated, isLoading } = useLogin();
-
-  if (isLoading) {
-    return (
-      <div style={{
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        height: '100vh',
-        fontSize: '1.2rem'
-      }}>
-        Checking authentication...
-      </div>
-    );
-  }
+  const { handleSubmit, isAuthenticated } = useLogin();
 
   if (isAuthenticated) {
     return null; // Will redirect via useEffect
