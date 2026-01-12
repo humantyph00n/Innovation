@@ -70,7 +70,6 @@ export const useModal = () => {
       fields,
       onSubmit,
       buttons: options.buttons || [
-        { text: 'Cancel', action: 'close', variant: 'secondary' },
         { text: 'Submit', action: 'submit', variant: 'primary' }
       ],
       ...options

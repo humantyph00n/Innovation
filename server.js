@@ -32,7 +32,7 @@ server.use(express.static(path.join(__dirname, 'src/Pages')));
 server.use(cors({
   origin: 'http://localhost:5173', // Your frontend URL
   credentials: true,
-  allowedHeaders: ['Content-Type', 'Authorization'] // Explicitly allow Content-Type
+  allowedHeaders: ['Content-Type', 'Authorization', 'Cache-Control', 'Connection'] // Explicitly allow Content-Type
 }));
 
 // MongoDB connection check and session configuration

@@ -1,8 +1,9 @@
 import "./List.css";
 
-function List() {
+function List({ children }) {
   return (
     <div className="list">
+      {children}
     </div>
   );
 }

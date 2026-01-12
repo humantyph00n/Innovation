@@ -21,7 +21,7 @@ export class GameManager {
   private gmTables: Table[];
   private gmTableCounter: number;
   //private gmGames: GameSession[];
-  private gmGamesCounter: number;
+  //private gmGamesCounter: number;
 
   private constructor() {
     // Store dependencies (injected models)
@@ -33,10 +33,10 @@ export class GameManager {
     // Registries
     this.gmTables = [];        // tableID -> { tableObj, players, status }
     //this.gmGames = [];         // gameId -> { gameState, tableID, players, status }
-    
+
     // Tracking
     this.gmTableCounter = 0;
-    this.gmGamesCounter = 0;
+    //this.gmGamesCounter = 0;
   }
 
   // Get the singleton instance of GameManager
@@ -52,8 +52,10 @@ export class GameManager {
 
   public registerPlayer(userID: number, response: any) {
     // Only add if not already registered
-    if (this.gmPlayers.findIndex(player => player.userID !== userID) === -1)
+    if (this.gmPlayers.findIndex(player => player.userID === userID) === -1) {
       this.gmPlayers.push({ userID, response });
+      console.log(`[GameManager] Registered player ${userID}`);
+    }
   }
 
   public deregisterPlayer(userID: number) {
@@ -61,45 +63,67 @@ export class GameManager {
   }
 
   //============ TABLE MANAGEMENT ============
-  
+
   /**
    * Create a new table in the lobby
-   * @param {number} creatorID - User creating the table
    * @param {string} tableName - Creator's username
+   * @param {number} creatorID - User creating the table
    */
-  public createTable(creatorID: number, tableName: string) {
-    const newTable = new Table( this.gmTableCounter++, creatorID, tableName );
+  public createTable(tableName: string, creatorID: number) {
+    const newTable = new Table(this.gmTableCounter++, tableName, creatorID);
 
     this.gmTables.push(newTable);
     console.log(`[GameManager] Created table ${tableName} (ID: ${newTable.getTableID()})`);
-    
+
+    // Send table creation event to all connected players
+    const tableData = {
+      action: 'add',
+      table: {
+        tableID: newTable.getTableID(),
+        tableName: newTable.getTableName(),
+        maxSeats: newTable.getMaxSeats(),
+        creatorID: newTable.getControllerID()
+      }
+    };
+    this.gmPlayers.forEach(player => {
+      console.log(`[GameManager] Sending table creation event to player ${player.userID}`);
+      player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
+    });
+
     return newTable.getTableID();
   }
 
+  /**
+   * Delete a table
+   * @param {number} tableID - ID of the table to delete
+   * @returns {boolean} Success status
+   */
+  public deleteTable(tableID: number) {
+    this.gmTables = this.gmTables.filter(table => table.getTableID() !== tableID);
+    console.log(`[GameManager] Deleted table ${tableID}`);
+
+    return true;
+  }
+
   // Send new table
-//   public sendTableList(newTable) {
-//     // this.gmPlayers.forEach(player => player.response.write(`data: ${JSON.stringify(newTable)}\n\n`));
-//   }
+  //   public sendTableList(newTable) {
+  //     // this.gmPlayers.forEach(player => player.response.write(`data: ${JSON.stringify(newTable)}\n\n`));
+  //   }
 
   /**
    * List all open tables (not started)
    * @returns {array} Array of table summaries
    */
   public listOpenTables() {
-    return this.gmTables;
-    };
-  }
-
-  // /**
-  //  * Delete a table
-  //  * @param {number} tableID - ID of the table to delete
-  //  * @returns {boolean} Success status
-  //  */
-  // public deleteTable(tableID) {
-  //   const index = this.gmTables.findIndex(table => table.getTableID() === tableID);
-  //   if (index === -1) {
-  //     return false;
-  //   }
+    return this.gmTables.map(table => ({
+      tableID: table.getTableID(),
+      tableName: table.getTableName(),
+      // Add any other properties you need
+      maxSeats: table.getMaxSeats(),
+      creatorID: table.getControllerID()
+    }));
+  };
+}
     
   //   const table = this.gmTables[index];
   //   this.gmTables.splice(index, 1);

@@ -1,28 +1,15 @@
-import { useState, useEffect } from 'react'
+
+import { useTableData } from '../Hooks/useTableData';
 import List from "./List";
 import Table from "./Table";
 
 function TableList() {
-  const [tables, setTables] = useState([]);
-
-  useEffect(() => {
-    const eventSource = new EventSource('http://localhost:30128/api/tables/data');
-
-    eventSource.onmessage = (event) => {
-      const data = JSON.parse(event.data);
-      setTables((tables) => { 
-        if (data.action === 'add') return [...tables, data.table];
-        if (data.action === 'remove') return tables.filter(t => t.id !== data.table.id);
-      });
-    };
-
-    return () => { eventSource.close(); };
-  }, []);
+  const { tables } = useTableData();
 
   return (
     <List>
       {tables.length > 0 ? (
-        tables.map((table) => <Table key={table.id} {...table} />)
+        tables.map((table, index) => <Table key={table.tableID} tableID={table.tableID} tableName={table.tableName} />)
       ) : (
         <div className="no-tables-message">No open tables available.</div>
       )}

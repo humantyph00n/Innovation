@@ -1,9 +1,9 @@
-import { GameSession } from "./GameSession"
+// import { GameSession } from "./GameSession"
 
-export class Effect {
-    private Session: GameSession;
+// export class Effect {
+//     private Session: GameSession;
     
-    constructor(data: { gameSession: GameSession }) {
-        this.Session = data.gameSession;
-    }
-}
+//     constructor(data: { gameSession: GameSession }) {
+//         this.Session = data.gameSession;
+//     }
+// }

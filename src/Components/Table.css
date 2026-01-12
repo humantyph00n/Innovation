@@ -1,65 +1,109 @@
-/* TableItem Component Styles */
+/* Table Component Styles */
 .table {
-    background: white;
-    width: 120px;
-    height: 120px;
-    border-radius: 12px;
-    border: 2px solid #b15b5b;
-    padding: 15px;
-    margin: 10px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    width: 140px;
+    height: 140px;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+    position: relative;
+    overflow: hidden;
 }
 
 .table:hover {
-    transform: scale(1.1);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    border-color: #8a4545;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(0, 0, 0, 0.23);
+    border-color: #6c757d;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
 }
 
 .table:active {
-    transform: scale(1.05);
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+.table::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #007bff, #6f42c1);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.table:hover::before {
+    opacity: 1;
 }
 
 .table-content {
     text-align: center;
     width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
 }
 
 .table-name {
-    color: #2f1b0c;
-    font-size: 16px;
+    color: #212529;
+    font-size: 14px;
     font-weight: 600;
-    margin: 0 0 8px 0;
+    margin: 0 0 6px 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    line-height: 1.2;
+    max-width: calc(100% - 16px);
 }
 
 .table-id {
-    color: #666;
-    font-size: 12px;
+    color: #6c757d;
+    font-size: 11px;
     margin: 0;
     font-weight: 400;
+    font-family: 'Courier New', monospace;
+    opacity: 0.8;
 }
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
     .table {
-        width: 100px;
-        height: 100px;
-        padding: 12px;
+        width: 120px;
+        height: 120px;
     }
     
     .table-name {
-        font-size: 14px;
+        font-size: 13px;
+        max-width: calc(100% - 12px);
     }
     
     .table-id {
-        font-size: 11px;
+        font-size: 10px;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .table {
+        background: linear-gradient(135deg, #343a40 0%, #495057 100%);
+        border-color: #6c757d;
+    }
+    
+    .table:hover {
+        background: linear-gradient(135deg, #495057 0%, #6c757d 100%);
+    }
+    
+    .table-name {
+        color: #f8f9fa;
+    }
+    
+    .table-id {
+        color: #adb5bd;
     }
 }

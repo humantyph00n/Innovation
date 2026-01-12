@@ -172,11 +172,11 @@ authRouter.post('/login', async (req, res) => {
     }
 
     // Set session
-    req.session.userID = user._id;
+    req.session.userID = user.id;
     req.session.username = username;
 
     // Register player in GameManager for SSE
-    req.app.locals.gameManager.registerPlayer(user._id, res);
+    //req.app.locals.gameManager.registerPlayer(user._id, res);
 
     // Respond with success
     res.json({ success: true, message: 'Logged in successfully', userID: user._id, username: user.username });
@@ -196,7 +196,7 @@ authRouter.post('/logout', (req, res) => {
       console.error('Logout error:', err);
       return res.status(500).json({ success: false, message: 'Logout failed' });
     }
-    req.app.locals.gameManager.deregisterPlayer(userID);
+    // req.app.locals.gameManager.deregisterPlayer(userID);
     res.json({ success: true, message: 'Logged out successfully' });
   });
 });
@@ -220,9 +220,7 @@ authRouter.get('/user', async (req, res) => {
 // GET /api/auth/check
 // Check authentication status
 authRouter.get('/check', (req, res) => {
-  console.log('Authenticating: ' + req.session);
   if (req.session.userID) {
-    console.log('Authenticated: ' + req.session.userID);
     res.json({
       authenticated: true,
       username: req.session.username,

@@ -1,12 +1,14 @@
 {
-  "name": "innovation_react",
+  "name": "innovation",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "devBack": "nodemon server.js",
     "devFront": "vite",
-    "build": "tsc -b && vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build": "npm run build:server && vite build --outDir dist-client",
+    "dev": "concurrently \"tsc -p tsconfig.server.json --watch\" \"vite\"",
     "lint": "eslint .",
     "preview": "vite preview"
   },

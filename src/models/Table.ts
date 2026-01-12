@@ -1,4 +1,4 @@
-import { CardSet } from "../Types/enums";
+// import { CardSet } from "../Types/enums";
 
 // Player seat information
 interface TableSeat {
@@ -13,21 +13,21 @@ export class Table {
     accessor tName: string;
     private tControllingPlayerId: number;
     private tSeats: TableSeat[];
-    private tExpansions: CardSet[];
-    private tTeams: boolean;
-    private tParley: boolean;
+    // private tExpansions: CardSet[];
+    // private tTeams: boolean;
+    // private tParley: boolean;
 
     constructor(
         tableID: number,
-        creatorID: number,
-        tableName: string
+        tableName: string,
+        creatorID: number
     ) {
         this.tTableID = tableID;
         this.tControllingPlayerId = creatorID;
         this.tName = tableName;
-        this.tExpansions = [];
-        this.tTeams = false;
-        this.tParley = false;
+        // this.tExpansions = [];
+        // this.tTeams = false;
+        // this.tParley = false;
         
         // Initialize seats array
         this.tSeats = Array(this.getMaxSeats()).fill(null).map(() => ({
@@ -48,6 +48,10 @@ export class Table {
         return this.tTableID; // return ID
     }
 
+    public getControllerID(): number {
+        return this.tControllingPlayerId; // return ID
+    }
+
     public getTableName(): string {
         return this.tName;
     }
@@ -57,7 +61,7 @@ export class Table {
     }
 
     public getMaxSeats(): number {
-        return 5 + this.tExpansions.length; // Default max seats
+        return 5;// + this.tExpansions.length; // Default max seats
     }
 
     // Check is player is already seated

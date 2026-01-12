@@ -20,28 +20,22 @@ const requireAuth = (req, res, next) => {
  * List all tables
  */
 tablesRouter.get('/data', requireAuth, (req, res) => {
-  res.setHeader('Content-Type', 'text/event-stream');
-  res.setHeader('Cache-Control', 'no-cache');
-  res.setHeader('Connection', 'keep-alive');
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream',
+    'Connection': 'keep-alive',
+    'Cache-Control': 'no-cache',
+  });
 
-  res.writeHead(200, headers);
-
-  const data = `data: ${JSON.stringify(facts)}\n\n`;
+  const data = `data: ${JSON.stringify(req.app.locals.gameManager.listOpenTables())}\n\n`;
 
   res.write(data);
 
-  const clientId = Date.now();
-
-  const newClient = {
-    id: clientId,
-    res
-  };
-
-  clients.push(newClient);
+  console.log(`${req.session.userID} Connection opened`);
+  req.app.locals.gameManager.registerPlayer(req.session.userID, res);
 
   req.on('close', () => {
-    console.log(`${clientId} Connection closed`);
-    clients = clients.filter(client => client.id !== clientId);
+    console.log(`${req.session.userID} Connection closed`);
+    req.app.locals.gameManager.deregisterPlayer(req.session.userID);
   });
 });
 
@@ -73,15 +67,16 @@ tablesRouter.post('/', requireAuth, (req, res) => {
   try {
     const { tableName } = req.body;
     const tableId = req.app.locals.gameManager.createTable(
-      req.session.userID,
-      tableName
+      tableName,
+      req.session.userID
     );
 
     // Redirect to the table.html page with the table ID as a query parameter
     res.json({
       success: true,
-      tableId: tableId//,
-      //redirectUrl: `/table.html?id=${tableId}`
+      action: 'add',
+      tableID: tableId,
+      tableName: tableName
     });
   } catch (err) {
     console.error('Create table error:', err);

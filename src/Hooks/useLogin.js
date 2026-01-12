@@ -7,7 +7,7 @@ import { useModal } from './useModal';
 export function useLogin() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { showSuccess, showError, closeModal } = useModal();
+  const { showSuccess, showError } = useModal();
 
   const { login, isAuthenticated } = useAuth();
   const from = location.state?.from?.pathname || '/lobby';

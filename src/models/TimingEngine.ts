@@ -1,86 +1,86 @@
-import { GameStatus, EventTrigger } from "../types/enums"
-import { GameSession } from "./GameSession"
+// import { GameStatus, EventTrigger } from "../types/enums"
+// import { GameSession } from "./GameSession"
 
-export class TimingEngine {
-    private Session: GameSession;
-    private StateMachine: RulesStateMachine;
+// export class TimingEngine {
+//     private Session: GameSession;
+//     private StateMachine: RulesStateMachine;
     
-    constructor(data: { GameSession }) {
-        this.Session = data.GameSession;
-    }
+//     constructor(data: { GameSession }) {
+//         this.Session = data.GameSession;
+//     }
     
-    public StartGame () {
-        this.GetMatchState() == GameStatus.STARTED;
+//     public StartGame () {
+//         this.GetMatchState() == GameStatus.STARTED;
 
-    }
+//     }
 
-    public GetWaitState () {
-        if ( this.GetMatchState() == GameStatus.STARTED )
-            return;
+//     public GetWaitState () {
+//         if ( this.GetMatchState() == GameStatus.STARTED )
+//             return;
 
-        return;
-    }
+//         return;
+//     }
 
-    // public async Update(): Promise<void> {
-    //     while (this.State.GetStatus() !== GameStatus.COMPLETED) {
-    //         try {
-    //             const nextState = this.GameSession.getNextState();
+//     // public async Update(): Promise<void> {
+//     //     while (this.State.GetStatus() !== GameStatus.COMPLETED) {
+//     //         try {
+//     //             const nextState = this.GameSession.getNextState();
                 
-    //             switch (nextState.type) {
-    //                 case 'WAIT_INPUT':
-    //                     const input = await this.waitForPlayerInput(nextState.request);
-    //                     await this.GameSession.processPlayerInput(input);
-    //                     break;
+//     //             switch (nextState.type) {
+//     //                 case 'WAIT_INPUT':
+//     //                     const input = await this.waitForPlayerInput(nextState.request);
+//     //                     await this.GameSession.processPlayerInput(input);
+//     //                     break;
                         
-    //                 case 'EXECUTE_ACTION':
-    //                     await this.GameSession.executeAction(nextState.action);
-    //                     break;
+//     //                 case 'EXECUTE_ACTION':
+//     //                     await this.GameSession.executeAction(nextState.action);
+//     //                     break;
                         
-    //                 case 'PROCESS_EFFECT':
-    //                     await this.GameSession.processEffect(nextState.effect);
-    //                     break;
-    //             }
+//     //                 case 'PROCESS_EFFECT':
+//     //                     await this.GameSession.processEffect(nextState.effect);
+//     //                     break;
+//     //             }
                 
-    //             // Yield control to event loop
-    //             await this.yield();
+//     //             // Yield control to event loop
+//     //             await this.yield();
                 
-    //         } catch (error) {
-    //             if (error.name === 'TimeoutError') {
-    //                 await this.handleTimeout(error);
-    //             } else {
-    //                 throw error;
-    //             }
-    //         }
-    //     }
-    //     if (this.StateMachine is ExecutionContext executionContext ) {
-    //         UpdateExecutionContext(executionContext);
-    //     }
+//     //         } catch (error) {
+//     //             if (error.name === 'TimeoutError') {
+//     //                 await this.handleTimeout(error);
+//     //             } else {
+//     //                 throw error;
+//     //             }
+//     //         }
+//     //     }
+//     //     if (this.StateMachine is ExecutionContext executionContext ) {
+//     //         UpdateExecutionContext(executionContext);
+//     //     }
 
-    //     else if (stateMachine is ActionWindow actionWindow ) {
-    //         if (actionWindow.ActionTaken) {
-    //             PopStateMachine<ActionWindow>();
-    //             FireTrigger(EventTrigger.OnActionFinished, GetActivePlayer());
-    //         }
-    //     }
-    // }
+//     //     else if (stateMachine is ActionWindow actionWindow ) {
+//     //         if (actionWindow.ActionTaken) {
+//     //             PopStateMachine<ActionWindow>();
+//     //             FireTrigger(EventTrigger.OnActionFinished, GetActivePlayer());
+//     //         }
+//     //     }
+//     // }
 
-    public GetMatchState (): GameStatus {
-        return GameStatus.ACTIVE;
-    }
+//     public GetMatchState (): GameStatus {
+//         return GameStatus.ACTIVE;
+//     }
 
-    public CheckPoint() {
+//     public CheckPoint() {
 
-    }
+//     }
 
-    public FireTrigger( trigger: EventTrigger ) {
+//     public FireTrigger( trigger: EventTrigger ) {
         
-    }
+//     }
 
-    public FireCardTrigger() {
+//     public FireCardTrigger() {
 
-    }
-}
+//     }
+// }
 
-export class RulesStateMachine {
-    private status: GameStatus;
-}
+// export class RulesStateMachine {
+//     private status: GameStatus;
+// }

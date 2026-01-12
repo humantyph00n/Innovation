@@ -1,44 +1,13 @@
-
-import { useModal } from "../Hooks/useModal";
-import { useCreateTable } from "../Hooks/useCreateTable";
 import Background from "../Components/Background";
 import Header from "../Components/Header";
 import TableList from "../Components/TableList";
 
+import { useCreateTableModal } from "../Hooks/useCreateTableModal";
+
 import "./Lobby.css";
 
 function Lobby() {
-  const { showForm } = useModal();
-  const { handleSubmit } = useCreateTable();
-
-  const openCreateTableModal = () => {
-    showForm(
-      'Create New Table',
-      [
-        {
-          name: 'tableName',
-          type: 'text',
-          label: 'Table Name',
-          placeholder: 'Enter table name',
-          required: true,
-          minLength: 6
-        }
-      ],
-      async (formData) => {
-        // Use the existing handleSubmit from useCreateTable hook
-        const result = await handleSubmit({
-          preventDefault: () => {},
-          target: { tableName: { value: formData.tableName } }
-        });
-        return { success: true };
-      },
-      {
-        buttons: [
-          { text: 'Create Table', action: 'submit', variant: 'primary' }
-        ]
-      }
-    );
-  };
+  const { openCreateTableModal } = useCreateTableModal();
 
   return (
     <>
