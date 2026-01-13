@@ -79,6 +79,7 @@ export const useModal = () => {
   const showError = useCallback((title, message, options = {}) => {
     return openModal({
       type: 'message',
+      showCloseButton: false,
       title: title || 'Error',
       content: message,
       theme: 'error',
@@ -90,6 +91,7 @@ export const useModal = () => {
   const showSuccess = useCallback((title, message, options = {}) => {
     return openModal({
       type: 'message',
+      showCloseButton: false,
       title: title || 'Success',
       content: message,
       theme: 'success',

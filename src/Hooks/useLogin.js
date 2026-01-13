@@ -1,8 +1,12 @@
-// src/hooks/useLogin.js
+// React imports
 import { useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../Context/AuthContext';
+
+// Custom hooks
 import { useModal } from './useModal';
+
+// Authentication context
+import { useAuth } from '../Context/AuthContext';
 
 export function useLogin() {
   const navigate = useNavigate();
@@ -49,7 +53,6 @@ export function useLogin() {
   };
 
   return {
-    handleSubmit,
-    isAuthenticated
+    handleSubmit
   };
 }

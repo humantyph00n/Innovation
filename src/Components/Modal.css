@@ -210,7 +210,7 @@
 }
 
 .modal-theme-error .modal-content {
-  border-top: 4px solid #d32f2f;
+  border: 4px solid #d32f2f;
 }
 
 .modal-theme-success .modal-title {
@@ -218,7 +218,7 @@
 }
 
 .modal-theme-success .modal-content {
-  border-top: 4px solid #388e3c;
+  border: 4px solid #388e3c;
 }
 
 .modal-theme-warning .modal-title {
@@ -226,7 +226,7 @@
 }
 
 .modal-theme-warning .modal-content {
-  border-top: 4px solid #f57c00;
+  border: 4px solid #f57c00;
 }
 
 /* Animations */

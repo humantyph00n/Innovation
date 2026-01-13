@@ -1,0 +1,11 @@
+.UI {
+    position: absolute;
+    padding: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}

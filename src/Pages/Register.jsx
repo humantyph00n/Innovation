@@ -1,23 +1,25 @@
+// React imports
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
+
+// Custom components
+import Background from "../Components/Background";
+import UI from "../Components/UI";
+
+// Custom hooks
 import { useRegister } from '../Hooks/useRegister';
 
-import Background from "../Components/Background";
-
+// Styles
 import "./Register.css";
 
 function Register() {
   const formRef = useRef();
-  const { handleSubmit, isAuthenticated } = useRegister();
-
-  if (isAuthenticated) {
-    return null; // Will redirect via useEffect
-  }
+  const { handleSubmit } = useRegister();
 
   return (
     <>
       <Background />
-      <div className="UI">
+      <UI>
         <div className="auth-card">
             <h1>Create Account</h1>            
             <form ref={formRef} id="registerForm" className="auth-form" onSubmit={ e => handleSubmit(e, formRef)}>
@@ -70,7 +72,7 @@ function Register() {
                 <p>Already have an account? <Link to="/">Login here</Link></p>
             </div>
         </div>
-      </div>
+      </UI>
     </>
   );
 }

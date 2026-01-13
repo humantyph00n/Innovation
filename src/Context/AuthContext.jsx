@@ -1,4 +1,5 @@
-import { createContext, useState, useContext, useEffect } from 'react';
+// React imports
+import { createContext, useContext, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const AuthContext = createContext(null);
@@ -14,7 +15,7 @@ export const useAuth = () => {
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  // const [isLoading, setIsLoading] = useState(true);
   const [returnUrl, setReturnUrl] = useState(null);
   const navigate = useNavigate();
 
@@ -25,17 +26,17 @@ export const AuthProvider = ({ children }) => {
 
   const checkAuthStatus = async () => {
     try {
-      setIsLoading(true);
+      // setIsLoading(true);
       const response = await fetch('http://localhost:30128/api/auth/check', {
         credentials: 'include'
       });
-      
+
       const data = await response.json();
-      
+
       if (data.authenticated) {
         setIsAuthenticated(true);
-        setUser({ username: data.username, id: data.userId });
-        
+        setUser({ username: data.username, id: data.userID });
+
         // Check for saved return URL
         const savedReturnUrl = localStorage.getItem('authReturnUrl');
         if (savedReturnUrl) {
@@ -51,7 +52,7 @@ export const AuthProvider = ({ children }) => {
       setIsAuthenticated(false);
       setUser(null);
     } finally {
-      setIsLoading(false);
+      // setIsLoading(false);
     }
   };
 
@@ -131,7 +132,7 @@ export const AuthProvider = ({ children }) => {
   const value = {
     user,
     isAuthenticated,
-    isLoading,
+    // isLoading,
     returnUrl,
     login,
     register,

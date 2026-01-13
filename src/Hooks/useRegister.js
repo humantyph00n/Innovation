@@ -1,8 +1,12 @@
-// src/hooks/useRegister.js
+// React imports
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../Context/AuthContext';
+
+// Custom hooks
 import { useModal } from './useModal';
+
+// Authentication context
+import { useAuth } from '../Context/AuthContext';
 
 export function useRegister() {
   const navigate = useNavigate();
@@ -55,7 +59,6 @@ export function useRegister() {
   };
 
   return {
-    handleSubmit,
-    isAuthenticated
+    handleSubmit
   };
 }

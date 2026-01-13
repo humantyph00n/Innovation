@@ -1,15 +1,21 @@
+// React imports
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import { AuthProvider } from './Context/AuthContext'
-import { ModalProvider } from './Context/ModalContext'
-import ProtectedRoute from './Components/ProtectedRoute'
 
+// Page imports
 import Login from './Pages/Login'
 import Register from './Pages/Register'
 import Lobby from './Pages/Lobby'
-import Modal from './Components/Modal'
 // import Table from './Pages/Table'
 // import Game from './Pages/Game'
 // import Profile from './Pages/Profile'
+
+// Custom components
+import ProtectedRoute from './Components/ProtectedRoute'
+import Modal from './Components/Modal'
+
+// Context imports
+import { AuthProvider } from './Context/AuthContext'
+import { ModalProvider } from './Context/ModalContext'
 
 function Innovation() {
   return (

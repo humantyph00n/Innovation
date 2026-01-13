@@ -85,6 +85,7 @@ export class GameManager {
         creatorID: newTable.getControllerID()
       }
     };
+    
     this.gmPlayers.forEach(player => {
       console.log(`[GameManager] Sending table creation event to player ${player.userID}`);
       player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);

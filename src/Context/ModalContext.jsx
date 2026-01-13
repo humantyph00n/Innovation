@@ -1,4 +1,5 @@
-import { createContext, useState, useContext, useCallback, useRef, useEffect, useMemo } from 'react';
+// React imports
+import { createContext, useContext, useRef, useState, useEffect, useCallback, useMemo } from 'react';
 
 const ModalContext = createContext(null);
 
@@ -11,9 +12,9 @@ export const useModalContext = () => {
 };
 
 export const ModalProvider = ({ children }) => {
+  const timeoutRefs = useRef({});
   const [modals, setModals] = useState([]);
   const [activeModal, setActiveModal] = useState(null);
-  const timeoutRefs = useRef({});
 
   // Generate unique modal ID
   const generateModalId = () => {

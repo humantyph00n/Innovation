@@ -1,6 +1,11 @@
 
+// React imports
 import { useCallback } from 'react';
+
+// Context imports
 import { useModalContext } from '../Context/ModalContext';
+
+// Styles
 import './Modal.css';
 
 export default function Modal() {
@@ -60,7 +65,6 @@ export default function Modal() {
         {field.label && (
           <label htmlFor={field.name} className="modal-field-label">
             {field.label}
-            {field.required && <span className="required">*</span>}
           </label>
         )}
         

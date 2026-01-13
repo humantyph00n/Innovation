@@ -1,21 +1,25 @@
+// React imports
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { useLogin } from '../Hooks/useLogin';
+
+// Custom components
 import Background from "../Components/Background";
+import UI from "../Components/UI";
+
+// Custom hooks
+import { useLogin } from '../Hooks/useLogin';
+
+// Styles
 import "./Login.css";
 
 function Login() {
   const formRef = useRef();
-  const { handleSubmit, isAuthenticated } = useLogin();
-
-  if (isAuthenticated) {
-    return null; // Will redirect via useEffect
-  }
+  const { handleSubmit } = useLogin();
 
   return (
     <>
       <Background />
-      <div className="UI">
+      <UI>
         <div className="auth-card">
           <h1>Innovation</h1>
           <form ref={formRef} id="loginForm" className="auth-form" onSubmit={ e => handleSubmit(e, formRef)}>
@@ -46,7 +50,7 @@ function Login() {
             <p>Don't have an account? <Link to="/register">Register here</Link></p>
           </div>
         </div>
-      </div>
+      </UI>
     </>
   );
 }

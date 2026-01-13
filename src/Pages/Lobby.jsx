@@ -1,9 +1,13 @@
+// Custom components
 import Background from "../Components/Background";
+import UI from "../Components/UI";
 import Header from "../Components/Header";
 import TableList from "../Components/TableList";
 
+// Custom hooks
 import { useCreateTableModal } from "../Hooks/useCreateTableModal";
 
+// Styles
 import "./Lobby.css";
 
 function Lobby() {
@@ -12,7 +16,7 @@ function Lobby() {
   return (
     <>
       <Background />
-      <div className="UI">
+      <UI>
       <Header />
         <div className="lobby-content">
           <div className="welcome-card">
@@ -25,7 +29,7 @@ function Lobby() {
             <TableList />
           </div>
         </div>
-      </div>
+      </UI>
     </>
   );
 }
