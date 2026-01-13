@@ -17,6 +17,9 @@ import Modal from './Components/Modal'
 import { AuthProvider } from './Context/AuthContext'
 import { ModalProvider } from './Context/ModalContext'
 
+// Styles
+import './Innovation.css'
+
 function Innovation() {
   return (
     <BrowserRouter>
