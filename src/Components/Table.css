@@ -21,7 +21,7 @@
 }
 
 .table:active {
-    transform: scale(1.03);
+    transform: scale(.97);
     box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
 }
 

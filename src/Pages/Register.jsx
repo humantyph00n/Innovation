@@ -10,7 +10,7 @@ import UI from "../Components/UI";
 import { useRegister } from '../Hooks/useRegister';
 
 // Styles
-import "./Register.css";
+//import "./Register.css";
 
 function Register() {
   const formRef = useRef();
@@ -24,47 +24,47 @@ function Register() {
             <h1>Create Account</h1>            
             <form ref={formRef} id="registerForm" className="auth-form" onSubmit={ e => handleSubmit(e, formRef)}>
                 <div className="form-group">
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder=" "
+                        required
+                        minLength="6"
+                    />
                     <label htmlFor="username">Username</label>
-                    <input 
-                        type="text" 
-                        id="username" 
-                        name="username" 
-                        required
-                        minLength="6"
-                        placeholder="Choose a username (min 6 characters)"
-                    />
                 </div>
                 <div className="form-group">
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder=" "
+                        required
+                    />
                     <label htmlFor="email">Email</label>
-                    <input 
-                        type="email" 
-                        id="email" 
-                        name="email" 
-                        required 
-                        placeholder="Enter your email"
-                    />
                 </div>
                 <div className="form-group">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder=" "
+                        required
+                        minLength="6"
+                    />
                     <label htmlFor="password">Password</label>
-                    <input 
-                        type="password" 
-                        id="password" 
-                        name="password" 
-                        required
-                        minLength="6"
-                        placeholder="Create a password (min 6 characters)"
-                    />
                 </div>
                 <div className="form-group">
-                    <label htmlFor="confirmPassword">Confirm Password</label>
-                    <input 
-                        type="password" 
-                        id="confirmPassword" 
-                        name="confirmPassword" 
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder=" "
                         required
                         minLength="6"
-                        placeholder="Confirm your password"
                     />
+                    <label htmlFor="confirmPassword">Confirm Password</label>
                 </div>
                 <button type="submit" className="btn btn-primary">Register</button>
             </form>

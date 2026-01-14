@@ -24,25 +24,25 @@ function Login() {
           <h1>Innovation</h1>
           <form ref={formRef} id="loginForm" className="auth-form" onSubmit={ e => handleSubmit(e, formRef)}>
             <div className="form-group">
-              <label htmlFor="username">User name or email</label>
               <input
                 type="text"
                 id="username"
                 name="username"
+                placeholder=" "
                 required
-                placeholder="Enter user name or email"
                 autoComplete="true"
               />
+              <label htmlFor="username">User name or email</label>
             </div>
             <div className="form-group">
-              <label htmlFor="password">Password</label>
               <input
                 type="password"
                 id="password"
                 name="password"
+                placeholder=" "
                 required
-                placeholder="Enter password"
               />
+              <label htmlFor="password">Password</label>
             </div>
             <button type="submit" className="btn btn-primary">Login</button>
           </form>
