@@ -5,7 +5,7 @@ export default function Table({ tableName, tableID, onClick }) {
     <div className="table" onClick={onClick}>
       <div className="table-content">
         <h3 className="table-name">{tableName}</h3>
-        <p className="table-id">ID: {tableID}</p>
+        <h3 className="table-id">ID: {tableID}</h3>
       </div>
     </div>
   );

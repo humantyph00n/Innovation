@@ -41,12 +41,12 @@ export function useLogin() {
           navigate(result.destination, { replace: true });
         }, 500);
       } else {
-        showError('Login Failed', result.error || 'Invalid username or password', { autoClose: 2500 });
+        showError('Login Failed', result.error || 'Invalid username or password');
       }
 
       return result;
     } catch (error) {
-      showError('Error', 'An error occurred during login. Please try again.', { autoClose: 2500 });
+      showError('Error', 'An error occurred during login. Please try again.');
       console.error('Login error:', error);
       return { success: false, error: 'An unexpected error occurred' };
     }

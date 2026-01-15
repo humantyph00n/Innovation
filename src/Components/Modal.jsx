@@ -170,9 +170,7 @@ export default function Modal() {
           <h2 className="modal-title">{activeModal.title}</h2>
         )}
         
-        <div className="modal-body">
-          {renderModalContent()}
-        </div>
+        {renderModalContent()}
         
         {renderButtons()}
       </div>

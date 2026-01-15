@@ -105,11 +105,7 @@ export const ModalProvider = ({ children }) => {
   }, [modals]);
 
   const value = useMemo(() => ({
-    activeModal,
-    openModal,
-    closeModal,
-    updateModal,
-    isModalOpen,
+    activeModal, openModal, closeModal, updateModal, isModalOpen,
   }), [activeModal, openModal, closeModal, updateModal, isModalOpen]);
 
   return (
