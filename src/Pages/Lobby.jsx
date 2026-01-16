@@ -17,17 +17,19 @@ function Lobby() {
     <>
       <Background />
       <UI>
-      <Header />
+        <Header />
         <div className="lobby-content">
-          <div className="welcome-card">
-            <div className="section-header">
-              <h1>Open tables</h1>
-              <button onClick={openCreateTableModal} id="openModal" className="btn-icon-plus" aria-label="Create new table">
-                <span className="plus-icon">+</span>
-              </button>
-            </div>
-            <TableList />
+          <div className="section-header">
+            <h1>Joined tables</h1>
           </div>
+          <TableList />
+        </div>
+        <div className="lobby-content">
+          <div className="section-header">
+            <h1>Open tables</h1>
+            <button onClick={openCreateTableModal} id="openModal" className="btn-icon-plus" aria-label="Create new table">+</button>
+          </div>
+          <TableList />
         </div>
       </UI>
     </>

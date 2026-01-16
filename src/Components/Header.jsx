@@ -9,7 +9,7 @@ function Header() {
   return (
     <nav className="navbar">
       <div className="nav-menu">
-        <button id="logoutBtn" className="btn btn-secondary" onClick={logout}>Logout</button>
+        <button id="logoutBtn" className="btn btn-primary" onClick={logout}>Logout</button>
       </div>
     </nav>
   );
