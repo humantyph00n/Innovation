@@ -9,6 +9,7 @@
  */
 interface Player {
   userID: number;
+  userName: string;
   response: any;
 }
 
@@ -50,16 +51,21 @@ export class GameManager {
 
   //============ PLAYER MANAGEMENT ============
 
-  public registerPlayer(userID: number, response: any) {
+  public registerPlayer(userID: number, userName: string, response: any) {
     // Only add if not already registered
     if (this.gmPlayers.findIndex(player => player.userID === userID) === -1) {
-      this.gmPlayers.push({ userID, response });
+      this.gmPlayers.push({ userID, userName, response });
       console.log(`[GameManager] Registered player ${userID}`);
     }
   }
 
   public deregisterPlayer(userID: number) {
     this.gmPlayers = this.gmPlayers.filter(player => player.userID !== userID);
+  }
+
+  public getPlayerName(userID: number): string {
+    const player = this.gmPlayers.find(p => p.userID === userID);
+    return player ? `Player${userID}` : "Unknown";
   }
 
   //============ TABLE MANAGEMENT ============
@@ -81,8 +87,9 @@ export class GameManager {
       table: {
         tableID: newTable.getTableID(),
         tableName: newTable.getTableName(),
+        creatorID: newTable.getControllerID(),
         maxSeats: newTable.getMaxSeats(),
-        creatorID: newTable.getControllerID()
+        currentPlayerCount: newTable.getPlayerCount()
       }
     };
     
@@ -111,43 +118,20 @@ export class GameManager {
   //     // this.gmPlayers.forEach(player => player.response.write(`data: ${JSON.stringify(newTable)}\n\n`));
   //   }
 
-  /**
-   * List all open tables (not started)
-   * @returns {array} Array of table summaries
-   */
+  // List all open tables (not started)
+  // @returns {array} Array of table summaries
+  
   public listOpenTables() {
     return this.gmTables.map(table => ({
       tableID: table.getTableID(),
       tableName: table.getTableName(),
       // Add any other properties you need
       maxSeats: table.getMaxSeats(),
-      creatorID: table.getControllerID()
+      currentPlayerCount: table.getPlayerCount(),
+      currentPlayerIDs: table.getPlayerIDs()
     }));
   };
 }
-    
-  //   const table = this.gmTables[index];
-  //   this.gmTables.splice(index, 1);
-    
-  //   console.log(`[GameManager] Deleted table ${tableID}`);
-  //   return true;
-  // }
-
-//   /**
-//    * List all active tables based on the user
-//    * @returns {array} Array of table summaries
-//    */
-//   listOpenTables() {
-//     return this.tables.filter(t => t.status === 'started' && t.play);
-//   }
-
-//   /**
-//    * List all open tables (not started)
-//    * @returns {array} Array of table summaries
-//    */
-//   listOpenTables() {
-//     return this.tables.filter(t => t.status === 'waiting');
-//   }
 
 //   /**
 //    * Get table details

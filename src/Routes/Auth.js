@@ -14,14 +14,9 @@ mongoose.connect(process.env.MONGODB_URI).then()
 
 // User Schema
 const userSchema = new mongoose.Schema({
-    userStatus: {
-        type: String,
-        enum: ['active', 'suspended', 'banned'],
-        default: 'active'
-    },
-    statusStart: {
-        type: Date,
-        default: Date.now
+    userID: {
+        type: Number,
+        unique: true
     },
     username: {
         type: String,
@@ -43,6 +38,15 @@ const userSchema = new mongoose.Schema({
         minlength: 8
     },
     createdAt: {
+        type: Date,
+        default: Date.now
+    },
+    userStatus: {
+        type: String,
+        enum: ['active', 'suspended', 'banned'],
+        default: 'active'
+    },
+    statusStart: {
         type: Date,
         default: Date.now
     }
@@ -175,11 +179,8 @@ authRouter.post('/login', async (req, res) => {
     req.session.userID = user.id;
     req.session.username = username;
 
-    // Register player in GameManager for SSE
-    //req.app.locals.gameManager.registerPlayer(user._id, res);
-
     // Respond with success
-    res.json({ success: true, message: 'Logged in successfully', userID: user._id, username: user.username });
+    res.json({ success: true, message: 'Logged in successfully', userID: user.id, username: user.username });
   } catch (err) {
     console.error('Login error:', err);
     res.status(500).json({ success: false, message: 'Server error' });

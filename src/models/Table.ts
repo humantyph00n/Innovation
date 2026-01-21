@@ -48,20 +48,26 @@ export class Table {
         return this.tTableID; // return ID
     }
 
+    public getTableName(): string {
+        return this.tName;
+    }
+
     public getControllerID(): number {
         return this.tControllingPlayerId; // return ID
     }
 
-    public getTableName(): string {
-        return this.tName;
+    public getMaxSeats(): number {
+        return 5;// + this.tExpansions.length; // Default max seats
     }
 
     public getPlayerCount(): number {
         return this.tSeats.filter(seat => seat.playerId !== null).length;
     }
 
-    public getMaxSeats(): number {
-        return 5;// + this.tExpansions.length; // Default max seats
+    public getPlayerIDs(): number[] {
+        return this.tSeats
+            .filter(seat => seat.playerId !== null)
+            .map(seat => seat.playerId!) as number[];
     }
 
     // Check is player is already seated
