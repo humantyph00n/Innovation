@@ -10,6 +10,7 @@ export function useTableData(  ) {
     const fetchTableData = async () => {
       try {
         const response = await fetch('http://localhost:30128/api/tables', {
+          method: 'GET',
           credentials: 'include'
         });
         
@@ -36,11 +37,13 @@ export function useTableData(  ) {
     eventSource.onmessage = (event) => {
       const data = JSON.parse(event.data);
       setTables((tables) => { 
-        if (data.action === 'add') return [...tables, data.table];
-        if (data.action === 'remove') return tables.filter(t => t.tableID !== data.table.tableID);
-        // if (data.action === 'update') {
-        //   return tables.map(t => t.id === data.table.id ? data.table : t);
-        // }
+        if (data.action === 'add') 
+          return [...tables, data.table];
+        if (data.action === 'remove') 
+          return tables.filter(t => t.tableID !== data.table.tableID);
+        if (data.action === 'update') {
+          return tables.map(t => t.id === data.table.id ? data.table : t);
+        }
         return tables;
       });
     };

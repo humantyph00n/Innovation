@@ -5,12 +5,14 @@ import Header from "../Components/Header";
 import TableList from "../Components/TableList";
 
 // Custom hooks
+import { useTableData } from '../Hooks/useTableData';
 import { useCreateTableModal } from "../Hooks/useCreateTableModal";
 
 // Styles
 import "./Lobby.css";
 
 function Lobby() {
+  const { tables } = useTableData();
   const { openCreateTableModal } = useCreateTableModal();
 
   return (
@@ -22,14 +24,14 @@ function Lobby() {
           <div className="section-header">
             <h1>Joined tables</h1>
           </div>
-          <TableList />
+          <TableList tables={tables} />
         </div>
         <div className="lobby-content">
           <div className="section-header">
             <h1>Open tables</h1>
             <button onClick={openCreateTableModal} id="openModal" className="btn-icon-plus" aria-label="Create new table">+</button>
           </div>
-          <TableList />
+          <TableList tables={tables} />
         </div>
       </UI>
     </>

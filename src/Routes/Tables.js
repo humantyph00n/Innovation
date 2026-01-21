@@ -1,7 +1,5 @@
-/**
- * Tables Routes
- * Handles: create table, list tables, join table, leave table
- */
+// Tables Routes
+// Handles: create table, list tables, join table, leave table
 import express from 'express';
 
 const tablesRouter = express.Router();
@@ -15,10 +13,8 @@ const requireAuth = (req, res, next) => {
   }
 };
 
-/**
- * GET /api/tables/data
- * List all tables
- */
+// GET /api/tables/data
+// SSE endpoint for real-time table updates
 tablesRouter.get('/data', requireAuth, (req, res) => {
   res.writeHead(200, {
     'Content-Type': 'text/event-stream',
@@ -39,55 +35,8 @@ tablesRouter.get('/data', requireAuth, (req, res) => {
   });
 });
 
-/**
- * GET /api/tables
- * List all tables
- */
-tablesRouter.get('/', requireAuth, (req, res) => {
-  try {
-    const tables = req.app.locals.gameManager.listOpenTables();
-
-    res.json({
-      success: true,
-      tables,
-      count: tables.length,
-    });
-  } catch (err) {
-    console.error('List tables error:', err);
-    res.status(500).json({ success: false, message: 'Failed to list tables' });
-  }
-});
-
-/**
- * POST /api/tables
- * Create a new table
- * Body: { maxPlayers, expansions, teams, parley }
- */
-tablesRouter.post('/', requireAuth, (req, res) => {
-  try {
-    const { tableName } = req.body;
-    const tableId = req.app.locals.gameManager.createTable(
-      tableName,
-      req.session.userID
-    );
-
-    // Redirect to the table.html page with the table ID as a query parameter
-    res.json({
-      success: true,
-      action: 'add',
-      tableID: tableId,
-      tableName: tableName
-    });
-  } catch (err) {
-    console.error('Create table error:', err);
-    res.status(500).json({ success: false, message: 'Failed to create table' });
-  }
-});
-
-/**
- * GET /api/tables/:tableId
- * Get table details
- */
+// GET /api/tables/:tableId
+// Get table details
 tablesRouter.get('/:tableId', requireAuth, (req, res) => {
   try {
     const { tableId } = req.params;
@@ -107,10 +56,25 @@ tablesRouter.get('/:tableId', requireAuth, (req, res) => {
   }
 });
 
-/**
- * POST /api/tables/:tableId/join
- * Join a table
- */
+// GET /api/tables
+// List all tables
+tablesRouter.get('/', requireAuth, (req, res) => {
+  try {
+    const tables = req.app.locals.gameManager.listOpenTables();
+
+    res.json({
+      success: true,
+      tables,
+      count: tables.length,
+    });
+  } catch (err) {
+    console.error('List tables error:', err);
+    res.status(500).json({ success: false, message: 'Failed to list tables' });
+  }
+});
+
+// POST /api/tables/:tableId/join
+// Join a table
 tablesRouter.post('/:tableId/join', requireAuth, (req, res) => {
   try {
     const { tableId } = req.params;
@@ -135,10 +99,8 @@ tablesRouter.post('/:tableId/join', requireAuth, (req, res) => {
   }
 });
 
-/**
- * POST /api/tables/:tableId/leave
- * Leave a table
- */
+// POST /api/tables/:tableId/leave
+// Leave a table
 tablesRouter.post('/:tableId/leave', requireAuth, (req, res) => {
   try {
     const { tableId } = req.params;
@@ -156,6 +118,30 @@ tablesRouter.post('/:tableId/leave', requireAuth, (req, res) => {
   } catch (err) {
     console.error('Leave table error:', err);
     res.status(500).json({ success: false, message: 'Failed to leave table' });
+  }
+});
+
+// POST /api/tables
+// Create a new table
+// Body: { maxPlayers, expansions, teams, parley }
+tablesRouter.post('/', requireAuth, (req, res) => {
+  try {
+    const { tableName } = req.body;
+    const tableId = req.app.locals.gameManager.createTable(
+      tableName,
+      req.session.userID
+    );
+
+    // Redirect to the table.html page with the table ID as a query parameter
+    res.json({
+      success: true,
+      action: 'add',
+      tableID: tableId,
+      tableName: tableName
+    });
+  } catch (err) {
+    console.error('Create table error:', err);
+    res.status(500).json({ success: false, message: 'Failed to create table' });
   }
 });
 

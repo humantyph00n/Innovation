@@ -1,11 +1,8 @@
-
-import { useTableData } from '../Hooks/useTableData';
+// Custom components
 import List from "./List";
 import Table from "./Table";
 
-function TableList() {
-  const { tables } = useTableData();
-
+function TableList({ tables }) {
   return (
     <List>
       {tables.length > 0 ? (
