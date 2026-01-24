@@ -75,7 +75,7 @@ async function restoreServerState() {
 
 // Initialize session with MongoDB check
 initializeSession().then(() => {
-  console.log('Session middleware initialized with MongoDB store');
+  console.log('[Server] Session middleware initialized with MongoDB store');
 
   // Make manager available to routes (via server.locals)
   server.locals.gameManager = GameManager.getInstance();
@@ -90,7 +90,7 @@ initializeSession().then(() => {
 
   // Start server
   server.listen(process.env.PORT || 30128, () => {
-    console.log(`Server running on http://localhost:${process.env.PORT || 30128}`);
+    console.log(`[Server] Server running on http://localhost:${process.env.PORT || 30128}`);
   });
   
 }).catch((error) => {

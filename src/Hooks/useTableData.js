@@ -48,10 +48,10 @@ export function useTableData(  ) {
       });
     };
 
-    // eventSource.onerror = (error) => {
-    //   console.error('SSE error:', error);
-    //   eventSource.close();
-    // };
+    eventSource.onerror = (e) => {
+      console.error("[SSE] An error occurred while attempting to connect /tables/data.", e);
+      eventSource.close();
+    };
 
     return () => { 
       eventSource.close(); 

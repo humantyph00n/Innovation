@@ -26,11 +26,11 @@ tablesRouter.get('/data', requireAuth, (req, res) => {
 
   res.write(data);
 
-  console.log(`${req.session.userID} Connection opened`);
+  console.log(`[Table] Connection opened to ${req.session.username} (${req.session.userID})`);
   req.app.locals.gameManager.registerPlayer(req.session.userID, req.session.username, res);
 
   req.on('close', () => {
-    console.log(`${req.session.userID} Connection closed`);
+    console.log(`[Table] Connection closed to ${req.session.username} (${req.session.userID})`);
     req.app.locals.gameManager.deregisterPlayer(req.session.userID);
   });
 });

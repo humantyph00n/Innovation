@@ -55,17 +55,20 @@ export class GameManager {
     // Only add if not already registered
     if (this.gmPlayers.findIndex(player => player.userID === userID) === -1) {
       this.gmPlayers.push({ userID, userName, response });
-      console.log(`[GameManager] Registered player ${userID}`);
+      console.log(`[GameManager] Registered player ${userName} (${userID})`);
     }
   }
 
   public deregisterPlayer(userID: number) {
-    this.gmPlayers = this.gmPlayers.filter(player => player.userID !== userID);
+    if (this.gmPlayers.findIndex(player => player.userID === userID) !== -1) {
+      this.gmPlayers = this.gmPlayers.filter(player => player.userID !== userID);
+      console.log(`[GameManager] Deregistered player ${userID}`);
+    }
   }
 
   public getPlayerName(userID: number): string {
     const player = this.gmPlayers.find(p => p.userID === userID);
-    return player ? `Player${userID}` : "Unknown";
+    return player ? player.userName : "Unknown";
   }
 
   //============ TABLE MANAGEMENT ============
@@ -76,8 +79,14 @@ export class GameManager {
    * @param {number} creatorID - User creating the table
    */
   public createTable(tableName: string, creatorID: number) {
+    // TODO: Validate table name, check for duplicates, limit total tables any one player can create, etc.
+    
     const newTable = new Table(this.gmTableCounter++, tableName, creatorID);
 
+    // Creator automatically joins the table
+    newTable.joinTable(creatorID, this.getPlayerName(creatorID));
+
+    // Register the new table
     this.gmTables.push(newTable);
     console.log(`[GameManager] Created table ${tableName} (ID: ${newTable.getTableID()})`);
 
@@ -107,8 +116,23 @@ export class GameManager {
    * @returns {boolean} Success status
    */
   public deleteTable(tableID: number) {
+    // TODO: Validate table exists
+
     this.gmTables = this.gmTables.filter(table => table.getTableID() !== tableID);
     console.log(`[GameManager] Deleted table ${tableID}`);
+
+    // Send table deletion event to all connected players
+    const tableData = {
+      action: 'remove',
+      table: {
+        tableID: tableID
+      }
+    };
+    
+    this.gmPlayers.forEach(player => {
+      console.log(`[GameManager] Sending table deletion event to player ${player.userID}`);
+      player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
+    });
 
     return true;
   }
