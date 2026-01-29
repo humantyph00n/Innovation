@@ -1,6 +1,10 @@
 // React imports
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 
+// Context imports
+import { AuthProvider } from './Context/AuthContext'
+import { ModalProvider } from './Context/ModalContext'
+
 // Page imports
 import Login from './Pages/Login'
 import Register from './Pages/Register'
@@ -12,10 +16,6 @@ import Lobby from './Pages/Lobby'
 // Custom components
 import ProtectedRoute from './Components/ProtectedRoute'
 import Modal from './Components/Modal'
-
-// Context imports
-import { AuthProvider } from './Context/AuthContext'
-import { ModalProvider } from './Context/ModalContext'
 
 // Styles
 import './Innovation.css'

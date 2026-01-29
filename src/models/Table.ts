@@ -69,16 +69,16 @@ export class Table {
     }
 
     // Join the table
-    public joinTable(playerId: number, playerName: string): boolean {
+    public joinTable(playerId: number, playerName: string)  {
         // Check if player already seated
         if ( this.tSeats.some(seat => seat.playerId === playerId) ) {
-            return false;
+            return { success: false, message: 'You are already seated at this table' };
         }
         
         // Find first empty seat
         const emptySeatIndex = this.tSeats.findIndex(seat => seat.playerId === null);
         if (emptySeatIndex === -1) {
-            return false; // No empty seats
+            return { success: false, message: 'No seats available at this table' };
         }
         
         // Seat the player
@@ -93,10 +93,10 @@ export class Table {
     }
 
     // Leave the table
-    public leaveTable(playerId: number): boolean {
+    public leaveTable(playerId: number) {
         const seatIndex = this.tSeats.findIndex(seat => seat.playerId === playerId);
         if (seatIndex === -1) {
-            return false; // Player not at table
+            return { success: false, message: 'You aren\'t seated at this table' };
         }
         
         // Clear the seat

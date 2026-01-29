@@ -1,12 +1,18 @@
 import "./Table.css";
 
 import { useOpenTableModal } from "../Hooks/useOpenTableModal";
+import { useJoinedTableModal } from "../Hooks/useJoinedTableModal";
 
-export default function Table({ tableName, tableID, onClick }) {
+export default function Table({ tableName, tableID, onClick, isJoined = false }) {
   const { openTableModal } = useOpenTableModal();
+  const { joinedTableModal } = useJoinedTableModal();
 
   const handleClick = () => {
-    openTableModal(tableID);
+    if (isJoined) {
+      joinedTableModal(tableID);
+    } else {
+      openTableModal(tableID);
+    }
   };
 
   return (

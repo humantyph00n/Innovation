@@ -101,7 +101,10 @@ tablesRouter.post('/:tableID/join', requireAuth, (req, res) => {
 tablesRouter.post('/:tableID/leave', requireAuth, (req, res) => {
   try {
     const { tableID } = req.params;
-    const result = req.app.locals.gameManager.leaveTable(parseInt(tableID, 10), req.session.userID);
+    const result = req.app.locals.gameManager.leaveTable(
+      parseInt(tableID, 10), 
+      req.session.userID
+    );
 
     if (!result.success) {
       return res.status(400).json(result);
@@ -109,8 +112,7 @@ tablesRouter.post('/:tableID/leave', requireAuth, (req, res) => {
 
     res.json({
       success: true,
-      tableID,
-      message: result.message,
+      tableName: result.tableName
     });
   } catch (err) {
     console.error('Leave table error:', err);

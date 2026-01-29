@@ -208,42 +208,49 @@ export class GameManager {
     });
     return { success: true, message: 'Joined table' };
   }
+
+  /**
+   * Leave a table
+   * @param {string} tableID
+   * @param {number} userID
+   * @returns {object} { success: bool, message: string }
+   */
+  public leaveTable(tableID: number, userID: number) {
+    const table = this.gmTables.find(t => t.getTableID() === tableID);
+    
+    if (!table) {
+      return { success: false, message: 'Table not found' };
+    }
+
+    if (!table.getPlayerIDs().some(p => p === userID)) {
+      return { success: false, message: 'You aren\'t seated at this table' };
+    }
+
+    table.leaveTable(userID);
+
+    //TODO: If table is empty after player leaves, consider deleting it
+
+    console.log(`[GameManager] ${this.getPlayerName(userID)} left table ${tableID}`);
+
+    // Send table creation event to all connected players
+    const tableData = {
+      action: 'update',
+      table: {
+        tableID: table.getTableID(),
+        tableName: table.getTableName(),
+        maxSeats: table.getMaxSeats(),
+        currentPlayerCount: table.getPlayerCount(),
+        currentPlayerIDs: table.getPlayerIDs()
+      }
+    };
+    
+    this.gmPlayers.forEach(player => {
+      console.log(`[GameManager] Sending table update event to player ${player.userID}`);
+      player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
+    });
+    return { success: true, message: 'Left table', tableName: table.getTableName()};
+  }
 }
-
-//   /**
-//    * Leave a table
-//    * @param {string} tableID
-//    * @param {number} userID
-//    * @returns {object} { success: bool, message: string }
-//    */
-//   leaveTable(tableID, userID) {
-//     const table = this.tables.get(tableID);
-//     if (!table) {
-//       return { success: false, message: 'Table not found' };
-//     }
-
-//     const playerIndex = table.players.findIndex(p => p.userID === userID);
-//     if (playerIndex === -1) {
-//       return { success: false, message: 'You are not at this table' };
-//     }
-
-//     table.players.splice(playerIndex, 1);
-//     table.gameConfig.players.splice(playerIndex, 1);
-
-//     // If creator left and table hasn't started, pass control to next player
-//     if (userID === table.creatoruserID && table.status === 'waiting') {
-//       if (table.players.length > 0) {
-//         table.creatoruserID = table.players[0].userID;
-//         table.creatorName = table.players[0].username;
-//       } else {
-//         // No one left, cleanup
-//         this.tables.delete(tableID);
-//       }
-//     }
-
-//     console.log(`[GameManager] Player left table ${tableID}`);
-//     return { success: true, message: 'Left table' };
-//   }
 
 //   /**
 //    * ============ GAME LIFECYCLE ============
