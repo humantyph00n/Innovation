@@ -16,16 +16,16 @@ const requireAuth = (req, res, next) => {
 };
 
 /**
- * POST /api/games/:tableId/start
+ * POST /api/games/:tableID/start
  * Start a game from a table
  * Only the table creator can start
  */
-router.post('/:tableId/start', requireAuth, async (req, res) => {
+router.post('/:tableID/start', requireAuth, async (req, res) => {
   try {
-    const { tableId } = req.params;
+    const { tableID } = req.params;
     const gameManager = req.app.locals.gameManager;
 
-    const result = gameManager.startGame(tableId, req.session.userID);
+    const result = gameManager.startGame(tableID, req.session.userID);
 
     if (!result.success) {
       return res.status(400).json(result);

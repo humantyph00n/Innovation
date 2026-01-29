@@ -33,7 +33,7 @@ export function useOpenTableModal() {
 
       if (response.ok) {
         closeModal();
-        console.log('Table creation successful');
+        console.log(`Join table ${data.tableName} successful`);
         // setMessage({ text: 'Table creation successful! Redirecting...', type: 'success' });
         return { success: true, data };
       } else {

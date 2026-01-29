@@ -36,13 +36,17 @@ export function useTableData(  ) {
 
     eventSource.onmessage = (event) => {
       const data = JSON.parse(event.data);
-      setTables((tables) => { 
-        if (data.action === 'add') 
+      setTables((tables) => {
+        if (data.action === 'list') {
+          // Initial table list from server
+          return data.tables || [];
+        }
+        if (data.action === 'add')
           return [...tables, data.table];
-        if (data.action === 'remove') 
+        if (data.action === 'remove')
           return tables.filter(t => t.tableID !== data.table.tableID);
         if (data.action === 'update') {
-          return tables.map(t => t.id === data.table.id ? data.table : t);
+          return tables.map(t => t.tableID === data.table.tableID ? data.table : t);
         }
         return tables;
       });

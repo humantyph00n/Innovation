@@ -96,9 +96,9 @@ export class GameManager {
       table: {
         tableID: newTable.getTableID(),
         tableName: newTable.getTableName(),
-        creatorID: newTable.getControllerID(),
         maxSeats: newTable.getMaxSeats(),
-        currentPlayerCount: newTable.getPlayerCount()
+        currentPlayerCount: newTable.getPlayerCount(),
+        currentPlayerIDs: newTable.getPlayerIDs()
       }
     };
     
@@ -107,7 +107,7 @@ export class GameManager {
       player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
     });
 
-    return newTable.getTableID();
+    return tableData.table;
   }
 
   /**
@@ -155,7 +155,6 @@ export class GameManager {
       currentPlayerIDs: table.getPlayerIDs()
     }));
   };
-}
 
 //   /**
 //    * Get table details
@@ -166,36 +165,50 @@ export class GameManager {
 //     return this.tables.get(tableID) || null;
 //   }
 
-//   /**
-//    * Join an existing table
-//    * @param {string} tableID
-//    * @param {number} userID
-//    * @returns {object} { success: bool, message: string }
-//    */
-//   joinTable(tableID, userID) {
-//     const table = this.tables.get(tableID);
-//     if (!table) {
-//       return { success: false, message: 'Table not found' };
-//     }
+  /**
+   * Join an existing table
+   * @param {string} tableID
+   * @param {number} userID
+   * @returns {object} { success: bool, message: string }
+   */
+  public joinTable(tableID: number, userID: number) {
+    const table = this.gmTables.find(t => t.getTableID() === tableID);
+    
+    if (!table) {
+      return { success: false, message: 'Table not found' };
+    }
 
-//     if (table.players.length >= table.maxPlayers) {
-//       return { success: false, message: 'Table is full' };
-//     }
+    if (table.getPlayerIDs().some(p => p === userID)) {
+      return { success: false, message: 'You are already seated at this table' };
+    }
 
-//     if (table.players.some(p => p.userID === userID)) {
-//       return { success: false, message: 'You are already seated at this table' };
-//     }
+    if (table.getPlayerCount() == table.getMaxSeats()) {
+      return { success: false, message: 'Table is full' };
+    }
 
-//     if (table.status !== 'waiting') {
-//       return { success: false, message: 'Table is not accepting new players' };
-//     }
+    table.joinTable(userID, this.getPlayerName(userID));
 
-//     table.players.push({ userID, username, joinedAt: new Date() });
-//     table.gameConfig.players.push(userID);
+    console.log(`[GameManager] ${this.getPlayerName(userID)} joined table ${tableID}`);
 
-//     console.log(`[GameManager] ${username} joined table ${tableID}`);
-//     return { success: true, message: 'Joined table' };
-//   }
+    // Send table creation event to all connected players
+    const tableData = {
+      action: 'update',
+      table: {
+        tableID: table.getTableID(),
+        tableName: table.getTableName(),
+        maxSeats: table.getMaxSeats(),
+        currentPlayerCount: table.getPlayerCount(),
+        currentPlayerIDs: table.getPlayerIDs()
+      }
+    };
+    
+    this.gmPlayers.forEach(player => {
+      console.log(`[GameManager] Sending table update event to player ${player.userID}`);
+      player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
+    });
+    return { success: true, message: 'Joined table' };
+  }
+}
 
 //   /**
 //    * Leave a table

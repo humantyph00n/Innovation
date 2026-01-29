@@ -38,6 +38,16 @@ function Lobby() {
         <Header />
         <div className="lobby-content">
           <div className="section-header">
+            <h1>Awaiting actions</h1>
+          </div>
+        </div>
+        <div className="lobby-content">
+          <div className="section-header">
+            <h1>Active games</h1>
+          </div>
+        </div>
+        <div className="lobby-content">
+          <div className="section-header">
             <h1>Joined tables</h1>
           </div>
           <TableList tables={joinedTables} />

@@ -11,7 +11,7 @@ interface TableSeat {
 export class Table {
     accessor tTableID: number;
     accessor tName: string;
-    private tControllingPlayerId: number;
+    private tControllingPlayerID: number;
     private tSeats: TableSeat[];
     // private tExpansions: CardSet[];
     // private tTeams: boolean;
@@ -23,8 +23,8 @@ export class Table {
         creatorID: number
     ) {
         this.tTableID = tableID;
-        this.tControllingPlayerId = creatorID;
         this.tName = tableName;
+        this.tControllingPlayerID = creatorID;
         // this.tExpansions = [];
         // this.tTeams = false;
         // this.tParley = false;
@@ -35,13 +35,6 @@ export class Table {
             playerName: null,
             joinedAt: null
         }));
-        
-        // Creator automatically takes first seat
-        this.tSeats[0] = {
-            playerId: creatorID,
-            playerName: "creatorName",
-            joinedAt: new Date()
-        };
     }
 
     public getTableID(): number {
@@ -53,7 +46,7 @@ export class Table {
     }
 
     public getControllerID(): number {
-        return this.tControllingPlayerId; // return ID
+        return this.tControllingPlayerID; // return ID
     }
 
     public getMaxSeats(): number {
@@ -114,7 +107,7 @@ export class Table {
         };
         
         // Handle controller leaving
-        if (playerId === this.tControllingPlayerId) {
+        if (playerId === this.tControllingPlayerID) {
             this.passControl();
         }
         
@@ -128,7 +121,7 @@ export class Table {
         
         if (occupiedSeats.length > 0) {
             // Transfer control to player who's been there longest
-            this.tControllingPlayerId = occupiedSeats.reduce((oldest, current) => {
+            this.tControllingPlayerID = occupiedSeats.reduce((oldest, current) => {
                 if (!oldest.joinedAt) return current;
                 if (!current.joinedAt) return oldest;
                 return current.joinedAt < oldest.joinedAt ? current : oldest;

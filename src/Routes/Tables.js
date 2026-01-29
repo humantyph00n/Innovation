@@ -35,12 +35,12 @@ tablesRouter.get('/data', requireAuth, (req, res) => {
   });
 });
 
-// GET /api/tables/:tableId
+// GET /api/tables/:tableID
 // Get table details
-tablesRouter.get('/:tableId', requireAuth, (req, res) => {
+tablesRouter.get('/:tableID', requireAuth, (req, res) => {
   try {
-    const { tableId } = req.params;
-    const table = req.app.locals.gameManager.getTable(tableId);
+    const { tableID } = req.params;
+    const table = req.app.locals.gameManager.getTable(parseInt(tableID, 10));
 
     if (!table) {
       return res.status(404).json({ success: false, message: 'Table not found' });
@@ -73,15 +73,14 @@ tablesRouter.get('/', requireAuth, (req, res) => {
   }
 });
 
-// POST /api/tables/:tableId/join
+// POST /api/tables/:tableID/join
 // Join a table
-tablesRouter.post('/:tableId/join', requireAuth, (req, res) => {
+tablesRouter.post('/:tableID/join', requireAuth, (req, res) => {
   try {
-    const { tableId } = req.params;
+    const { tableID } = req.params;
     const result = req.app.locals.gameManager.joinTable(
-      tableId,
-      req.session.userID,
-      req.session.username
+      parseInt(tableID, 10),
+      req.session.userID
     );
 
     if (!result.success) {
@@ -89,9 +88,7 @@ tablesRouter.post('/:tableId/join', requireAuth, (req, res) => {
     }
 
     res.json({
-      success: true,
-      tableId,
-      message: result.message,
+      success: true
     });
   } catch (err) {
     console.error('Join table error:', err);
@@ -99,12 +96,12 @@ tablesRouter.post('/:tableId/join', requireAuth, (req, res) => {
   }
 });
 
-// POST /api/tables/:tableId/leave
+// POST /api/tables/:tableID/leave
 // Leave a table
-tablesRouter.post('/:tableId/leave', requireAuth, (req, res) => {
+tablesRouter.post('/:tableID/leave', requireAuth, (req, res) => {
   try {
-    const { tableId } = req.params;
-    const result = req.app.locals.gameManager.leaveTable(tableId, req.session.userID);
+    const { tableID } = req.params;
+    const result = req.app.locals.gameManager.leaveTable(parseInt(tableID, 10), req.session.userID);
 
     if (!result.success) {
       return res.status(400).json(result);
@@ -112,7 +109,7 @@ tablesRouter.post('/:tableId/leave', requireAuth, (req, res) => {
 
     res.json({
       success: true,
-      tableId,
+      tableID,
       message: result.message,
     });
   } catch (err) {
@@ -127,16 +124,16 @@ tablesRouter.post('/:tableId/leave', requireAuth, (req, res) => {
 tablesRouter.post('/', requireAuth, (req, res) => {
   try {
     const { tableName } = req.body;
-    const tableId = req.app.locals.gameManager.createTable(
+    const table = req.app.locals.gameManager.createTable(
       tableName,
       req.session.userID
     );
 
-    // Redirect to the table.html page with the table ID as a query parameter
+    // 
     res.json({
       success: true,
       action: 'add',
-      tableID: tableId,
+      tableID: table.id,
       tableName: tableName
     });
   } catch (err) {
