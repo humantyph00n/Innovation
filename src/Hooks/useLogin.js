@@ -48,7 +48,7 @@ export function useLogin() {
     } catch (error) {
       showError('Error', 'An error occurred during login. Please try again.');
       console.error('Login error:', error);
-      return { success: false, error: 'An unexpected error occurred' };
+      return { success: false, message: 'An unexpected error occurred' };
     }
   };
 

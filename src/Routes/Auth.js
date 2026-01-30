@@ -10,7 +10,7 @@ const authRouter = express.Router();
 
 // MongoDB connection
 mongoose.connect(process.env.MONGODB_URI).then()
-  .catch(err => console.error('MongoDB connection error:', err));
+  .catch(error => console.error('MongoDB connection error:', error));
 
 // User Schema
 const userSchema = new mongoose.Schema({
@@ -137,10 +137,10 @@ authRouter.post('/register', async (req, res) => {
     req.session.userID = user._id;
     req.session.username = user.username;
 
-    res.json({ success: true, message: 'Registered successfully', userID: user._id, username: user.username });
-  } catch (err) {
-    console.error('Register error:', err);
-    res.status(500).json({ success: false, message: 'Server error: ' + err.message });
+    return res.status(200).json({ success: true, message: 'Registered successfully', userID: user._id, username: user.username });
+  } catch (error) {
+    console.error('Register error:', error);
+    return res.status(500).json({ success: false, message: 'Server error: ' + error.message });
   }
 });
 
@@ -161,7 +161,10 @@ authRouter.post('/login', async (req, res) => {
     });
 
     if (!user) {
-      return res.status(401).json({ error: 'Invalid credentials' });
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid credentials'
+      });
     }
 
     // Suspended/Banned check;
@@ -172,7 +175,10 @@ authRouter.post('/login', async (req, res) => {
     // Check password
     const isValidPassword = await bcrypt.compare(password, user.password);
     if (!isValidPassword) {
-      return res.status(401).json({ error: 'Invalid credentials' });
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid credentials'
+      });
     }
 
     // Set session
@@ -180,25 +186,22 @@ authRouter.post('/login', async (req, res) => {
     req.session.username = username;
 
     // Respond with success
-    res.json({ success: true, message: 'Logged in successfully', userID: user.id, username: user.username });
-  } catch (err) {
-    console.error('Login error:', err);
-    res.status(500).json({ success: false, message: 'Server error' });
+    return res.status(200).json({ success: true, message: 'Logged in successfully', userID: user.id, username: user.username });
+  } catch (error) {
+    console.error('Login error:', error);
+    return res.status(500).json({ success: false, message: 'Server error: ' + error.message });
   }
 });
 
 // POST /api/auth/logout
 // Log out the current user
 authRouter.post('/logout', (req, res) => {
-  const userID = req.session.userID;
-  console.log(`Session to be destroyed: ${req.session}`);
-  req.session.destroy(err => {
-    if (err) {
-      console.error('Logout error:', err);
+  req.session.destroy(error => {
+    if (error) {
+      console.error('Logout error:', error);
       return res.status(500).json({ success: false, message: 'Logout failed' });
     }
-    // req.app.locals.gameManager.deregisterPlayer(userID);
-    res.json({ success: true, message: 'Logged out successfully' });
+    return res.status(200).json({ success: true, message: 'Logged out successfully' });
   });
 });
 
@@ -207,14 +210,20 @@ authRouter.post('/logout', (req, res) => {
 authRouter.get('/user', async (req, res) => {
   // Check authentication inline
   if (!req.session.userID) {
-    return res.status(401).json({ error: 'Please sign in' });
+    return res.status(401).json({
+        success: false,
+        message: 'Please sign in'
+      });
   }
   
   try {
     const user = await User.findById(req.session.userID).select('-password');
-    res.json(user);
+    return res.status(200).json(user);
   } catch (error) {
-    res.status(500).json({ error: 'Failed to fetch user data' });
+    return res.status(500).json({
+        success: false,
+        message: 'Failed to fetch user data'
+      });
   }
 });
 
@@ -222,13 +231,16 @@ authRouter.get('/user', async (req, res) => {
 // Check authentication status
 authRouter.get('/check', (req, res) => {
   if (req.session.userID) {
-    res.json({
+    return res.status(200).json({
       authenticated: true,
       username: req.session.username,
       userID: req.session.userID
     });
   } else {
-    res.json({ authenticated: false });
+    return res.status(401).json({
+        success: false,
+        message: 'Please sign in'
+      });
   }
 });
 

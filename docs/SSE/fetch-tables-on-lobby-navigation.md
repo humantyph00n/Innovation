@@ -36,9 +36,9 @@ export default function Tables() {
         if (data.success) {
           setTables(data.tables || []);
         }
-      } catch (err) {
-        console.error('Error fetching tables:', err);
-        setError(err.message);
+      } catch (error) {
+        console.error('Error fetching tables:', error);
+        setError(error.message);
       } finally {
         setLoading(false);
       }

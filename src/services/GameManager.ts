@@ -311,10 +311,10 @@ export class GameManager {
 
 //       console.log(`[GameManager] Started game ${gameId} from table ${tableID}`);
 //       return { success: true, gameId, message: 'Game started' };
-//     } catch (err) {
-//       console.error(`[GameManager] Error starting game:`, err);
+//     } catch (error) {
+//       console.error(`[GameManager] Error starting game:`, error);
 //       table.status = 'waiting'; // Revert
-//       return { success: false, message: `Failed to start game: ${err.message}` };
+//       return { success: false, message: `Failed to start game: ${error.message}` };
 //     }
 //   }
 
@@ -517,9 +517,9 @@ export class GameManager {
 //           game.currentTurn += 1;
 //         }
 
-//       } catch (err) {
-//         console.error(`[GameManager] Error in PlayerInterface method:`, err);
-//         result = { success: false, message: `Action failed: ${err.message}` };
+//       } catch (error) {
+//         console.error(`[GameManager] Error in PlayerInterface method:`, error);
+//         result = { success: false, message: `Action failed: ${error.message}` };
 //       }
 
 //       // Mark state as dirty if action succeeded
@@ -528,9 +528,9 @@ export class GameManager {
 //       }
 
 //       return result;
-//     } catch (err) {
-//       console.error(`[GameManager] Error executing action ${action}:`, err);
-//       return { success: false, message: `Action failed: ${err.message}` };
+//     } catch (error) {
+//       console.error(`[GameManager] Error executing action ${action}:`, error);
+//       return { success: false, message: `Action failed: ${error.message}` };
 //     }
 //   }
 
@@ -553,9 +553,9 @@ export class GameManager {
 //       // TODO: Serialize gameState and save to DB
 //       console.log(`[GameManager] Saved game ${gameId}`);
 //       return { success: true, message: 'Game saved' };
-//     } catch (err) {
-//       console.error(`[GameManager] Error saving game:`, err);
-//       return { success: false, message: `Failed to save game: ${err.message}` };
+//     } catch (error) {
+//       console.error(`[GameManager] Error saving game:`, error);
+//       return { success: false, message: `Failed to save game: ${error.message}` };
 //     }
 //   }
 
@@ -569,9 +569,9 @@ export class GameManager {
 //       // TODO: Load game snapshot from DB and restore
 //       console.log(`[GameManager] Restored game ${gameId}`);
 //       return { success: true, message: 'Game restored' };
-//     } catch (err) {
-//       console.error(`[GameManager] Error restoring game:`, err);
-//       return { success: false, message: `Failed to restore game: ${err.message}` };
+//     } catch (error) {
+//       console.error(`[GameManager] Error restoring game:`, error);
+//       return { success: false, message: `Failed to restore game: ${error.message}` };
 //     }
 //   }
 
@@ -605,9 +605,9 @@ export class GameManager {
 
 //       console.log(`[GameManager] Ended game ${gameId}`);
 //       return { success: true, message: 'Game ended' };
-//     } catch (err) {
-//       console.error(`[GameManager] Error ending game:`, err);
-//       return { success: false, message: `Failed to end game: ${err.message}` };
+//     } catch (error) {
+//       console.error(`[GameManager] Error ending game:`, error);
+//       return { success: false, message: `Failed to end game: ${error.message}` };
 //     }
 //   }
 

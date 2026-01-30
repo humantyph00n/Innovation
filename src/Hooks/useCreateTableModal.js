@@ -49,13 +49,13 @@ export function useCreateTableModal() {
         // setMessage({ text: 'Table creation successful! Redirecting...', type: 'success' });
         return { success: true, data };
       } else {
-        showError('Error', data.error || 'Failed to create table', { autoClose: 2500 });
-        return { success: false, error: data.error };
+        showError('Error', data.message || 'Failed to create table', { autoClose: 2500 });
+        return { success: false, message: data.message || 'Failed to create table'};
       }
     } catch (error) {
       showError('Error', 'Network error. Please try again.', { autoClose: 2500 });
       console.error('Table creation error:', error);
-      return { success: false, error: 'Network error' };
+      return { success: false, message: 'Network error' };
     }
   };
 

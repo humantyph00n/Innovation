@@ -28,8 +28,8 @@
 //         let parsed: any;
 //         try {
 //             parsed = JSON.parse(raw);
-//         } catch (err) {
-//             throw new Error(`Failed to parse JSON from ${filePath}: ${err}`);
+//         } catch (error) {
+//             throw new Error(`Failed to parse JSON from ${filePath}: ${error}`);
 //         }
 
 //         if (!parsed || !Array.isArray(parsed.cards)) {

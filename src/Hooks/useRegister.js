@@ -35,7 +35,7 @@ export function useRegister() {
     // Validate password confirmation
     if (formData.password !== formData.confirmPassword) {
       showError('Registration failed', 'Passwords do not match', { autoClose: 2500 });
-      return { success: false, error: 'Passwords do not match' };
+      return { success: false, message: 'Passwords do not match' };
     }
 
     try {
@@ -54,7 +54,7 @@ export function useRegister() {
     } catch (error) {
       showError('Error', 'An error occurred during registration. Please try again.', { autoClose: 2500 });
       console.error('Registration error:', error);
-      return { success: false, error: 'An unexpected error occurred' };
+      return { success: false, message: 'An unexpected error occurred' };
     }
   };
 

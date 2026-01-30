@@ -79,9 +79,9 @@ export const AuthProvider = ({ children }) => {
         return { success: true, destination, user: data };
       }
       
-      return { success: false, error: data.error || 'Login failed' };
+      return { success: false, message: data.message || 'Login failed' };
     } catch (error) {
-      return { success: false, error: 'Network error' };
+      return { success: false, message: 'Network error' };
     }
   };
 
@@ -103,9 +103,9 @@ export const AuthProvider = ({ children }) => {
         return { success: true, user: data };
       }
       
-      return { success: false, error: data.message || 'Registration failed' };
+      return { success: false, message: data.message || 'Registration failed' };
     } catch (error) {
-      return { success: false, error: 'Network error' };
+      return { success: false, message: 'Network error' };
     }
   };
 

@@ -36,9 +36,9 @@ router.post('/:tableID/start', requireAuth, async (req, res) => {
       gameId: result.gameId,
       message: result.message,
     });
-  } catch (err) {
-    console.error('Start game error:', err);
-    res.status(500).json({ success: false, message: 'Failed to start game' });
+  } catch (error) {
+    console.error('Start game error:', error);
+    res.status(500).json({ success: false, message: 'Failed to start game: ' + error.message });
   }
 });
 
@@ -69,9 +69,9 @@ router.get('/:gameId', requireAuth, (req, res) => {
         createdAt: game.createdAt,
       },
     });
-  } catch (err) {
-    console.error('Get game error:', err);
-    res.status(500).json({ success: false, message: 'Failed to get game' });
+  } catch (error) {
+    console.error('Get game error:', error);
+    res.status(500).json({ success: false, message: 'Failed to get game: ' + error.message });
   }
 });
 
@@ -94,9 +94,9 @@ router.get('/:gameId/player-view', requireAuth, (req, res) => {
       success: true,
       gameState,
     });
-  } catch (err) {
-    console.error('Get player view error:', err);
-    res.status(500).json({ success: false, message: 'Failed to get game state' });
+  } catch (error) {
+    console.error('Get player view error:', error);
+    res.status(500).json({ success: false, message: 'Failed to get game state: ' + error.message });
   }
 });
 
@@ -121,9 +121,9 @@ router.post('/:gameId/end', requireAuth, async (req, res) => {
       success: true,
       message: result.message,
     });
-  } catch (err) {
-    console.error('End game error:', err);
-    res.status(500).json({ success: false, message: 'Failed to end game' });
+  } catch (error) {
+    console.error('End game error:', error);
+    res.status(500).json({ success: false, message: 'Failed to end game: ' + error.message });
   }
 });
 
@@ -141,9 +141,9 @@ router.get('/', requireAuth, (req, res) => {
       games,
       count: games.length,
     });
-  } catch (err) {
-    console.error('List games error:', err);
-    res.status(500).json({ success: false, message: 'Failed to list games' });
+  } catch (error) {
+    console.error('List games error:', error);
+    res.status(500).json({ success: false, message: 'Failed to list games: ' + error.message });
   }
 });
 

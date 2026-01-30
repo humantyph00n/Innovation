@@ -22,8 +22,8 @@ export function useTableData(  ) {
         if (data.success) {
           setTables(data.tables || []);
         }
-      } catch (err) {
-        console.error('Error fetching tables:', err);
+      } catch (error) {
+        console.error('Error fetching tables:', error);
       }
     };
 

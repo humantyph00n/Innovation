@@ -46,13 +46,13 @@ tablesRouter.get('/:tableID', requireAuth, (req, res) => {
       return res.status(404).json({ success: false, message: 'Table not found' });
     }
 
-    res.json({
+    return res.status(200).json({
       success: true,
       table,
     });
-  } catch (err) {
-    console.error('Get table error:', err);
-    res.status(500).json({ success: false, message: 'Failed to get table' });
+  } catch (error) {
+    console.error('Get table error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to get table: ' + error.message });
   }
 });
 
@@ -62,14 +62,14 @@ tablesRouter.get('/', requireAuth, (req, res) => {
   try {
     const tables = req.app.locals.gameManager.listOpenTables();
 
-    res.json({
+    return res.status(200).json({
       success: true,
       tables,
       count: tables.length,
     });
-  } catch (err) {
-    console.error('List tables error:', err);
-    res.status(500).json({ success: false, message: 'Failed to list tables' });
+  } catch (error) {
+    console.error('List tables error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to list tables: ' + error.message });
   }
 });
 
@@ -87,12 +87,12 @@ tablesRouter.post('/:tableID/join', requireAuth, (req, res) => {
       return res.status(400).json(result);
     }
 
-    res.json({
+    return res.status(200).json({
       success: true
     });
-  } catch (err) {
-    console.error('Join table error:', err);
-    res.status(500).json({ success: false, message: 'Failed to join table' });
+  } catch (error) {
+    console.error('Join table error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to join table: ' + error.message });
   }
 });
 
@@ -110,13 +110,13 @@ tablesRouter.post('/:tableID/leave', requireAuth, (req, res) => {
       return res.status(400).json(result);
     }
 
-    res.json({
+    return res.status(200).json({
       success: true,
       tableName: result.tableName
     });
-  } catch (err) {
-    console.error('Leave table error:', err);
-    res.status(500).json({ success: false, message: 'Failed to leave table' });
+  } catch (error) {
+    console.error('Leave table error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to leave table: ' + error.message });
   }
 });
 
@@ -132,15 +132,15 @@ tablesRouter.post('/', requireAuth, (req, res) => {
     );
 
     // 
-    res.json({
+    return res.status(200).json({
       success: true,
       action: 'add',
       tableID: table.id,
       tableName: tableName
     });
-  } catch (err) {
-    console.error('Create table error:', err);
-    res.status(500).json({ success: false, message: 'Failed to create table' });
+  } catch (error) {
+    console.error('Create table error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to create table: ' + error.message });
   }
 });
 

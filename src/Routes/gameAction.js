@@ -33,7 +33,10 @@ const router = express.Router();
 router.post('/gameAction', async (req, res) => {
   // Check authentication inline
   if (!req.session.userID) {
-    return res.status(401).json({ error: 'Please login to take actions' });
+    return res.status(401).json({
+        success: false,
+        message: 'Please login to take actions'
+      });
   }
 
   try {
@@ -89,9 +92,9 @@ router.post('/gameAction', async (req, res) => {
       result: result.result,
       message: result.message,
     });
-  } catch (err) {
-    console.error('Action error:', err);
-    res.status(500).json({ success: false, message: 'Action failed' });
+  } catch (error) {
+    console.error('Action error:', error);
+    res.status(500).json({ success: false, message: 'Action failed: ' + error.message });
   }
 });
 
@@ -108,7 +111,10 @@ router.post('/gameAction', async (req, res) => {
 router.get('/game/:gameId/validActions', async (req, res) => {
   // Check authentication inline
   if (!req.session.userID) {
-    return res.status(401).json({ error: 'Please login to access this resource' });
+    return res.status(401).json({ 
+        success: false,
+        message: 'Please login to access this resource'
+      });
   }
 
   try {
@@ -161,9 +167,9 @@ router.get('/game/:gameId/validActions', async (req, res) => {
       currentPlayer: game.decidingPlayer,
       isYourTurn: game.decidingPlayer === playerIndex
     });
-  } catch (err) {
-    console.error('Get valid actions error:', err);
-    res.status(500).json({ success: false, message: 'Failed to get valid actions' });
+  } catch (error) {
+    console.error('Get valid actions error:', error);
+    res.status(500).json({ success: false, message: 'Failed to get valid actions: ' + error.message });
   }
 });
 
