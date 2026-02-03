@@ -1,25 +1,18 @@
-import "./Table.css";
+// hooks
+import { useOpenGame } from "../Hooks/useOpenTableModal";
 
-import { useOpenTableModal } from "../Hooks/useOpenTableModal";
-import { useJoinedTableModal } from "../Hooks/useJoinedTableModal";
-
-export default function Table({ tableName, tableID, onClick, isJoined = false }) {
-  const { openTableModal } = useOpenTableModal();
-  const { joinedTableModal } = useJoinedTableModal();
+export default function Table({ gameName, gameID, onClick }) {
+  const { openGame } = useOpenGame();
 
   const handleClick = () => {
-    if (isJoined) {
-      joinedTableModal(tableID);
-    } else {
-      openTableModal(tableID);
-    }
+    openGame(gameID);
   };
 
   return (
-    <div className="table" onClick={handleClick}>
-      <div className="table-content">
-        <h3 className="table-name">{tableName}</h3>
-        <h3 className="table-id">ID: {tableID}</h3>
+    <div className="game" onClick={handleClick}>
+      <div className="game-content">
+        <h3 className="game-name">{gameName}</h3>
+        <h3 className="game-id">ID: {gameID}</h3>
       </div>
     </div>
   );

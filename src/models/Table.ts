@@ -63,7 +63,7 @@ export class Table {
             .map(seat => seat.playerId!) as number[];
     }
 
-    // Check is player is already seated
+    // Check if the table is full
     public isTableFull(): boolean {
         return this.tSeats.every(seat => seat.playerId !== null);
     }

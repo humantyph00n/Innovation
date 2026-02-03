@@ -1,10 +1,8 @@
-/**
- * Games Routes
- * Handles: start game, get game state, end game, list games
- */
+// Games Routes
+// Handles: create game, list games, join game, leave game
+import express from 'express';
 
-const express = require('express');
-const router = express.Router();
+const gamesRouter = express.Router();
 
 // Middleware to check if user is authenticated
 const requireAuth = (req, res, next) => {
@@ -15,38 +13,31 @@ const requireAuth = (req, res, next) => {
   }
 };
 
-/**
- * POST /api/games/:tableID/start
- * Start a game from a table
- * Only the table creator can start
- */
-router.post('/:tableID/start', requireAuth, async (req, res) => {
-  try {
-    const { tableID } = req.params;
-    const gameManager = req.app.locals.gameManager;
+// GET /api/games/data
+// SSE endpoint for real-time game updates
+gamesRouter.get('/data', requireAuth, (req, res) => {
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream',
+    'Connection': 'keep-alive',
+    'Cache-Control': 'no-cache',
+  });
 
-    const result = gameManager.startGame(tableID, req.session.userID);
+  const data = `data: ${JSON.stringify(req.app.locals.gameManager.listOpenTables())}\n\n`;
 
-    if (!result.success) {
-      return res.status(400).json(result);
-    }
+  res.write(data);
 
-    res.status(201).json({
-      success: true,
-      gameId: result.gameId,
-      message: result.message,
-    });
-  } catch (error) {
-    console.error('Start game error:', error);
-    res.status(500).json({ success: false, message: 'Failed to start game: ' + error.message });
-  }
+  console.log(`[Game] Connection opened to ${req.session.username} (${req.session.userID})`);
+  req.app.locals.gameManager.registerGameObserver(req.session.userID, req.session.username, res);
+
+  req.on('close', () => {
+    console.log(`[Game] Connection closed to ${req.session.username} (${req.session.userID})`);
+    req.app.locals.gameManager.deregisterGameObserver(req.session.userID);
+  });
 });
 
-/**
- * GET /api/games/:gameId
- * Get game details (all players)
- */
-router.get('/:gameId', requireAuth, (req, res) => {
+// GET /api/games/:gameId
+// Get game details (all players)
+gamesRouter.get('/:gameId', requireAuth, (req, res) => {
   try {
     const { gameId } = req.params;
     const gameManager = req.app.locals.gameManager;
@@ -56,7 +47,7 @@ router.get('/:gameId', requireAuth, (req, res) => {
       return res.status(404).json({ success: false, message: 'Game not found' });
     }
 
-    res.json({
+    return res.json({
       success: true,
       game: {
         gameId,
@@ -71,80 +62,70 @@ router.get('/:gameId', requireAuth, (req, res) => {
     });
   } catch (error) {
     console.error('Get game error:', error);
-    res.status(500).json({ success: false, message: 'Failed to get game: ' + error.message });
+    return res.status(500).json({ success: false, message: 'Failed to get game: ' + error.message });
   }
 });
 
-/**
- * GET /api/games/:gameId/player-view
- * Get sanitized game state for the current player
- * Hides opponent hands, scores, etc.
- */
-router.get('/:gameId/player-view', requireAuth, (req, res) => {
+// GET /api/games
+// List all active games
+gamesRouter.get('/', requireAuth, (req, res) => {
   try {
-    const { gameId } = req.params;
-    const gameManager = req.app.locals.gameManager;
+    const games = req.app.locals.gameManager.listGames();
 
-    const gameState = gameManager.getGameState(gameId, req.session.userID);
-    if (!gameState) {
-      return res.status(404).json({ success: false, message: 'Game not found or you are not a player' });
-    }
-
-    res.json({
-      success: true,
-      gameState,
-    });
-  } catch (error) {
-    console.error('Get player view error:', error);
-    res.status(500).json({ success: false, message: 'Failed to get game state: ' + error.message });
-  }
-});
-
-/**
- * POST /api/games/:gameId/end
- * End a game
- * Optional: only allow creator or admin to end
- */
-router.post('/:gameId/end', requireAuth, async (req, res) => {
-  try {
-    const { gameId } = req.params;
-    const { shouldSave } = req.body;
-    const gameManager = req.app.locals.gameManager;
-
-    const result = await gameManager.endGame(gameId, shouldSave !== false);
-
-    if (!result.success) {
-      return res.status(400).json(result);
-    }
-
-    res.json({
-      success: true,
-      message: result.message,
-    });
-  } catch (error) {
-    console.error('End game error:', error);
-    res.status(500).json({ success: false, message: 'Failed to end game: ' + error.message });
-  }
-});
-
-/**
- * GET /api/games
- * List all active games (debugging/monitoring)
- */
-router.get('/', requireAuth, (req, res) => {
-  try {
-    const gameManager = req.app.locals.gameManager;
-    const games = gameManager.getActiveGames();
-
-    res.json({
+    return res.status(200).json({
       success: true,
       games,
       count: games.length,
     });
   } catch (error) {
     console.error('List games error:', error);
-    res.status(500).json({ success: false, message: 'Failed to list games: ' + error.message });
+    return res.status(500).json({ success: false, message: 'Failed to list games: ' + error.message });
   }
 });
 
-module.exports = router;
+// POST /api/games/:gameID/start
+// Start a game from a table (Only the table creator can start)
+gamesRouter.post('/:gameID/start', requireAuth, async (req, res) => {
+  try {
+    const { gameID } = req.params;
+
+    const result = req.app.locals.gameManager.startGame(gameID, req.session.userID);
+
+    if (!result.success) {
+      return res.status(400).json(result);
+    }
+
+    return res.status(201).json({
+      success: true,
+      gameId: result.gameId,
+      message: result.message,
+    });
+  } catch (error) {
+    console.error('Start game error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to start game: ' + error.message });
+  }
+});
+
+// POST /api/games/:gameId/leave
+// Leave a game
+gamesRouter.post('/:gameId/leave', requireAuth, async (req, res) => {
+  try {
+    const { gameId } = req.params;
+
+    const result = await req.app.locals.gameManager.leaveGame(gameId, req.session.userID);
+
+    if (!result.success) {
+      return res.status(400).json(result);
+    }
+
+    return res.json({
+      success: true,
+      message: result.message,
+    });
+  } catch (error) {
+    console.error('Leave game error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to leave game: ' + error.message });
+  }
+});
+
+export { gamesRouter };
