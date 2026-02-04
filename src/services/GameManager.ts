@@ -145,7 +145,7 @@ export class GameManager {
   // List all open tables (not started)
   // @returns {array} Array of table summaries
   
-  public listOpenTables() {
+  public listTables() {
     return this.gmTables.map(table => ({
       tableID: table.getTableID(),
       tableName: table.getTableName(),

@@ -89,7 +89,7 @@ export class Table {
         };
 
         // Player has been seated
-        return true;
+        return { success: true, message: 'You have been seated at the table' };
     }
 
     // Leave the table
@@ -112,7 +112,7 @@ export class Table {
         }
         
         // Player has left the table
-        return true;
+        return { success: true, message: 'You have left the table' };
     }
 
     // Handle controller leaving

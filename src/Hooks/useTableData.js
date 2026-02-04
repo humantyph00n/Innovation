@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react';
 
 export function useTableData(  ) {
   const [tables, setTables] = useState([]);
-  //const [error, setError] = useState(null);
 
   useEffect(() => {
     // Fetch initial tables data
@@ -37,10 +36,6 @@ export function useTableData(  ) {
     eventSource.onmessage = (event) => {
       const data = JSON.parse(event.data);
       setTables((tables) => {
-        if (data.action === 'list') {
-          // Initial table list from server
-          return data.tables || [];
-        }
         if (data.action === 'add')
           return [...tables, data.table];
         if (data.action === 'remove')

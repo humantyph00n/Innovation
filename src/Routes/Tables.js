@@ -22,7 +22,7 @@ tablesRouter.get('/data', requireAuth, (req, res) => {
     'Cache-Control': 'no-cache',
   });
 
-  const data = `data: ${JSON.stringify(req.app.locals.gameManager.listOpenTables())}\n\n`;
+  const data = `data: ${JSON.stringify(req.app.locals.gameManager.listTables())}\n\n`;
 
   res.write(data);
 
@@ -37,35 +37,34 @@ tablesRouter.get('/data', requireAuth, (req, res) => {
 
 // GET /api/tables/:tableID
 // Get table details
-tablesRouter.get('/:tableID', requireAuth, (req, res) => {
-  try {
-    const { tableID } = req.params;
-    const table = req.app.locals.gameManager.getTable(parseInt(tableID, 10));
+// tablesRouter.get('/:tableID', requireAuth, (req, res) => {
+//   try {
+//     const { tableID } = req.params;
+//     const table = req.app.locals.gameManager.getTable(parseInt(tableID, 10));
 
-    if (!table) {
-      return res.status(404).json({ success: false, message: 'Table not found' });
-    }
+//     if (!table) {
+//       return res.status(404).json({ success: false, message: 'Table not found' });
+//     }
 
-    return res.status(200).json({
-      success: true,
-      table,
-    });
-  } catch (error) {
-    console.error('Get table error:', error);
-    return res.status(500).json({ success: false, message: 'Failed to get table: ' + error.message });
-  }
-});
+//     return res.status(200).json({
+//       success: true,
+//       table,
+//     });
+//   } catch (error) {
+//     console.error('Get table error:', error);
+//     return res.status(500).json({ success: false, message: 'Failed to get table: ' + error.message });
+//   }
+// });
 
 // GET /api/tables
 // List all tables
 tablesRouter.get('/', requireAuth, (req, res) => {
   try {
-    const tables = req.app.locals.gameManager.listOpenTables();
+    const tables = req.app.locals.gameManager.listTables();
 
     return res.status(200).json({
       success: true,
-      tables,
-      count: tables.length,
+      tables
     });
   } catch (error) {
     console.error('List tables error:', error);

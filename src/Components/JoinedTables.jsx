@@ -4,9 +4,11 @@ import Table from "./Table";
 
 // Custom hooks
 import { useAuth } from "../Context/AuthContext";
+import { useJoinedTableModal } from "../Hooks/useJoinedTableModal";
 
 function JoinedTables({ tables }) {
   const { user } = useAuth();
+  const { openJoinedTableModal } = useJoinedTableModal();
 
   // Filter tables for joined tables section - tables where user is currently seated
   const joinedTables = tables.filter(table => {
@@ -21,7 +23,7 @@ function JoinedTables({ tables }) {
       </div>
       <List>
         {joinedTables.length > 0 ? (
-          joinedTables.map((t, index) => <Table key={t.tableID} tableID={t.tableID} tableName={t.tableName} isJoined={true} />)
+          joinedTables.map((t, index) => <Table key={t.tableID} tableID={t.tableID} tableName={t.tableName} modalHook={useJoinedTableModal} />)
         ) : (
           <div className="no-tables-message">No joined tables.</div>
         )}

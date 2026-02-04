@@ -36,10 +36,6 @@ export function useGameData(  ) {
     eventSource.onmessage = (event) => {
       const data = JSON.parse(event.data);
       setGames((games) => {
-        if (data.action === 'list') {
-          // Initial game list from server
-          return data.games || [];
-        }
         if (data.action === 'add')
           return [...games, data.game];
         if (data.action === 'remove')

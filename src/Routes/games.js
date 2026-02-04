@@ -22,7 +22,7 @@ gamesRouter.get('/data', requireAuth, (req, res) => {
     'Cache-Control': 'no-cache',
   });
 
-  const data = `data: ${JSON.stringify(req.app.locals.gameManager.listOpenTables())}\n\n`;
+  const data = `data: ${JSON.stringify(req.app.locals.gameManager.listTables())}\n\n`;
 
   res.write(data);
 
