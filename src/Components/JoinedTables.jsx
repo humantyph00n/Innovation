@@ -23,7 +23,7 @@ function JoinedTables({ tables }) {
       </div>
       <List>
         {joinedTables.length > 0 ? (
-          joinedTables.map((t, index) => <Table key={t.tableID} tableID={t.tableID} tableName={t.tableName} modalHook={useJoinedTableModal} />)
+          joinedTables.map((t, index) => <Table key={t.tableID} tableID={t.tableID} tableName={t.tableName} tableHook={useJoinedTableModal} />)
         ) : (
           <div className="no-tables-message">No joined tables.</div>
         )}

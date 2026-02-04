@@ -27,7 +27,7 @@ function OpenTables({ tables }) {
       </div>
       <List>
         {openTables.length > 0 ? (
-          openTables.map((t, index) => <Table key={t.tableID} tableID={t.tableID} tableName={t.tableName} modalHook={useOpenTableModal} />)
+          openTables.map((t, index) => <Table key={t.tableID} tableID={t.tableID} tableName={t.tableName} tableHook={useOpenTableModal} />)
         ) : (
           <div className="no-tables-message">No open tables available.</div>
         )}

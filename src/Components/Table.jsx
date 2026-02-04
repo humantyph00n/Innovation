@@ -1,11 +1,11 @@
 import "./Table.css";
 
-function Table({ tableName, tableID, onClickHook }) {
-  const onClickActions = onClickHook();
+function Table({ tableName, tableID, tableHook }) {
+  const onClickAction = tableHook();
 
   const handleClick = () => {
     // Get the first (and typically only) function from the onClick hook
-    const onClickFunction = Object.values(onClickActions)[0];
+    const onClickFunction = Object.values(onClickAction)[0];
     onClickFunction(tableID);
   };
 

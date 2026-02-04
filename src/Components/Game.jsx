@@ -1,11 +1,11 @@
 import "./Game.css";
 
-function Game({ gameName, gameID, onClickHook }) {
-  const onClickActions = onClickHook();
+function Game({ gameName, gameID, gameHook }) {
+  const onClickAction = gameHook();
 
   const handleClick = () => {
     // Get the first (and typically only) function from the onClick hook
-    const onClickFunction = Object.values(onClickActions)[0];
+    const onClickFunction = Object.values(onClickAction)[0];
     onClickFunction(gameID);
   };
 
