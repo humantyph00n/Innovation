@@ -13,6 +13,7 @@ interface Player {
   response: any;
 }
 
+import chalk from 'chalk';
 import { Table } from '../Models/Table.js';
 //import { GameSession } from '../models/GameSession';
 
@@ -49,20 +50,24 @@ export class GameManager {
     return GameManager.instance;
   }
 
+  printGMMessage(message: string) {
+    console.log(chalk.green('[GameManager]') + message);
+  }
+
   //============ PLAYER MANAGEMENT ============
 
   public registerPlayer(userID: number, userName: string, response: any) {
     // Only add if not already registered
     if (this.gmPlayers.findIndex(player => player.userID === userID) === -1) {
       this.gmPlayers.push({ userID, userName, response });
-      console.log(`[GameManager] Registered player ${userName} (${userID})`);
+      this.printGMMessage(` Registered player ${userName} (${userID})`);
     }
   }
 
-  public deregisterPlayer(userID: number) {
+  public deregisterPlayer(userID: number, userName: string) {
     if (this.gmPlayers.findIndex(player => player.userID === userID) !== -1) {
       this.gmPlayers = this.gmPlayers.filter(player => player.userID !== userID);
-      console.log(`[GameManager] Deregistered player ${userID}`);
+      this.printGMMessage(` Deregistered player ${userName} (${userID})`);
     }
   }
 
@@ -88,7 +93,7 @@ export class GameManager {
 
     // Register the new table
     this.gmTables.push(newTable);
-    console.log(`[GameManager] Created table ${tableName} (ID: ${newTable.getTableID()})`);
+    this.printGMMessage(` Created table ${tableName} (ID: ${newTable.getTableID()})`);
 
     // Send table creation event to all connected players
     const tableData = {
@@ -103,7 +108,7 @@ export class GameManager {
     };
     
     this.gmPlayers.forEach(player => {
-      console.log(`[GameManager] Sending table creation event to player ${player.userID}`);
+      this.printGMMessage(` Sending table creation event to player ${player.userID}`);
       player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
     });
 
@@ -119,7 +124,7 @@ export class GameManager {
     // TODO: Validate table exists
 
     this.gmTables = this.gmTables.filter(table => table.getTableID() !== tableID);
-    console.log(`[GameManager] Deleted table ${tableID}`);
+    this.printGMMessage(` Deleted table ${tableID}`);
 
     // Send table deletion event to all connected players
     const tableData = {
@@ -130,7 +135,7 @@ export class GameManager {
     };
     
     this.gmPlayers.forEach(player => {
-      console.log(`[GameManager] Sending table deletion event to player ${player.userID}`);
+      this.printGMMessage(` Sending table deletion event to player ${player.userID}`);
       player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
     });
 
@@ -173,9 +178,10 @@ export class GameManager {
    */
   public joinTable(tableID: number, userID: number) {
     const table = this.gmTables.find(t => t.getTableID() === tableID);
+    const user = this.gmPlayers.find(p => p.userID === userID);
     
-    if (!table) {
-      return { success: false, message: 'Table not found' };
+    if (!table || !user) {
+      return { success: false, message: 'Table not found or user not registered' };
     }
 
     if (table.getPlayerIDs().some(p => p === userID)) {
@@ -186,9 +192,9 @@ export class GameManager {
       return { success: false, message: 'Table is full' };
     }
 
-    table.joinTable(userID, this.getPlayerName(userID));
+    table.joinTable(userID, user.userName);
 
-    console.log(`[GameManager] ${this.getPlayerName(userID)} joined table ${tableID}`);
+    this.printGMMessage(` ${user.userName} joined table ${tableID}`);
 
     // Send table creation event to all connected players
     const tableData = {
@@ -203,7 +209,7 @@ export class GameManager {
     };
     
     this.gmPlayers.forEach(player => {
-      console.log(`[GameManager] Sending table update event to player ${player.userID}`);
+      this.printGMMessage(` Sending table update event to player ${player.userID}`);
       player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
     });
     return { success: true, message: 'Joined table' };
@@ -217,9 +223,10 @@ export class GameManager {
    */
   public leaveTable(tableID: number, userID: number) {
     const table = this.gmTables.find(t => t.getTableID() === tableID);
+    const user = this.gmPlayers.find(p => p.userID === userID);
     
-    if (!table) {
-      return { success: false, message: 'Table not found' };
+    if (!table || !user) {
+      return { success: false, message: 'Table not found or user not registered' };
     }
 
     if (!table.getPlayerIDs().some(p => p === userID)) {
@@ -230,7 +237,7 @@ export class GameManager {
 
     //TODO: If table is empty after player leaves, consider deleting it
 
-    console.log(`[GameManager] ${this.getPlayerName(userID)} left table ${tableID}`);
+    this.printGMMessage(` ${user.userName} left table ${tableID}`);
 
     // Send table creation event to all connected players
     const tableData = {
@@ -245,7 +252,7 @@ export class GameManager {
     };
     
     this.gmPlayers.forEach(player => {
-      console.log(`[GameManager] Sending table update event to player ${player.userID}`);
+      this.printGMMessage(` Sending table update event to player ${player.userID}`);
       player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
     });
     return { success: true, message: 'Left table', tableName: table.getTableName()};

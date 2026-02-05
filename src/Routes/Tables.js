@@ -16,6 +16,9 @@ const requireAuth = (req, res, next) => {
 // GET /api/tables/data
 // SSE endpoint for real-time table updates
 tablesRouter.get('/data', requireAuth, (req, res) => {
+  const gameManager = req.app.locals.gameManager;
+
+  // Set headers for SSE
   res.writeHead(200, {
     'Content-Type': 'text/event-stream',
     'Connection': 'keep-alive',
@@ -26,12 +29,12 @@ tablesRouter.get('/data', requireAuth, (req, res) => {
 
   res.write(data);
 
-  console.log(`[Table] Connection opened to ${req.session.username} (${req.session.userID})`);
-  req.app.locals.gameManager.registerPlayer(req.session.userID, req.session.username, res);
+  gameManager.printGMMessage(` Connection opened to ${req.session.username} (${req.session.userID})`);
+  gameManager.registerPlayer(req.session.userID, req.session.username, res);
 
   req.on('close', () => {
-    console.log(`[Table] Connection closed to ${req.session.username} (${req.session.userID})`);
-    req.app.locals.gameManager.deregisterPlayer(req.session.userID);
+    gameManager.printGMMessage(` Connection closed to ${req.session.username} (${req.session.userID})`);
+    gameManager.deregisterPlayer(req.session.userID, req.session.username);
   });
 });
 

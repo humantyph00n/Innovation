@@ -2,24 +2,32 @@
 import dotenv from 'dotenv';
 dotenv.config();
 import path from 'path';
+import chalk from 'chalk';
 import express from 'express';
 import session from 'express-session';
 import cors from 'cors';
 import mongo from 'connect-mongo';
 import mongoose from 'mongoose';
 
+// Importing Services
 import { GameManager } from './dist/Services/GameManager.js';
 
+// Importing Routes
 import { authRouter } from './src/Routes/Auth.js';
 import { tablesRouter } from './src/Routes/Tables.js';
-//import { gamesRouter } from './Routes/Games.js';
-//import { gameActionRouter } from './Routes/GameAction.js';
+import { gamesRouter } from './src/Routes/Games.js';
+//import { gameActionRouter } from './src/Routes/GameAction.js';
 
 // Create __dirname equivalent for ES modules
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
+
+// 
+function printSMessage(message) {
+  console.log(chalk.yellow('[Server]') + message);
+}
 
 // Create the server
 const server = express();
@@ -44,7 +52,7 @@ async function initializeSession() {
       socketTimeoutMS: 45000,
     });
     
-    console.log('[Server] MongoDB connection verified successfully');
+    printSMessage(' MongoDB connection verified successfully');
     
     // Session configuration with MongoDB store
     server.use(session({ 
@@ -53,20 +61,20 @@ async function initializeSession() {
       cookie: { secure: process.env.HTTPSENABLED || false, httpOnly: true, sameSite: 'strict', maxAge: 1000 * 60 * 60 * 24 * 3 } // 3 days
     }));
 
-    console.log('[Server] Server session configured successfully');
+    printSMessage(' Server session configured successfully');
     
     return true;
   } catch (error) {
-    console.error('[Server] MongoDB connection check failed:', error.message);
+    printSMessage(` MongoDB connection check failed: ${error.message}`);
     throw new Error(`Failed to establish MongoDB connection for session store: ${error.message}`);
   }
 }
 
 async function restoreServerState() {
   try {
-    await server.locals.gameManager.restoreActiveGames();
+    await server.locals.gameManager.restoreState();
 
-    console.log('[Server] gameManager state restored successfully with active games');
+    printSMessage(' gameManager state restored successfully with active games');
   } catch (error) {
     console.error('Failed to restore gameManager state:', error);
     throw error;
@@ -75,7 +83,7 @@ async function restoreServerState() {
 
 // Initialize session with MongoDB check
 initializeSession().then(() => {
-  console.log('[Server] Session middleware initialized with MongoDB store');
+  printSMessage(' Session middleware initialized with MongoDB store');
 
   // Make manager available to routes (via server.locals)
   server.locals.gameManager = GameManager.getInstance();
@@ -83,14 +91,14 @@ initializeSession().then(() => {
   // Mount routers under /api
   server.use('/api/auth', authRouter);
   server.use('/api/tables', tablesRouter);
-  //server.use('/api/games', gamesRouter);
+  server.use('/api/games', gamesRouter);
   //server.use('/api/gameAction', gameActionRouter);
 
-  console.log('[Server] Server routing enabled successfully');
+  printSMessage(' Server routing enabled successfully');
 
   // Start server
   server.listen(process.env.PORT || 30128, () => {
-    console.log(`[Server] Server running on http://localhost:${process.env.PORT || 30128}`);
+    printSMessage(` Server running on http://localhost:${process.env.PORT || 30128}`);
   });
   
 }).catch((error) => {
