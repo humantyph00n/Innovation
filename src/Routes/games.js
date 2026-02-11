@@ -74,8 +74,7 @@ gamesRouter.get('/', requireAuth, (req, res) => {
 
     return res.status(200).json({
       success: true,
-      games,
-      count: games.length,
+      games
     });
   } catch (error) {
     console.error('List games error:', error);
@@ -118,7 +117,7 @@ gamesRouter.post('/:gameId/leave', requireAuth, async (req, res) => {
       return res.status(400).json(result);
     }
 
-    return res.json({
+    return res.status(200).json({
       success: true,
       message: result.message,
     });

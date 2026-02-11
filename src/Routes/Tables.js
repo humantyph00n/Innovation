@@ -29,11 +29,11 @@ tablesRouter.get('/data', requireAuth, (req, res) => {
 
   res.write(data);
 
-  gameManager.printGMMessage(` Connection opened to ${req.session.username} (${req.session.userID})`);
+  gameManager.printGMMessage(`Connection opened to ${req.session.username} (${req.session.userID})`);
   gameManager.registerPlayer(req.session.userID, req.session.username, res);
 
   req.on('close', () => {
-    gameManager.printGMMessage(` Connection closed to ${req.session.username} (${req.session.userID})`);
+    gameManager.printGMMessage(`Connection closed to ${req.session.username} (${req.session.userID})`);
     gameManager.deregisterPlayer(req.session.userID, req.session.username);
   });
 });

@@ -10,11 +10,11 @@
 // import { StateEffect } from "./StateEffect";
 // import { TimingEngine } from "./TimingEngine";
 
-// export class GameSession {
-//     private gsGameManager: any;         // Manager of the GameSession instance
-//     private gsSeed?: number;          // Seed for random number generation
-//     accessor gsInstanceID: number;   // ID of the GameSession instance
-//     accessor gsName: string;         // Name of the GameSession
+export class GameSession {
+    // private gsGameManager: any;         // Manager of the GameSession instance
+    // private gsSeed?: number;          // Seed for random number generation
+    // accessor gsInstanceID: number;   // ID of the GameSession instance
+    // accessor gsName: string;         // Name of the GameSession
 //     private gsConfig: GameConfig;   // Configuration of the GameSession
 //     private gsCardDB: any; // Reference to the CardDatabase instance
 
@@ -48,16 +48,16 @@
 //     private gsStateEffectsDirty: boolean;
 //     private mCachedStateEffects: StateEffect[];
 
-//     constructor(data: {
-//         seed?: number;
-//         instanceID: number;
-//         name: string;
-//         gameConfig: GameConfig;
-//     }) {
-//         // GameSession configuration
-//         this.gsGameManager = require('./../../dist/models/services/GameManager');
-//         this.gsSeed = data.seed;
-//         this.gsInstanceID = data.instanceID;
+    // constructor(data: {
+    //     seed?: number;
+    //     instanceID: number;
+    //     name: string;
+    //     // gameConfig: GameConfig;
+    // }) {
+    //     // GameSession configuration
+    //     this.gsGameManager = require('./../../dist/models/services/GameManager');
+    //     this.gsSeed = data.seed;
+    //     this.gsInstanceID = data.instanceID;
 //         this.gsName = data.name;
 //         this.gsConfig = data.gameConfig;
 //         this.gsCardDB = require('./../../dist/models/services/CardDatabase');
@@ -307,4 +307,4 @@
 //     //         }
 //     //     } while ( this.gsTimingEngine.GetWaitState() == null )
 //     // }
-// }
+}

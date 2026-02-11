@@ -6,12 +6,14 @@ import JoinedTables from "../Components/JoinedTables";
 import OpenTables from "../Components/OpenTables";
 
 // Custom hooks
+import { useGameData } from '../Hooks/useGameData';
 import { useTableData } from '../Hooks/useTableData';
 
 // Styles
 import "./Lobby.css";
 
 function Lobby() {
+  const { games } = useGameData();
   const { tables } = useTableData();
 
   return (
