@@ -125,15 +125,19 @@ tablesRouter.post('/:tableID/leave', requireAuth, (req, res) => {
 // POST /api/tables
 // Create a new table
 // Body: { maxPlayers, expansions, teams, parley }
-tablesRouter.post('/', requireAuth, (req, res) => {
+tablesRouter.post('/', requireAuth, async (req, res) => {
   try {
     const { tableName } = req.body;
-    const table = req.app.locals.gameManager.createTable(
+    const table = await req.app.locals.gameManager.createTable(
       tableName,
       req.session.userID
     );
 
-    // 
+    if (table?.success === false) {
+      return res.status(400).json(table);
+    }
+
+    //
     return res.status(200).json({
       success: true,
       action: 'add',

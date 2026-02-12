@@ -186,18 +186,18 @@ export class GameManager {
   // @param {number} creatorID - User creating the table
   public async createTable(tableName: string, creatorID: number) {
     if (this.gmTables.filter(t => t.getPlayerIDs().includes(creatorID)).length >= 3) {
-      throw new Error('You are already seated at 3 tables. Please leave a table before creating a new one.');
+      return { success: false, message: 'You are already seated at 3 tables. Please leave a table before creating a new one.' };
     }
 
     const validation = await this.validateTableName(tableName);
     if (validation.success === false) {
-      throw new Error(validation.message);
+      return { success: false, message: validation.message };
     }
 
     // Synchronous Double-Check
     // We are now back on the main thread. Check one last time before mutating state.
     if (this.gmTables.some(table => table.getTableName() === tableName)) {
-      throw new Error('Table name already exists');
+      return { success: false, message: 'Table name already exists' };
     }
     
     const newTable = new Table(this.gmTableCounter++, tableName, creatorID);
