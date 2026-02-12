@@ -45,7 +45,7 @@ export class GameManager {
 
     // Offensive content filtering
     this.offensiveFilters = [];
-    this.offensiveFiltersPath = '../src/Regex/OffensiveContentPatterns.txt';
+    this.offensiveFiltersPath = `${process.env.FILTERSPATH || './src/Regex/OffensiveContentPatterns.txt'}`;
 
     // Tracking
     this.gmTableCounter = 0;

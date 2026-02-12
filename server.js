@@ -98,7 +98,7 @@ initializeSession().then(() => {
 
   // Start server
   server.listen(process.env.PORT || 30128, () => {
-    printSMessage(` Server running on http://localhost:${process.env.PORT || 30128}`);
+    printSMessage(` Server running on http://${process.env.HOST || 'localhost'}:${process.env.PORT || 30128}`);
   });
   
 }).catch((error) => {

@@ -102,16 +102,13 @@ authRouter.post('/register', async (req, res) => {
     }
 
     // Check for offensive content in username
-    const offensiveCheck = await GameManager.getInstance().offensiveNameCheck(username);
+    const offensiveCheck = await req.app.locals.gameManager.offensiveNameCheck(username);
     if (offensiveCheck.success === true) {
       return res.status(400).json({ success: false, message: offensiveCheck.message });
     }
 
     // Check if user already exists
-    const existingUser = await User.findOne({
-      $or: [{ email }, { username }]
-    });
-
+    const existingUser = await User.findOne({$or: [{ email }, { username }]});
     if (existingUser) {
       return res.status(400).json({ success: false, message: 'User already exists' });
     }
@@ -162,10 +159,7 @@ authRouter.post('/login', async (req, res) => {
     }
 
     // Find user by username or email
-    const user = await User.findOne({
-      $or: [{ username }, { email: username }]
-    });
-
+    const user = await User.findOne({$or: [{ username }, { email: username }]});
     if (!user) {
       return res.status(401).json({
         success: false,
@@ -181,10 +175,7 @@ authRouter.post('/login', async (req, res) => {
     // Check password
     const isValidPassword = await bcrypt.compare(password, user.password);
     if (!isValidPassword) {
-      return res.status(401).json({
-        success: false,
-        message: 'Invalid credentials'
-      });
+      return res.status(401).json({ success: false, message: 'Invalid credentials' });
     }
 
     // Set session
@@ -216,20 +207,14 @@ authRouter.post('/logout', (req, res) => {
 authRouter.get('/user', async (req, res) => {
   // Check authentication inline
   if (!req.session.userID) {
-    return res.status(401).json({
-        success: false,
-        message: 'Please sign in'
-      });
+    return res.status(401).json({ success: false, message: 'Please sign in' });
   }
   
   try {
     const user = await User.findById(req.session.userID).select('-password');
     return res.status(200).json(user);
   } catch (error) {
-    return res.status(500).json({
-        success: false,
-        message: 'Failed to fetch user data'
-      });
+    return res.status(500).json({ success: false, message: 'Failed to fetch user data' });
   }
 });
 
@@ -237,16 +222,9 @@ authRouter.get('/user', async (req, res) => {
 // Check authentication status
 authRouter.get('/check', (req, res) => {
   if (req.session.userID) {
-    return res.status(200).json({
-      authenticated: true,
-      username: req.session.username,
-      userID: req.session.userID
-    });
+    return res.status(200).json({ authenticated: true, username: req.session.username, userID: req.session.userID });
   } else {
-    return res.status(401).json({
-        success: false,
-        message: 'Please sign in'
-      });
+    return res.status(401).json({ success: false, message: 'Please sign in' });
   }
 });
 

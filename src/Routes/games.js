@@ -16,22 +16,25 @@ const requireAuth = (req, res, next) => {
 // GET /api/games/data
 // SSE endpoint for real-time game updates
 gamesRouter.get('/data', requireAuth, (req, res) => {
+  const gameManager = req.app.locals.gameManager;
+
+  // Set headers for SSE
   res.writeHead(200, {
     'Content-Type': 'text/event-stream',
     'Connection': 'keep-alive',
     'Cache-Control': 'no-cache',
   });
 
-  const data = `data: ${JSON.stringify(req.app.locals.gameManager.listTables())}\n\n`;
+  const data = `data: ${JSON.stringify(gameManager.listGames())}\n\n`;
 
   res.write(data);
 
   console.log(`[Game] Connection opened to ${req.session.username} (${req.session.userID})`);
-  req.app.locals.gameManager.registerGameObserver(req.session.userID, req.session.username, res);
+  gameManager.registerPlayer(req.session.userID, req.session.username, res);
 
   req.on('close', () => {
     console.log(`[Game] Connection closed to ${req.session.username} (${req.session.userID})`);
-    req.app.locals.gameManager.deregisterGameObserver(req.session.userID);
+    gameManager.deregisterPlayer(req.session.userID, req.session.username);
   });
 });
 
@@ -72,10 +75,7 @@ gamesRouter.get('/', requireAuth, (req, res) => {
   try {
     const games = req.app.locals.gameManager.listGames();
 
-    return res.status(200).json({
-      success: true,
-      games
-    });
+    return res.status(200).json({ success: true, games });
   } catch (error) {
     console.error('List games error:', error);
     return res.status(500).json({ success: false, message: 'Failed to list games: ' + error.message });
@@ -87,18 +87,13 @@ gamesRouter.get('/', requireAuth, (req, res) => {
 gamesRouter.post('/:gameID/start', requireAuth, async (req, res) => {
   try {
     const { gameID } = req.params;
-
     const result = req.app.locals.gameManager.startGame(gameID, req.session.userID);
 
     if (!result.success) {
       return res.status(400).json(result);
     }
 
-    return res.status(201).json({
-      success: true,
-      gameId: result.gameId,
-      message: result.message,
-    });
+    return res.status(201).json({ success: true, gameId: result.gameId, message: result.message });
   } catch (error) {
     console.error('Start game error:', error);
     return res.status(500).json({ success: false, message: 'Failed to start game: ' + error.message });
@@ -110,17 +105,13 @@ gamesRouter.post('/:gameID/start', requireAuth, async (req, res) => {
 gamesRouter.post('/:gameId/leave', requireAuth, async (req, res) => {
   try {
     const { gameId } = req.params;
-
     const result = await req.app.locals.gameManager.leaveGame(gameId, req.session.userID);
 
     if (!result.success) {
       return res.status(400).json(result);
     }
 
-    return res.status(200).json({
-      success: true,
-      message: result.message,
-    });
+    return res.status(200).json({ success: true, message: result.message });
   } catch (error) {
     console.error('Leave game error:', error);
     return res.status(500).json({ success: false, message: 'Failed to leave game: ' + error.message });

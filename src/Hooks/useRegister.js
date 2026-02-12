@@ -47,7 +47,7 @@ export function useRegister() {
           navigate('/lobby', { replace: true });
         }, 500);
       } else {
-        showError('Registration Error', result.error || 'Registration failed', { autoClose: 2500 });
+        showError('Registration Error', result.message || 'Registration failed', { autoClose: 2500 });
       }
 
       return result;

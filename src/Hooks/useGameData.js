@@ -29,8 +29,8 @@ export function useGameData(  ) {
     fetchGameData();
 
     // Set up SSE for real-time updates
-    const eventSource = new EventSource('http://localhost:30128/api/games/data', { 
-      withCredentials: true 
+    const eventSource = new EventSource('http://localhost:30128/api/games/data', {
+      withCredentials: true
     });
 
     eventSource.onmessage = (event) => {

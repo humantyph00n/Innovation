@@ -41,7 +41,7 @@ export function useLogin() {
           navigate(result.destination, { replace: true });
         }, 500);
       } else {
-        showError('Login Failed', result.error || 'Invalid username or password');
+        showError('Login Failed', result.message || 'Invalid username or password');
       }
 
       return result;
