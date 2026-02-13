@@ -152,6 +152,7 @@ export class GameManager {
 
   //============ TABLE MANAGEMENT ============
 
+  // Check whether a given string 
   private async validateTableName(name: string): Promise<{ success: boolean; message: string }> {
     // Basic validation: non-empty, max length, allowed characters
     const maxLength = 50;
@@ -226,17 +227,23 @@ export class GameManager {
       player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
     });
 
-    return tableData.table;
+    return { success: true, table: tableData.table };
   }
 
   // Delete a table
   // @param {number} tableID - ID of the table to delete
   // @returns {boolean} Success status
-  public deleteTable(tableID: number) {
-    // TODO: Validate table exists
-
-    this.gmTables = this.gmTables.filter(table => table.getTableID() !== tableID);
-    this.printGMMessage(`Deleted table ${tableID}`);
+  public deleteTable(tableID: number, requesterID: number) {
+    const table = this.gmTables.find(t => t.getTableID() === tableID);
+    const user = this.gmPlayers.find(p => p.userID === requesterID);
+    
+    if (!table || !user) {
+      return { success: false, message: 'Table not found or user not registered' };
+    }
+    
+    if (table.getControllerID() !== requesterID) {
+      return { success: false, message: 'User doesn\'t have permission to delete table' };
+    }
 
     // Send table deletion event to all connected players
     const tableData = {
@@ -251,12 +258,15 @@ export class GameManager {
       player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
     });
 
-    return true;
+    // Remove the table
+    this.gmTables = this.gmTables.filter( t => t.getTableID() !== tableID );
+    this.printGMMessage(`Deleted table ${tableID}`);
+
+    return { success: true, message: 'Table deleted' };
   }
 
   // List all open tables (not started)
   // @returns {array} Array of table summaries
-  
   public listTables() {
     return this.gmTables.map(table => ({
       tableID: table.getTableID(),
@@ -267,15 +277,6 @@ export class GameManager {
       currentPlayerIDs: table.getPlayerIDs()
     }));
   };
-
-//   /**
-//    * Get table details
-//    * @param {string} tableID
-//    * @returns {object|null} Table data or null
-//    */
-//   getTable(tableID) {
-//     return this.tables.get(tableID) || null;
-//   }
 
   /**
    * Join an existing table
@@ -322,12 +323,10 @@ export class GameManager {
     return { success: true, message: 'Joined table' };
   }
 
-  /**
-   * Leave a table
-   * @param {string} tableID
-   * @param {number} userID
-   * @returns {object} { success: bool, message: string }
-   */
+  // Leave a table
+  // @param {string} tableID
+  // @param {number} userID
+  // @returns {object} { success: bool, message: string }
   public leaveTable(tableID: number, userID: number) {
     const table = this.gmTables.find(t => t.getTableID() === tableID);
     const user = this.gmPlayers.find(p => p.userID === userID);
@@ -342,27 +341,39 @@ export class GameManager {
 
     table.leaveTable(userID);
 
-    //TODO: If table is empty after player leaves, consider deleting it
-
     this.printGMMessage(`${user.userName} left table ${tableID}`);
 
-    // Send table creation event to all connected players
-    const tableData = {
-      action: 'update',
-      table: {
-        tableID: table.getTableID(),
-        tableName: table.getTableName(),
-        maxSeats: table.getMaxSeats(),
-        currentPlayerCount: table.getPlayerCount(),
-        currentPlayerIDs: table.getPlayerIDs()
-      }
-    };
-    
+    let tableData, tableName = table.getTableName();
+
+    if (table.getPlayerCount() === 0) {
+      tableData = {
+        action: 'remove',
+        table: { tableID: tableID }
+      };
+
+      // Remove the table
+      this.gmTables = this.gmTables.filter( t => t.getTableID() !== tableID )
+    }
+    else {
+      tableData = {
+        action: 'update',
+        table: {
+          tableID: table.getTableID(),
+          tableName: table.getTableName(),
+          maxSeats: table.getMaxSeats(),
+          currentPlayerCount: table.getPlayerCount(),
+          currentPlayerIDs: table.getPlayerIDs()
+        }
+      };
+    }
+
+    // Send update or removal event to all connected players
     this.gmPlayers.forEach(player => {
-      this.printGMMessage(`Sending table update event to player ${player.userID}`);
+      this.printGMMessage(`Sending table event to player ${player.userID}`);
       player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
     });
-    return { success: true, message: 'Left table', tableName: table.getTableName()};
+
+    return { success: true, message: 'Left table', tableName: tableName };
   }
 
 //   /**

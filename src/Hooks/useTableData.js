@@ -48,7 +48,7 @@ export function useTableData(  ) {
     };
 
     eventSource.onerror = (e) => {
-      console.error("[SSE] An error occurred while attempting to connect /tables/data.", e);
+      console.error("[SSE] An error occurred with the connection to /tables/data.", e);
       eventSource.close();
     };
 

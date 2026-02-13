@@ -1,5 +1,5 @@
 // Tables Routes
-// Handles: create table, list tables, join table, leave table
+// Handles: connect to SSE for table data, list tables, join table, leave table, create table
 import express from 'express';
 
 const tablesRouter = express.Router();
@@ -12,68 +12,6 @@ const requireAuth = (req, res, next) => {
     res.status(401).json({ success: false, message: 'Not authenticated' });
   }
 };
-
-// GET /api/tables/data
-// SSE endpoint for real-time table updates
-tablesRouter.get('/data', requireAuth, (req, res) => {
-  const gameManager = req.app.locals.gameManager;
-
-  // Set headers for SSE
-  res.writeHead(200, {
-    'Content-Type': 'text/event-stream',
-    'Connection': 'keep-alive',
-    'Cache-Control': 'no-cache',
-  });
-
-  const data = `data: ${JSON.stringify(req.app.locals.gameManager.listTables())}\n\n`;
-
-  res.write(data);
-
-  gameManager.printGMMessage(`Connection opened to ${req.session.username} (${req.session.userID})`);
-  gameManager.registerPlayer(req.session.userID, req.session.username, res);
-
-  req.on('close', () => {
-    gameManager.printGMMessage(`Connection closed to ${req.session.username} (${req.session.userID})`);
-    gameManager.deregisterPlayer(req.session.userID, req.session.username);
-  });
-});
-
-// GET /api/tables/:tableID
-// Get table details
-// tablesRouter.get('/:tableID', requireAuth, (req, res) => {
-//   try {
-//     const { tableID } = req.params;
-//     const table = req.app.locals.gameManager.getTable(parseInt(tableID, 10));
-
-//     if (!table) {
-//       return res.status(404).json({ success: false, message: 'Table not found' });
-//     }
-
-//     return res.status(200).json({
-//       success: true,
-//       table,
-//     });
-//   } catch (error) {
-//     console.error('Get table error:', error);
-//     return res.status(500).json({ success: false, message: 'Failed to get table: ' + error.message });
-//   }
-// });
-
-// GET /api/tables
-// List all tables
-tablesRouter.get('/', requireAuth, (req, res) => {
-  try {
-    const tables = req.app.locals.gameManager.listTables();
-
-    return res.status(200).json({
-      success: true,
-      tables
-    });
-  } catch (error) {
-    console.error('List tables error:', error);
-    return res.status(500).json({ success: false, message: 'Failed to list tables: ' + error.message });
-  }
-});
 
 // POST /api/tables/:tableID/join
 // Join a table
@@ -147,6 +85,40 @@ tablesRouter.post('/', requireAuth, async (req, res) => {
   } catch (error) {
     console.error('Create table error:', error);
     return res.status(500).json({ success: false, message: 'Failed to create table: ' + error.message });
+  }
+});
+
+// GET /api/tables/data
+// SSE endpoint for real-time table updates
+tablesRouter.get('/data', requireAuth, (req, res) => {
+  const gameManager = req.app.locals.gameManager;
+
+  // Set headers for SSE
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream',
+    'Connection': 'keep-alive',
+    'Cache-Control': 'no-cache',
+  });
+
+  gameManager.printGMMessage(`table data connection opened to ${req.session.username} (${req.session.userID})`);
+  gameManager.registerPlayer(req.session.userID, req.session.username, res);
+
+  req.on('close', () => {
+    gameManager.printGMMessage(`table data connection closed to ${req.session.username} (${req.session.userID})`);
+    gameManager.deregisterPlayer(req.session.userID, req.session.username);
+  });
+});
+
+// GET /api/tables
+// List all tables
+tablesRouter.get('/', requireAuth, (req, res) => {
+  try {
+    const tables = req.app.locals.gameManager.listTables();
+
+    return res.status(200).json({ success: true, tables });
+  } catch (error) {
+    console.error('List tables error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to list tables: ' + error.message });
   }
 });
 

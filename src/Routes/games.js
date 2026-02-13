@@ -13,75 +13,6 @@ const requireAuth = (req, res, next) => {
   }
 };
 
-// GET /api/games/data
-// SSE endpoint for real-time game updates
-gamesRouter.get('/data', requireAuth, (req, res) => {
-  const gameManager = req.app.locals.gameManager;
-
-  // Set headers for SSE
-  res.writeHead(200, {
-    'Content-Type': 'text/event-stream',
-    'Connection': 'keep-alive',
-    'Cache-Control': 'no-cache',
-  });
-
-  const data = `data: ${JSON.stringify(gameManager.listGames())}\n\n`;
-
-  res.write(data);
-
-  console.log(`[Game] Connection opened to ${req.session.username} (${req.session.userID})`);
-  gameManager.registerPlayer(req.session.userID, req.session.username, res);
-
-  req.on('close', () => {
-    console.log(`[Game] Connection closed to ${req.session.username} (${req.session.userID})`);
-    gameManager.deregisterPlayer(req.session.userID, req.session.username);
-  });
-});
-
-// GET /api/games/:gameId
-// Get game details (all players)
-gamesRouter.get('/:gameId', requireAuth, (req, res) => {
-  try {
-    const { gameId } = req.params;
-    const gameManager = req.app.locals.gameManager;
-
-    const game = gameManager.getGame(gameId);
-    if (!game) {
-      return res.status(404).json({ success: false, message: 'Game not found' });
-    }
-
-    return res.json({
-      success: true,
-      game: {
-        gameId,
-        status: game.status,
-        currentTurn: game.currentTurn,
-        decidingPlayer: game.decidingPlayer,
-        decidingPlayerName: game.players[game.decidingPlayer]?.username,
-        players: game.players,
-        playerCount: game.players.length,
-        createdAt: game.createdAt,
-      },
-    });
-  } catch (error) {
-    console.error('Get game error:', error);
-    return res.status(500).json({ success: false, message: 'Failed to get game: ' + error.message });
-  }
-});
-
-// GET /api/games
-// List all active games
-gamesRouter.get('/', requireAuth, (req, res) => {
-  try {
-    const games = req.app.locals.gameManager.listGames();
-
-    return res.status(200).json({ success: true, games });
-  } catch (error) {
-    console.error('List games error:', error);
-    return res.status(500).json({ success: false, message: 'Failed to list games: ' + error.message });
-  }
-});
-
 // POST /api/games/:gameID/start
 // Start a game from a table (Only the table creator can start)
 gamesRouter.post('/:gameID/start', requireAuth, async (req, res) => {
@@ -115,6 +46,71 @@ gamesRouter.post('/:gameId/leave', requireAuth, async (req, res) => {
   } catch (error) {
     console.error('Leave game error:', error);
     return res.status(500).json({ success: false, message: 'Failed to leave game: ' + error.message });
+  }
+});
+
+// GET /api/games/data
+// SSE endpoint for real-time game updates
+gamesRouter.get('/data', requireAuth, (req, res) => {
+  const gameManager = req.app.locals.gameManager;
+
+  // Set headers for SSE
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream',
+    'Connection': 'keep-alive',
+    'Cache-Control': 'no-cache',
+  });
+
+  gameManager.printGMMessage(`game data connection opened to ${req.session.username} (${req.session.userID})`);
+  gameManager.registerPlayer(req.session.userID, req.session.username, res);
+
+  req.on('close', () => {
+    gameManager.printGMMessage(`game data connection closed to ${req.session.username} (${req.session.userID})`);
+    gameManager.deregisterPlayer(req.session.userID, req.session.username);
+  });
+});
+
+// GET /api/games/:gameId
+// Get game details (all players)
+// gamesRouter.get('/:gameId', requireAuth, (req, res) => {
+//   try {
+//     const { gameId } = req.params;
+//     const gameManager = req.app.locals.gameManager;
+
+//     const game = gameManager.getGame(gameId);
+//     if (!game) {
+//       return res.status(404).json({ success: false, message: 'Game not found' });
+//     }
+
+//     return res.json({
+//       success: true,
+//       game: {
+//         gameId,
+//         status: game.status,
+//         currentTurn: game.currentTurn,
+//         decidingPlayer: game.decidingPlayer,
+//         decidingPlayerName: game.players[game.decidingPlayer]?.username,
+//         players: game.players,
+//         playerCount: game.players.length,
+//         createdAt: game.createdAt,
+//       },
+//     });
+//   } catch (error) {
+//     console.error('Get game error:', error);
+//     return res.status(500).json({ success: false, message: 'Failed to get game: ' + error.message });
+//   }
+// });
+
+// GET /api/games
+// List all active games
+gamesRouter.get('/', requireAuth, (req, res) => {
+  try {
+    const games = req.app.locals.gameManager.listGames();
+
+    return res.status(200).json({ success: true, games });
+  } catch (error) {
+    console.error('List games error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to list games: ' + error.message });
   }
 });
 

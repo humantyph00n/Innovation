@@ -59,4 +59,86 @@ class GameManager {
 4.  **Extract `GameLifecycleManager`**: Move `gmGames` and `startGame`/`endGame` logic.
 5.  **Refactor Routes**: Update `src/Routes/Tables.js` to call `req.app.locals.gameManager.tables.createTable(...)` instead of the main manager.
 
-Would you like me to proceed with implementing this refactor now?
+
+Adapting Carl Chudyk’s *Innovation* for a mobile screen is a fantastic UI/UX challenge. The game is notorious for board sprawl, tiny text, and complex tracking (especially splayed cards and icon counts).
+
+To make it work on a small screen, you have to abandon the idea of a 1:1 physical recreation. Instead, you must abstract the physical space into logical, scannable data.
+
+Here is a blueprint for laying out *Innovation* for a mobile device, prioritizing a **Portrait** orientation for easy, one-handed play.
+
+---
+
+### 1. The Core UI Strategy: Abstraction over Simulation
+
+On a phone, you cannot afford to show a physically splayed pile of 10 cards. The key is to **only show the top card of the 5 color piles** and let the software handle the math for the icons underneath.
+
+### 2. The Portrait Layout Breakdown
+
+Divide the screen vertically into distinct zones, using collapsible menus (bottom sheets and accordions) to save real estate.
+
+#### **Top Zone: Opponent Summary (15% of screen)**
+
+You need to know what your opponent is doing at a glance without cluttering your board.
+
+* **Player Info:** Avatar, Name, current Score, and number of Achievements.
+* **The "Mini-Board":** A simple row of 5 colored squares representing their 5 piles. Inside each square, just show the Age number of their top card. Tap a square to view the actual card.
+* **Icon Banner:** A thin, persistent strip showing their total count of the 6 game icons.
+
+#### **Middle Zone: The Global Supply & Achievements (15% of screen)**
+
+This sits between the players and should be tightly condensed.
+
+* **Draw Piles:** A single, horizontally scrollable row of decks (Ages 1-10). The top deck clearly highlights the current active age to draw from.
+* **Achievements:** Two icons next to the draw piles: one for Standard Achievements, one for Special Achievements. Tap to open a modal window showing which ones are still available.
+
+#### **Bottom-Middle Zone: Your Player Board (50% of screen)**
+
+This is the interactive core of the game.
+
+* **The 5 Piles:** Displayed as a horizontal scrolling carousel, or a 3-top, 2-bottom grid of cards.
+* **Top Card Only:** Show the full top card so the Dogma text is readable.
+* **Splay Indicators:** Instead of fanning the cards out, put a bold badge on the edge of the pile showing the splay direction (⬅️ Left, ⬆️ Up, ➡️ Right, ⬇️ Down) and a number indicating how many cards are under the top card.
+* **Long-Press to View Splay:** If a player *really* wants to see the cards underneath, a long-press opens a vertical list of the cards in that pile.
+
+#### **Bottom Zone: Your Hand & Actions (20% of screen)**
+
+* **The Hand:** Kept in a "Bottom Sheet" drawer. It peeks out showing just the names and colors of the cards. Swipe up to expand the hand into a full-screen view where you can read the Dogmas and select a card to Meld.
+* **Action Buttons:** Two persistent floating buttons: **Draw** and **Achieve**. (Melding and Dogma actions are triggered by tapping the cards themselves).
+
+---
+
+### 3. Solving the Biggest Problem: Icon Tracking
+
+The most frequent action in *Innovation* is checking if you have more of a specific icon (Crown, Castle, Leaves, Lightbulb, Factory, Clock) than your opponent to see if a Dogma effect is shared.
+
+You should include an **Icon Tracker Dashboard**. This can be a pull-out tab on the side of the screen or a persistent bar above your player board. It should look something like this:
+
+| Icon | You | Opp | Shared? |
+| --- | --- | --- | --- |
+| 👑 (Crown) | **5** | 3 | ❌ |
+| 🏰 (Castle) | 2 | **6** | ✅ |
+| 💡 (Lightbulb) | **4** | **4** | ✅ |
+
+*Highlight the dominant number, and use a simple check/x to indicate if the opponent will share your Dogma if you trigger it.*
+
+---
+
+### 4. Handling Dogma Executions
+
+When a player activates a Dogma, the text is often complex and affects multiple players.
+
+* **Focus Mode:** Dim the rest of the screen and bring the activated card to the center.
+* **Step-by-Step Prompts:** Break the Dogma text down. If the card says "I demand you draw a 1. If you do, transfer a 1...", the UI should prompt the opponent with "Drawing a 1..." and then present the transfer option, rather than making the players track the logic flow themselves.
+
+---
+
+### 5. Alternative: Landscape Layout
+
+If you prefer landscape (better for tablets or two-handed play), the layout shifts:
+
+* **Left sidebar:** Persistent Icon Tracker and Opponent Mini-Board.
+* **Center:** Your 5 color piles laid out side-by-side perfectly.
+* **Right sidebar:** Supply decks, Score, and Achievements.
+* **Bottom:** Your Hand (can stay open as a standard card game fan).
+
+Would you like me to elaborate on how the UI could handle the more complex "Special Achievements" or specific interactions like tucking and scoring cards?
