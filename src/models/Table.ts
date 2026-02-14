@@ -9,7 +9,7 @@ interface TableSeat {
 
 // Main Table class
 export class Table {
-    accessor tTableID: number;
+    accessor tTableID: string;
     accessor tName: string;
     private tControllingPlayerID: number;
     private tSeats: TableSeat[];
@@ -18,7 +18,7 @@ export class Table {
     // private tParley: boolean;
 
     constructor(
-        tableID: number,
+        tableID: string,
         tableName: string,
         creatorID: number
     ) {
@@ -37,7 +37,7 @@ export class Table {
         }));
     }
 
-    public getTableID(): number {
+    public getTableID(): string {
         return this.tTableID; // return ID
     }
 

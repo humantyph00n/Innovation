@@ -18,10 +18,7 @@ const requireAuth = (req, res, next) => {
 tablesRouter.post('/:tableID/join', requireAuth, (req, res) => {
   try {
     const { tableID } = req.params;
-    const result = req.app.locals.gameManager.joinTable(
-      parseInt(tableID, 10),
-      req.session.userID
-    );
+    const result = req.app.locals.gameManager.joinTable( tableID, req.session.userID );
 
     if (!result.success) {
       return res.status(400).json(result);
@@ -41,10 +38,7 @@ tablesRouter.post('/:tableID/join', requireAuth, (req, res) => {
 tablesRouter.post('/:tableID/leave', requireAuth, (req, res) => {
   try {
     const { tableID } = req.params;
-    const result = req.app.locals.gameManager.leaveTable(
-      parseInt(tableID, 10), 
-      req.session.userID
-    );
+    const result = req.app.locals.gameManager.leaveTable( tableID, req.session.userID );
 
     if (!result.success) {
       return res.status(400).json(result);

@@ -7,26 +7,26 @@
  * - Per-game action queuing (serializes concurrent requests)
  * - Game lifecycle (create, start, end, save/restore)
  */
+import chalk from 'chalk';
+import fs from 'fs/promises';
+import fsSync from 'fs';
+
+import { Table } from '../Models/Table.js';
+import { GameSession } from '../Models/GameSession.js';
+
 interface Player {
   userID: number;
   userName: string;
   response: any;
 }
 
-import chalk from 'chalk';
-import { Table } from '../Models/Table.js';
-import { GameSession } from '../Models/GameSession.js';
-import * as fs from 'fs/promises';
-import * as fsSync from 'fs';
-import * as path from 'path';
-
 export class GameManager {
   private static instance: GameManager;
   private gmPlayers: Player[];
   private gmTables: Table[];
-  private gmTableCounter: number;
+  //private gmTableCounter: number;
   private gmGames: GameSession[];
-  //private gmGamesCounter: number;
+  private gmGameObjectCounter: number;
 
   private offensiveFilters: RegExp[];
   private offensiveFiltersPath: string;
@@ -43,13 +43,13 @@ export class GameManager {
     this.gmTables = [];        // tableID -> { tableObj, players, status }
     this.gmGames = [];         // gameId -> { gameState, tableID, players, status }
 
+    // Tracking
+    //this.gmTableCounter = 0;
+    this.gmGameObjectCounter = 0;
+
     // Offensive content filtering
     this.offensiveFilters = [];
     this.offensiveFiltersPath = `${process.env.FILTERSPATH || './src/Regex/OffensiveContentPatterns.txt'}`;
-
-    // Tracking
-    this.gmTableCounter = 0;
-    //this.gmGamesCounter = 0;
 
     // Load offensive filters on initialization (async)
     this.offensiveFiltersLoaded = this.loadOffensiveContentFilters();
@@ -69,8 +69,13 @@ export class GameManager {
     console.log(chalk.green('[GameManager] ') + message);
   }
 
-  // Load offensive filters from file and cache them as RegExp objects
-  // Called on GameManager creation and when signaled by admin
+  //============ OFFENSIVE CONTENT FILTER MANAGEMENT ============
+  
+  /** 
+   * Load offensive filters from file and cache them as RegExp objects
+   * Called on GameManager creation and when signaled by admin
+   * @returns Promise
+   */
   private async loadOffensiveContentFilters(): Promise<void> {
     try {
       if (fsSync.existsSync(this.offensiveFiltersPath)) {
@@ -97,7 +102,10 @@ export class GameManager {
     }
   }
 
-  // Refresh offensive filters cache (called by admin users)
+  /**
+   * Refresh offensive filters cache (called by admin users)
+   * @returns Promise with object containing success boolean and message
+   */ 
   public async refreshOffensiveContentFilters(): Promise<{ success: boolean; message: string }> {
     try {
       this.offensiveFiltersLoaded = this.loadOffensiveContentFilters();
@@ -108,9 +116,11 @@ export class GameManager {
     }
   }
 
-  // Check if a string contains offensive content using cached regex patterns
-  // @param name - String to check
-  // @returns Promise with object containing success boolean and message
+  /**
+   * Check if a string contains offensive content using cached regex patterns
+   * @param name - String to check
+   * @returns Promise with object containing success boolean and message
+   */
   public async offensiveNameCheck(name: string): Promise<{ success: boolean; message: string }> {
     try {
       // Wait for offensive filters to be loaded
@@ -130,21 +140,46 @@ export class GameManager {
 
   //============ PLAYER MANAGEMENT ============
 
+  /**
+   * Register a player upon logging in successfully
+   * @param userID - ID of player to register
+   * @param userName - name of player to register
+   * @param response - name of player to register
+   * @returns object containing success boolean and message
+   */
   public registerPlayer(userID: number, userName: string, response: any) {
     // Only add if not already registered
     if (this.gmPlayers.findIndex(player => player.userID === userID) === -1) {
       this.gmPlayers.push({ userID, userName, response });
       this.printGMMessage(`Registered player ${userName} (${userID})`);
+
+      return { success: true, message: 'Player registered' };
     }
+    return { success: false, message: 'Player already registered' };
   }
 
+  /**
+   * Deregister a player upon logging in successfully
+   * @param userID - ID of player to deregister
+   * @param userName - name of player to deregister
+   * @returns object containing success boolean and message
+   */
   public deregisterPlayer(userID: number, userName: string) {
+    // Only degister if registered
     if (this.gmPlayers.findIndex(player => player.userID === userID) !== -1) {
       this.gmPlayers = this.gmPlayers.filter(player => player.userID !== userID);
       this.printGMMessage(`Deregistered player ${userName} (${userID})`);
+
+      return { success: true, message: 'Player deregistered' };
     }
+    return { success: false, message: 'Player ID isn\' registered' };
   }
 
+  /**
+   * Gets a player's name given the players ID
+   * @param userID - ID of player to deregister
+   * @returns string containing the player's name
+   */
   public getPlayerName(userID: number): string {
     const player = this.gmPlayers.find(p => p.userID === userID);
     return player ? player.userName : "Unknown";
@@ -152,28 +187,37 @@ export class GameManager {
 
   //============ TABLE MANAGEMENT ============
 
-  // Check whether a given string 
+  /**
+   * Check whether a given string passes offensive content filters
+   * @param name - string to be validated 
+   * @returns Promise with object containing success boolean and message
+   */
   private async validateTableName(name: string): Promise<{ success: boolean; message: string }> {
     // Basic validation: non-empty, max length, allowed characters
     const maxLength = 50;
     const validNameRegex = /^[a-zA-Z0-9 _-]+$/; // Alphanumeric, spaces, underscores, hyphens
 
+    // Remove leading and trailing whitespace and check if there is still a string
     if (!name || name.trim().length === 0) {
       return { success: false, message: 'Table name cannot be empty' };
     }
 
+    // Limit length of table name
     if (name.length > maxLength) {
       return { success: false, message: 'Table name is too long' };
     }
 
+    // check for invalid characters
     if (!validNameRegex.test(name)) {
       return { success: false, message: 'Table name contains invalid characters' };
     }
 
+    // check for duplicate names
     if (this.gmTables.some(table => table.getTableName() === name)) {
       return { success: false, message: 'Table name already exists' };
     }
 
+    // check for offensive content
     const offensiveCheck = await this.offensiveNameCheck(name);
     if (offensiveCheck.success === true) {
       return { success: false, message: offensiveCheck.message };
@@ -182,9 +226,12 @@ export class GameManager {
     return { success: true, message: 'Table name is valid' };
   }
 
-  // Create a new table in the lobby
-  // @param {string} tableName - Creator's username
-  // @param {number} creatorID - User creating the table
+  /**
+   * Create a new table in the lobby
+   * @param tableName - string the the user wants to name the table
+   * @param creatorID - ID of the user creating the table
+   * @returns object containing success boolean and message
+   */
   public async createTable(tableName: string, creatorID: number) {
     if (this.gmTables.filter(t => t.getPlayerIDs().includes(creatorID)).length >= 3) {
       return { success: false, message: 'You are already seated at 3 tables. Please leave a table before creating a new one.' };
@@ -201,7 +248,7 @@ export class GameManager {
       return { success: false, message: 'Table name already exists' };
     }
     
-    const newTable = new Table(this.gmTableCounter++, tableName, creatorID);
+    const newTable = new Table(crypto.randomUUID(), tableName, creatorID);
 
     // Creator automatically joins the table
     newTable.joinTable(creatorID, this.getPlayerName(creatorID));
@@ -230,10 +277,12 @@ export class GameManager {
     return { success: true, table: tableData.table };
   }
 
-  // Delete a table
-  // @param {number} tableID - ID of the table to delete
-  // @returns {boolean} Success status
-  public deleteTable(tableID: number, requesterID: number) {
+  /**
+   * Delete a table
+   * @param tableID - ID of the table to delete
+   * @returns object containing success boolean and message
+   */
+  public deleteTable(tableID: string, requesterID: number): { success: boolean; message: string } {
     const table = this.gmTables.find(t => t.getTableID() === tableID);
     const user = this.gmPlayers.find(p => p.userID === requesterID);
     
@@ -265,8 +314,10 @@ export class GameManager {
     return { success: true, message: 'Table deleted' };
   }
 
-  // List all open tables (not started)
-  // @returns {array} Array of table summaries
+  /**
+   * List all open tables (not started)
+   * @returns {array} Array of table summaries
+   */
   public listTables() {
     return this.gmTables.map(table => ({
       tableID: table.getTableID(),
@@ -284,7 +335,7 @@ export class GameManager {
    * @param {number} userID
    * @returns {object} { success: bool, message: string }
    */
-  public joinTable(tableID: number, userID: number) {
+  public joinTable(tableID: string, userID: number) {
     const table = this.gmTables.find(t => t.getTableID() === tableID);
     const user = this.gmPlayers.find(p => p.userID === userID);
     
@@ -304,30 +355,44 @@ export class GameManager {
 
     this.printGMMessage(`${user.userName} joined table ${tableID}`);
 
-    // Send table creation event to all connected players
-    const tableData = {
-      action: 'update',
-      table: {
-        tableID: table.getTableID(),
-        tableName: table.getTableName(),
-        maxSeats: table.getMaxSeats(),
-        currentPlayerCount: table.getPlayerCount(),
-        currentPlayerIDs: table.getPlayerIDs()
-      }
-    };
+    let tableData, tableName = table.getTableName();
+
+    if (table.getPlayerCount() === table.getMaxSeats()) {
+      tableData = {
+        action: 'remove',
+        table: { tableID: tableID }
+      };
+
+      // Remove the table
+      this.gmTables = this.gmTables.filter( t => t.getTableID() !== tableID )
+    }
+    else {
+      tableData = {
+        action: 'update',
+        table: {
+          tableID: table.getTableID(),
+          tableName: table.getTableName(),
+          maxSeats: table.getMaxSeats(),
+          currentPlayerCount: table.getPlayerCount(),
+          currentPlayerIDs: table.getPlayerIDs()
+        }
+      };
+    }
     
     this.gmPlayers.forEach(player => {
       this.printGMMessage(`Sending table update event to player ${player.userID}`);
       player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
     });
-    return { success: true, message: 'Joined table' };
+    return { success: true, message: 'Joined table', tableName: tableName };
   }
 
-  // Leave a table
-  // @param {string} tableID
-  // @param {number} userID
-  // @returns {object} { success: bool, message: string }
-  public leaveTable(tableID: number, userID: number) {
+  /**
+   * Leave a table
+   * @param {string} tableID
+   * @param {number} userID
+   * @returns {object} { success: bool, message: string }
+   */
+  public leaveTable(tableID: string, userID: number) {
     const table = this.gmTables.find(t => t.getTableID() === tableID);
     const user = this.gmPlayers.find(p => p.userID === userID);
     
@@ -376,9 +441,7 @@ export class GameManager {
     return { success: true, message: 'Left table', tableName: tableName };
   }
 
-//   /**
-//    * ============ GAME LIFECYCLE ============
-//    */
+  //============ GAME MANAGEMENT ============
 
 //   /**
 //    * Start a game from a table
