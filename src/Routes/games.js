@@ -17,14 +17,14 @@ const requireAuth = (req, res, next) => {
 // Start a game from a table (Only the table creator can start)
 gamesRouter.post('/:gameID/start', requireAuth, async (req, res) => {
   try {
-    const { gameID } = req.params;
-    const result = req.app.locals.gameManager.startGame(gameID, req.session.userID);
+    const { gameID, gameName } = req.params;
+    const result = req.app.locals.gameManager.startGame(gameID, gameName);
 
     if (!result.success) {
       return res.status(400).json(result);
     }
 
-    return res.status(201).json({ success: true, gameId: result.gameId, message: result.message });
+    return res.status(201).json({ success: true, message: result.message });
   } catch (error) {
     console.error('Start game error:', error);
     return res.status(500).json({ success: false, message: 'Failed to start game: ' + error.message });
@@ -47,27 +47,6 @@ gamesRouter.post('/:gameId/leave', requireAuth, async (req, res) => {
     console.error('Leave game error:', error);
     return res.status(500).json({ success: false, message: 'Failed to leave game: ' + error.message });
   }
-});
-
-// GET /api/games/data
-// SSE endpoint for real-time game updates
-gamesRouter.get('/data', requireAuth, (req, res) => {
-  const gameManager = req.app.locals.gameManager;
-
-  // Set headers for SSE
-  res.writeHead(200, {
-    'Content-Type': 'text/event-stream',
-    'Connection': 'keep-alive',
-    'Cache-Control': 'no-cache',
-  });
-
-  gameManager.printGMMessage(`game data connection opened to ${req.session.username} (${req.session.userID})`);
-  gameManager.registerPlayer(req.session.userID, req.session.username, res);
-
-  req.on('close', () => {
-    gameManager.printGMMessage(`game data connection closed to ${req.session.username} (${req.session.userID})`);
-    gameManager.deregisterPlayer(req.session.userID, req.session.username);
-  });
 });
 
 // GET /api/games/:gameId

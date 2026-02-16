@@ -13,8 +13,8 @@
 export class GameSession {
     // private gsGameManager: any;         // Manager of the GameSession instance
     // private gsSeed?: number;          // Seed for random number generation
-    // accessor gsInstanceID: number;   // ID of the GameSession instance
-    // accessor gsName: string;         // Name of the GameSession
+    accessor gsInstanceID: string;   // ID of the GameSession instance
+    accessor gsName: string;         // Name of the GameSession
 //     private gsConfig: GameConfig;   // Configuration of the GameSession
 //     private gsCardDB: any; // Reference to the CardDatabase instance
 
@@ -48,17 +48,17 @@ export class GameSession {
 //     private gsStateEffectsDirty: boolean;
 //     private mCachedStateEffects: StateEffect[];
 
-    // constructor(data: {
+    constructor(data: {
     //     seed?: number;
-    //     instanceID: number;
-    //     name: string;
+        instanceID: string;
+        name: string;
     //     // gameConfig: GameConfig;
-    // }) {
+    }) {
     //     // GameSession configuration
     //     this.gsGameManager = require('./../../dist/models/services/GameManager');
     //     this.gsSeed = data.seed;
-    //     this.gsInstanceID = data.instanceID;
-//         this.gsName = data.name;
+        this.gsInstanceID = data.instanceID;
+        this.gsName = data.name;
 //         this.gsConfig = data.gameConfig;
 //         this.gsCardDB = require('./../../dist/models/services/CardDatabase');
 
@@ -91,7 +91,7 @@ export class GameSession {
 //             this.gsShowcases[i] = [];
 //             this.gsSafes[i] = null;
 //         }
-//     }
+    }
 
 //     public GetStatus(): GameStatus {
 //         return this.gsStatus;

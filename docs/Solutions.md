@@ -59,6 +59,112 @@ class GameManager {
 4.  **Extract `GameLifecycleManager`**: Move `gmGames` and `startGame`/`endGame` logic.
 5.  **Refactor Routes**: Update `src/Routes/Tables.js` to call `req.app.locals.gameManager.tables.createTable(...)` instead of the main manager.
 
+---
+Prevent multiple simultaneous logins from the same account
+
+Recommended Approach: Session Management with Force Logout
+1. Track Active Sessions in GameManager
+Modify the Player interface to include session tracking:
+
+interface Player {
+  userID: number;
+  userName: string;
+  response: any;
+  sessionID: string;  // Add this
+  loginTime: Date;    // Add this
+}
+
+2. Modify the Login Route
+Update /api/auth/login to check for existing sessions:
+
+authRouter.post('/login', async (req, res) => {
+  try {
+    const { username, password } = req.body;
+
+    if (!username || !password) {
+      return res.status(400).json({ success: false, message: 'Missing username/email or password' });
+    }
+
+    const user = await User.findOne({ $or: [{ username }, { email: username }] });
+    if (!user) {
+      return res.status(401).json({ success: false, message: 'Invalid credentials' });
+    }
+
+    if (user.userStatus !== 'active') {
+      return res.status(403).json({ success: false, message: `Account is ${user.userStatus}` });
+    }
+
+    const isValidPassword = await bcrypt.compare(password, user.password);
+    if (!isValidPassword) {
+      return res.status(401).json({ success: false, message: 'Invalid credentials' });
+    }
+
+    // **NEW: Check for existing session**
+    const gameManager = req.app.locals.gameManager;
+    const existingPlayer = gameManager.getPlayerByID(user.id);
+    
+    if (existingPlayer) {
+      // Force logout the existing session
+      gameManager.deregisterPlayer(user.id, user.username);
+      
+      // Optionally notify the old session
+      try {
+        existingPlayer.response.write(`data: ${JSON.stringify({
+          type: 'session',
+          action: 'force-logout',
+          message: 'Your account was logged in from another location'
+        })}\n\n`);
+      } catch (e) {
+        // Old connection might be dead
+      }
+    }
+
+    // Set new session
+    req.session.userID = user.id;
+    req.session.username = username;
+
+    return res.status(200).json({ 
+      success: true, 
+      message: 'Logged in successfully', 
+      userID: user.id, 
+      username: user.username 
+    });
+  } catch (error) {
+    console.error('Login error:', error);
+    return res.status(500).json({ success: false, message: 'Server error: ' + error.message });
+  }
+});
+
+
+3. Add Helper Method to GameManager
+Add this method to GameManager:
+
+/**
+ * Get a player by their userID
+ * @param userID - ID of player to find
+ * @returns Player object or undefined
+ */
+public getPlayerByID(userID: number): Player | undefined {
+  return this.gmPlayers.find(p => p.userID === userID);
+}
+
+4. Handle Force Logout on Client
+In your SSE connection handler (likely in useLobbyData.js), add:
+
+eventSource.onmessage = (event) => {
+  const data = JSON.parse(event.data);
+  
+  if (data.type === 'session' && data.action === 'force-logout') {
+    // Show notification to user
+    alert(data.message);
+    // Redirect to login
+    window.location.href = '/login';
+  }
+  
+  // ... rest of your message handling
+};
+
+---
 
 Adapting Carl Chudyk’s *Innovation* for a mobile screen is a fantastic UI/UX challenge. The game is notorious for board sprawl, tiny text, and complex tracking (especially splayed cards and icon counts).
 

@@ -82,27 +82,6 @@ tablesRouter.post('/', requireAuth, async (req, res) => {
   }
 });
 
-// GET /api/tables/data
-// SSE endpoint for real-time table updates
-tablesRouter.get('/data', requireAuth, (req, res) => {
-  const gameManager = req.app.locals.gameManager;
-
-  // Set headers for SSE
-  res.writeHead(200, {
-    'Content-Type': 'text/event-stream',
-    'Connection': 'keep-alive',
-    'Cache-Control': 'no-cache',
-  });
-
-  gameManager.printGMMessage(`table data connection opened to ${req.session.username} (${req.session.userID})`);
-  gameManager.registerPlayer(req.session.userID, req.session.username, res);
-
-  req.on('close', () => {
-    gameManager.printGMMessage(`table data connection closed to ${req.session.username} (${req.session.userID})`);
-    gameManager.deregisterPlayer(req.session.userID, req.session.username);
-  });
-});
-
 // GET /api/tables
 // List all tables
 tablesRouter.get('/', requireAuth, (req, res) => {

@@ -6,15 +6,13 @@ import JoinedTables from "../Components/JoinedTables";
 import OpenTables from "../Components/OpenTables";
 
 // Custom hooks
-// import { useGameData } from '../Hooks/useGameData';
-import { useTableData } from '../Hooks/useTableData';
+import { useLobbyData } from '../Hooks/useLobbyData'
 
 // Styles
 import "./Lobby.css";
 
 function Lobby() {
-  // const { games } = useGameData();
-  const { tables } = useTableData();
+  const { tables, games } = useLobbyData();
 
   return (
     <>

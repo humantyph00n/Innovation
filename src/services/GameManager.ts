@@ -24,9 +24,7 @@ export class GameManager {
   private static instance: GameManager;
   private gmPlayers: Player[];
   private gmTables: Table[];
-  //private gmTableCounter: number;
   private gmGames: GameSession[];
-  private gmGameObjectCounter: number;
 
   private offensiveFilters: RegExp[];
   private offensiveFiltersPath: string;
@@ -42,10 +40,6 @@ export class GameManager {
     // Registries
     this.gmTables = [];        // tableID -> { tableObj, players, status }
     this.gmGames = [];         // gameId -> { gameState, tableID, players, status }
-
-    // Tracking
-    //this.gmTableCounter = 0;
-    this.gmGameObjectCounter = 0;
 
     // Offensive content filtering
     this.offensiveFilters = [];
@@ -144,7 +138,7 @@ export class GameManager {
    * Register a player upon logging in successfully
    * @param userID - ID of player to register
    * @param userName - name of player to register
-   * @param response - name of player to register
+   * @param response - http response of player
    * @returns object containing success boolean and message
    */
   public registerPlayer(userID: number, userName: string, response: any) {
@@ -213,7 +207,8 @@ export class GameManager {
     }
 
     // check for duplicate names
-    if (this.gmTables.some(table => table.getTableName() === name)) {
+    if (this.gmTables.some(table => table.tName === name) ||
+      this.gmGames.some(game => game.gsName === name)) {
       return { success: false, message: 'Table name already exists' };
     }
 
@@ -244,7 +239,7 @@ export class GameManager {
 
     // Synchronous Double-Check
     // We are now back on the main thread. Check one last time before mutating state.
-    if (this.gmTables.some(table => table.getTableName() === tableName)) {
+    if (this.gmTables.some(table => table.tName === tableName)) {
       return { success: false, message: 'Table name already exists' };
     }
     
@@ -255,14 +250,15 @@ export class GameManager {
 
     // Register the new table
     this.gmTables.push(newTable);
-    this.printGMMessage(`Created table ${tableName} (ID: ${newTable.getTableID()})`);
+    this.printGMMessage(`Created table ${tableName} (ID: ${newTable.tTableID})`);
 
     // Send table creation event to all connected players
     const tableData = {
+      type: 'table',
       action: 'add',
       table: {
-        tableID: newTable.getTableID(),
-        tableName: newTable.getTableName(),
+        tableID: newTable.tTableID,
+        tableName: newTable.tName,
         maxSeats: newTable.getMaxSeats(),
         currentPlayerCount: newTable.getPlayerCount(),
         currentPlayerIDs: newTable.getPlayerIDs()
@@ -283,7 +279,7 @@ export class GameManager {
    * @returns object containing success boolean and message
    */
   public deleteTable(tableID: string, requesterID: number): { success: boolean; message: string } {
-    const table = this.gmTables.find(t => t.getTableID() === tableID);
+    const table = this.gmTables.find(t => t.tTableID === tableID);
     const user = this.gmPlayers.find(p => p.userID === requesterID);
     
     if (!table || !user) {
@@ -296,6 +292,7 @@ export class GameManager {
 
     // Send table deletion event to all connected players
     const tableData = {
+      type: 'table',
       action: 'remove',
       table: {
         tableID: tableID
@@ -308,7 +305,7 @@ export class GameManager {
     });
 
     // Remove the table
-    this.gmTables = this.gmTables.filter( t => t.getTableID() !== tableID );
+    this.gmTables = this.gmTables.filter( t => t.tTableID !== tableID );
     this.printGMMessage(`Deleted table ${tableID}`);
 
     return { success: true, message: 'Table deleted' };
@@ -320,8 +317,8 @@ export class GameManager {
    */
   public listTables() {
     return this.gmTables.map(table => ({
-      tableID: table.getTableID(),
-      tableName: table.getTableName(),
+      tableID: table.tTableID,
+      tableName: table.tName,
       // Add any other properties you need
       maxSeats: table.getMaxSeats(),
       currentPlayerCount: table.getPlayerCount(),
@@ -335,8 +332,8 @@ export class GameManager {
    * @param {number} userID
    * @returns {object} { success: bool, message: string }
    */
-  public joinTable(tableID: string, userID: number) {
-    const table = this.gmTables.find(t => t.getTableID() === tableID);
+  public joinTable(tableID: string, userID: number): { success: boolean; message: string } {
+    const table = this.gmTables.find(t => t.tTableID === tableID);
     const user = this.gmPlayers.find(p => p.userID === userID);
     
     if (!table || !user) {
@@ -355,35 +352,25 @@ export class GameManager {
 
     this.printGMMessage(`${user.userName} joined table ${tableID}`);
 
-    let tableData, tableName = table.getTableName();
+    const tableData = {
+      type: 'table',
+      action: 'update',
+      table: {
+        tableID: table.tTableID,
+        tableName: table.tName,
+        maxSeats: table.getMaxSeats(),
+        currentPlayerCount: table.getPlayerCount(),
+        currentPlayerIDs: table.getPlayerIDs()
+      }
+    };
 
-    if (table.getPlayerCount() === table.getMaxSeats()) {
-      tableData = {
-        action: 'remove',
-        table: { tableID: tableID }
-      };
-
-      // Remove the table
-      this.gmTables = this.gmTables.filter( t => t.getTableID() !== tableID )
-    }
-    else {
-      tableData = {
-        action: 'update',
-        table: {
-          tableID: table.getTableID(),
-          tableName: table.getTableName(),
-          maxSeats: table.getMaxSeats(),
-          currentPlayerCount: table.getPlayerCount(),
-          currentPlayerIDs: table.getPlayerIDs()
-        }
-      };
-    }
-    
+    // Send update event to all connected players
     this.gmPlayers.forEach(player => {
-      this.printGMMessage(`Sending table update event to player ${player.userID}`);
+      this.printGMMessage(`Sending table event to player ${player.userID}`);
       player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
     });
-    return { success: true, message: 'Joined table', tableName: tableName };
+
+    return { success: true, message: `Joined table ${table.tName}` };
   }
 
   /**
@@ -392,10 +379,10 @@ export class GameManager {
    * @param {number} userID
    * @returns {object} { success: bool, message: string }
    */
-  public leaveTable(tableID: string, userID: number) {
-    const table = this.gmTables.find(t => t.getTableID() === tableID);
+  public leaveTable(tableID: string, userID: number): { success: boolean; message: string } {
+    const table = this.gmTables.find(t => t.tTableID === tableID);
     const user = this.gmPlayers.find(p => p.userID === userID);
-    
+
     if (!table || !user) {
       return { success: false, message: 'Table not found or user not registered' };
     }
@@ -408,23 +395,25 @@ export class GameManager {
 
     this.printGMMessage(`${user.userName} left table ${tableID}`);
 
-    let tableData, tableName = table.getTableName();
+    let tableData, tableName = table.tName;
 
     if (table.getPlayerCount() === 0) {
       tableData = {
+        type: 'table',
         action: 'remove',
         table: { tableID: tableID }
       };
 
       // Remove the table
-      this.gmTables = this.gmTables.filter( t => t.getTableID() !== tableID )
+      this.gmTables = this.gmTables.filter(t => t.tTableID !== tableID)
     }
     else {
       tableData = {
+        type: 'table',
         action: 'update',
         table: {
-          tableID: table.getTableID(),
-          tableName: table.getTableName(),
+          tableID: table.tTableID,
+          tableName: table.tName,
           maxSeats: table.getMaxSeats(),
           currentPlayerCount: table.getPlayerCount(),
           currentPlayerIDs: table.getPlayerIDs()
@@ -438,72 +427,22 @@ export class GameManager {
       player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
     });
 
-    return { success: true, message: 'Left table', tableName: tableName };
+    return { success: true, message: `Left table ${tableName}` };
   }
 
   //============ GAME MANAGEMENT ============
 
-//   /**
-//    * Start a game from a table
-//    * @param {string} tableID
-//    * @param {number} initiatoruserID - User initiating start (must be creator)
-//    * @returns {object} { success: bool, gameId?: string, message: string }
-//    */
-//   startGame(tableID, initiatoruserID) {
-//     const table = this.tables.get(tableID);
-//     if (!table) {
-//       return { success: false, message: 'Table not found' };
-//     }
-
-//     if (initiatoruserID !== table.creatoruserID) {
-//       return { success: false, message: 'Only the table creator can start the game' };
-//     }
-
-//     if (table.players.length < 2) {
-//       return { success: false, message: 'Need at least 2 players to start a game' };
-//     }
-
-//     if (table.status !== 'waiting') {
-//       return { success: false, message: 'Game has already started' };
-//     }
-
-//     // Mark table as starting
-//     table.status = 'started';
-
-//     try {
-//       // Create GameState instance
-//       const gameId = `game_${this.gameCounter++}_${Date.now()}`;
-//       const gameState = new this.GameStateClass({
-//         instanceID: this.gameCounter,
-//         gameConfig: table.gameConfig,
-//       });
-
-//       // Setup and initialize the game
-//       gameState.SetupGame();
-
-//       // Register game
-//       this.games.set(gameId, {
-//         gameId,
-//         gameState,
-//         tableID,
-//         players: table.players.map(p => ({ userID: p.userID, username: p.username })),
-//         status: 'active', // active | paused | completed
-//         createdAt: new Date(),
-//         currentTurn: 0,
-//         decidingPlayer: 0, // index
-//       });
-
-//       // Initialize action queue for this game
-//       this.actionQueues.set(gameId, Promise.resolve());
-
-//       console.log(`[GameManager] Started game ${gameId} from table ${tableID}`);
-//       return { success: true, gameId, message: 'Game started' };
-//     } catch (error) {
-//       console.error(`[GameManager] Error starting game:`, error);
-//       table.status = 'waiting'; // Revert
-//       return { success: false, message: `Failed to start game: ${error.message}` };
-//     }
-//   }
+  /**
+   * Start a game from a table
+   * @param {string} gameID
+   * @param {string} gameName - Name of the new GameSession
+   * @returns {object} { success: bool, message: string }
+   */
+  startGame( gameID: string, gameName: string ) {
+    const game = new GameSession({ instanceID: gameID, name: gameName })
+    
+    this.gmGames.push(game);
+  }
 
   /**
    * List all open tables (not started)

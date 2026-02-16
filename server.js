@@ -14,6 +14,7 @@ import { GameManager } from './dist/Services/GameManager.js';
 
 // Importing Routes
 import { authRouter } from './src/Routes/Auth.js';
+import { dataRouter } from './src/Routes/Data.js';
 import { tablesRouter } from './src/Routes/Tables.js';
 import { gamesRouter } from './src/Routes/Games.js';
 //import { gameActionRouter } from './src/Routes/GameAction.js';
@@ -90,6 +91,7 @@ initializeSession().then(() => {
   
   // Mount routers under /api
   server.use('/api/auth', authRouter);
+  server.use('/api/data', dataRouter);
   server.use('/api/tables', tablesRouter);
   server.use('/api/games', gamesRouter);
   //server.use('/api/gameAction', gameActionRouter);
