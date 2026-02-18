@@ -9,6 +9,7 @@
 // import { RulesInterface } from "./RulesInterface";
 // import { StateEffect } from "./StateEffect";
 // import { TimingEngine } from "./TimingEngine";
+import { Table } from '../Models/Table.js';
 
 export class GameSession {
     // private gsGameManager: any;         // Manager of the GameSession instance
@@ -33,7 +34,8 @@ export class GameSession {
 //     private gsDecrees: Map<string, Card>;
 //     private gsMuseums: Card[];
 
-//     // Player properties as arrays
+    // Player properties as arrays
+    accessor gsPlayerIDs: number[];
 //     private gsPlayerInterfaces: PlayerInterface[]; // Interfaces players use to interact with the GameSession
 //     private gsHands: Card[][];
 //     private gsStacks: Stack[][];
@@ -50,25 +52,24 @@ export class GameSession {
 
     constructor(data: {
     //     seed?: number;
-        instanceID: string;
-        name: string;
+        table: Table;
     //     // gameConfig: GameConfig;
     }) {
-    //     // GameSession configuration
+        // GameSession configuration
     //     this.gsGameManager = require('./../../dist/models/services/GameManager');
     //     this.gsSeed = data.seed;
-        this.gsInstanceID = data.instanceID;
-        this.gsName = data.name;
+        this.gsInstanceID = data.table.tTableID;
+        this.gsName = data.table.tName;
 //         this.gsConfig = data.gameConfig;
 //         this.gsCardDB = require('./../../dist/models/services/CardDatabase');
 
-//         // Initialize ages and achievements 
+        // Initialize ages and achievements 
 //         this.gsInnovations = new Map();
 //         this.gsAchievements = [];
 //         this.gsSpecialAchievements = new Map();
         
-//         // Initialize player arrays
-//         // this.gsPlayerIDs = data.gameConfig.GetPlayers();
+        // Initialize player arrays
+        this.gsPlayerIDs = data.table.getPlayerIDs();
 //         this.gsHands = [];
 //         this.gsStacks = [];
 //         this.gsScorePiles = [];
@@ -79,7 +80,7 @@ export class GameSession {
 //         this.gsShowcases = [];
 //         this.gsSafes = [];
         
-//         // Initialize arrays for each player
+        // Initialize arrays for each player
 //         for (let i = 0; i < this.gsConfig.GetPlayers().length; i++) {
 //             this.gsHands[i] = [];
 //             this.gsStacks[i] = [];
@@ -97,12 +98,12 @@ export class GameSession {
 //         return this.gsStatus;
 //     }
 
-//     // getDecidingPlayer(): { userID: number; username: string } {
-//     //     return {
-//     //         userID: this.userIDs[this.gsDecidingPlayer],
-//     //         username: this.usernames[this.gsDecidingPlayer]
-//     //     };
-//     // }
+    // getDecidingPlayer(): { userID: number; username: string } {
+    //     return {
+    //         userID: this.userIDs[this.gsDecidingPlayer],
+    //         username: this.usernames[this.gsDecidingPlayer]
+    //     };
+    // }
 
 //     // Setup innovations by loading from DB and shuffling
 //     public SetupGame(): void {

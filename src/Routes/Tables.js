@@ -65,7 +65,7 @@ tablesRouter.post('/', requireAuth, async (req, res) => {
       req.session.userID
     );
 
-    if (table?.success === false) {
+    if (!table?.success) {
       return res.status(400).json(table);
     }
 

@@ -45,7 +45,7 @@ export default function Modal() {
   }, [activeModal, handleClose]);
 
   // Handle button actions
-  const handleButtonClick = useCallback((button) => {
+  const handleButtonClick = useCallback(async (button) => {
     if (button.action === 'close') {
       handleClose();
     } else if (button.action === 'submit') {
@@ -55,8 +55,22 @@ export default function Modal() {
       }
     } else if (typeof button.action === 'function') {
       button.action();
+    } else if (typeof button.action === 'string' && activeModal?.onSubmit) {
+      // Handle custom string actions by calling onSubmit with the action
+      const formData = new FormData();
+      try {
+        const result = await activeModal.onSubmit(formData, button.action);
+        
+        if (result?.success) {
+          handleClose();
+        }
+      } catch (error) {
+        console.error('Custom action error:', error);
+      }
+    } else {
+      console.log('🔍 DEBUG: Unknown button action:', button.action);
     }
-  }, [handleClose]);
+  }, [handleClose, activeModal]);
 
   // Render form field
   const renderFormField = (field) => {

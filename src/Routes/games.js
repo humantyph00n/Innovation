@@ -17,8 +17,8 @@ const requireAuth = (req, res, next) => {
 // Start a game from a table (Only the table creator can start)
 gamesRouter.post('/:gameID/start', requireAuth, async (req, res) => {
   try {
-    const { gameID, gameName } = req.params;
-    const result = req.app.locals.gameManager.startGame(gameID, gameName);
+    const { gameID } = req.params;
+    const result = req.app.locals.gameManager.startGame(gameID, req.session.playerID);
 
     if (!result.success) {
       return res.status(400).json(result);

@@ -22,24 +22,23 @@ interface Player {
 
 export class GameManager {
   private static instance: GameManager;
-  private gmPlayers: Player[];
-  private gmTables: Table[];
-  private gmGames: GameSession[];
+  private gmPlayers: Map<number, Player>;
+  private gmTables: Map<string, Table>;
+  private gmGames: Map<string, GameSession>;
 
   private offensiveFilters: RegExp[];
   private offensiveFiltersPath: string;
   private offensiveFiltersLoaded: Promise<void>;
 
   private constructor() {
-    // Store dependencies (injected models)
     // this.CardDatabase = dependencies.CardDatabase;
     // this.seed
     // this.GameStateClass = dependencies.GameStateClass;
-    this.gmPlayers = [];
+    this.gmPlayers = new Map();
 
     // Registries
-    this.gmTables = [];        // tableID -> { tableObj, players, status }
-    this.gmGames = [];         // gameId -> { gameState, tableID, players, status }
+    this.gmTables = new Map();      // tableID -> { tableObj, players, status }
+    this.gmGames = new Map();       // gameID -> { gameState, tableID, players, status }
 
     // Offensive content filtering
     this.offensiveFilters = [];
@@ -143,8 +142,8 @@ export class GameManager {
    */
   public registerPlayer(userID: number, userName: string, response: any) {
     // Only add if not already registered
-    if (this.gmPlayers.findIndex(player => player.userID === userID) === -1) {
-      this.gmPlayers.push({ userID, userName, response });
+    if (!this.gmPlayers.has(userID)) {
+      this.gmPlayers.set(userID, { userID, userName, response });
       this.printGMMessage(`Registered player ${userName} (${userID})`);
 
       return { success: true, message: 'Player registered' };
@@ -160,23 +159,13 @@ export class GameManager {
    */
   public deregisterPlayer(userID: number, userName: string) {
     // Only degister if registered
-    if (this.gmPlayers.findIndex(player => player.userID === userID) !== -1) {
-      this.gmPlayers = this.gmPlayers.filter(player => player.userID !== userID);
+    if (this.gmPlayers.has(userID)) {
+      this.gmPlayers.delete(userID);
       this.printGMMessage(`Deregistered player ${userName} (${userID})`);
 
       return { success: true, message: 'Player deregistered' };
     }
-    return { success: false, message: 'Player ID isn\' registered' };
-  }
-
-  /**
-   * Gets a player's name given the players ID
-   * @param userID - ID of player to deregister
-   * @returns string containing the player's name
-   */
-  public getPlayerName(userID: number): string {
-    const player = this.gmPlayers.find(p => p.userID === userID);
-    return player ? player.userName : "Unknown";
+    return { success: false, message: 'PlayerID isn\' registered' };
   }
 
   //============ TABLE MANAGEMENT ============
@@ -206,10 +195,16 @@ export class GameManager {
       return { success: false, message: 'Table name contains invalid characters' };
     }
 
-    // check for duplicate names
-    if (this.gmTables.some(table => table.tName === name) ||
-      this.gmGames.some(game => game.gsName === name)) {
-      return { success: false, message: 'Table name already exists' };
+    // check for duplicate names in tables
+    for (const [, value] of this.gmTables) {
+      if (value.tName === name)
+        return { success: false, message: 'Table name already exists' };
+    }
+
+    // check for duplicate names in games
+    for (const [, value] of this.gmGames) {
+      if (value.gsName === name)
+        return { success: false, message: 'Table name already exists' };
     }
 
     // check for offensive content
@@ -227,11 +222,19 @@ export class GameManager {
    * @param creatorID - ID of the user creating the table
    * @returns object containing success boolean and message
    */
-  public async createTable(tableName: string, creatorID: number) {
-    if (this.gmTables.filter(t => t.getPlayerIDs().includes(creatorID)).length >= 3) {
+  public async createTable(tableName: string, creatorID: number): Promise<{ success: boolean; message: string; table?: any }> {
+    // Check if creater is registered
+    if (!this.gmPlayers.has(creatorID)) {
+      return { success: false, message: 'Player isn\'t registered' };
+    }
+    
+    // Check how many games and tables the creator is playing or seated
+    if (Array.from(this.gmTables.values())
+      .filter(t => t.getPlayerIDs().includes(creatorID)).length >= 3 ) {
       return { success: false, message: 'You are already seated at 3 tables. Please leave a table before creating a new one.' };
     }
 
+    // Check the submitted name for the table
     const validation = await this.validateTableName(tableName);
     if (validation.success === false) {
       return { success: false, message: validation.message };
@@ -239,17 +242,18 @@ export class GameManager {
 
     // Synchronous Double-Check
     // We are now back on the main thread. Check one last time before mutating state.
-    if (this.gmTables.some(table => table.tName === tableName)) {
+    if (Array.from(this.gmTables.values()).some(t => t.tName === tableName)) {
       return { success: false, message: 'Table name already exists' };
     }
     
-    const newTable = new Table(crypto.randomUUID(), tableName, creatorID);
+    // Assign the table a random UUID and submitted name
+    const newTable = new Table(crypto.randomUUID(), tableName);
 
     // Creator automatically joins the table
-    newTable.joinTable(creatorID, this.getPlayerName(creatorID));
+    newTable.joinTable(creatorID, this.gmPlayers.get(creatorID)?.userName || 'Unknown');
 
     // Register the new table
-    this.gmTables.push(newTable);
+    this.gmTables.set(newTable.tTableID, newTable);
     this.printGMMessage(`Created table ${tableName} (ID: ${newTable.tTableID})`);
 
     // Send table creation event to all connected players
@@ -265,12 +269,12 @@ export class GameManager {
       }
     };
     
-    this.gmPlayers.forEach(player => {
-      this.printGMMessage(`Sending table creation event to player ${player.userID}`);
-      player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
+    this.gmPlayers.forEach( p => {
+      this.printGMMessage(`Sending table creation event to player ${p.userName} (${p.userID})`);
+      p.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
     });
 
-    return { success: true, table: tableData.table };
+    return { success: true, message: 'Table created', table: tableData.table };
   }
 
   /**
@@ -279,14 +283,14 @@ export class GameManager {
    * @returns object containing success boolean and message
    */
   public deleteTable(tableID: string, requesterID: number): { success: boolean; message: string } {
-    const table = this.gmTables.find(t => t.tTableID === tableID);
-    const user = this.gmPlayers.find(p => p.userID === requesterID);
+    const table = Array.from(this.gmTables.values()).find(t => t.tTableID === tableID);
+    const user = Array.from(this.gmPlayers.values()).find(p => p.userID === requesterID);
     
     if (!table || !user) {
       return { success: false, message: 'Table not found or user not registered' };
     }
     
-    if (table.getControllerID() !== requesterID) {
+    if (table.tControllingPlayerID !== requesterID) {
       return { success: false, message: 'User doesn\'t have permission to delete table' };
     }
 
@@ -305,7 +309,7 @@ export class GameManager {
     });
 
     // Remove the table
-    this.gmTables = this.gmTables.filter( t => t.tTableID !== tableID );
+    this.gmTables.delete( tableID );
     this.printGMMessage(`Deleted table ${tableID}`);
 
     return { success: true, message: 'Table deleted' };
@@ -316,13 +320,13 @@ export class GameManager {
    * @returns {array} Array of table summaries
    */
   public listTables() {
-    return this.gmTables.map(table => ({
-      tableID: table.tTableID,
-      tableName: table.tName,
+    return this.gmTables.forEach(t => ({
+      tableID: t.tTableID,
+      tableName: t.tName,
       // Add any other properties you need
-      maxSeats: table.getMaxSeats(),
-      currentPlayerCount: table.getPlayerCount(),
-      currentPlayerIDs: table.getPlayerIDs()
+      maxSeats: t.getMaxSeats(),
+      currentPlayerCount: t.getPlayerCount(),
+      currentPlayerIDs: t.getPlayerIDs()
     }));
   };
 
@@ -333,8 +337,8 @@ export class GameManager {
    * @returns {object} { success: bool, message: string }
    */
   public joinTable(tableID: string, userID: number): { success: boolean; message: string } {
-    const table = this.gmTables.find(t => t.tTableID === tableID);
-    const user = this.gmPlayers.find(p => p.userID === userID);
+    const table = Array.from(this.gmTables.values()).find(t => t.tTableID === tableID);
+    const user = Array.from(this.gmPlayers.values()).find(p => p.userID === userID);
     
     if (!table || !user) {
       return { success: false, message: 'Table not found or user not registered' };
@@ -438,10 +442,43 @@ export class GameManager {
    * @param {string} gameName - Name of the new GameSession
    * @returns {object} { success: bool, message: string }
    */
-  startGame( gameID: string, gameName: string ) {
-    const game = new GameSession({ instanceID: gameID, name: gameName })
+  startGame(gameID: string, playerID: number): { success: boolean; message: string; game?: any } {
+    const table = this.gmTables.find( t => t.getTableID() === gameID );
+
+    if (!table) {
+      return { success: false, message: 'Table doesn\'t exist.  Cannot start game.' };
+    }
+
+    if (table.tControllingPlayerID !== playerID) {
+      return { success: false, message: `${this.getPlayerName(playerID)} isn't controlling player.  Cannot start game.` };
+    }
+
+    const newGame = new GameSession({ table: table })
     
-    this.gmGames.push(game);
+    this.gmGames.push(newGame);
+    this.printGMMessage(`Started game ${newGame.gsName} (ID: ${gameID})`);
+
+    // Send game start event to all seated players
+    const gameData = {
+      type: 'game',
+      action: 'start',
+      game: {
+        gameID: gameID,
+        gameName: newGame.gsName,
+        gamePlayerIDs: table.getPlayerIDs()
+      }
+    };
+
+    const gamePlayers = this.gmPlayers.filter(player =>
+      newGame.gsPlayerIDs.includes(player.userID)
+    );
+
+    gamePlayers.forEach(player => {
+      this.printGMMessage(`Sending game start event to player ${player.userID}`);
+      player.response.write(`data: ${JSON.stringify(gameData)}\n\n`);
+    });
+
+    return { success: true, message: 'Game started', game: newGame };
   }
 
   /**

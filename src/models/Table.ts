@@ -11,7 +11,7 @@ interface TableSeat {
 export class Table {
     accessor tTableID: string;
     accessor tName: string;
-    private tControllingPlayerID: number;
+    accessor tControllingPlayerID: number;
     private tSeats: TableSeat[];
     // private tExpansions: CardSet[];
     // private tTeams: boolean;
@@ -19,12 +19,11 @@ export class Table {
 
     constructor(
         tableID: string,
-        tableName: string,
-        creatorID: number
+        tableName: string
     ) {
         this.tTableID = tableID;
         this.tName = tableName;
-        this.tControllingPlayerID = creatorID;
+        this.tControllingPlayerID = NaN;
         // this.tExpansions = [];
         // this.tTeams = false;
         // this.tParley = false;
@@ -35,18 +34,6 @@ export class Table {
             playerName: null,
             joinedAt: null
         }));
-    }
-
-    public getTableID(): string {
-        return this.tTableID; // return ID
-    }
-
-    public getTableName(): string {
-        return this.tName;
-    }
-
-    public getControllerID(): number {
-        return this.tControllingPlayerID; // return ID
     }
 
     public getMaxSeats(): number {
