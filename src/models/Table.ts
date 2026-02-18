@@ -3,7 +3,6 @@
 // Player seat information
 interface TableSeat {
     playerId: number | null;      // null if seat is empty
-    playerName: string | null;    
     joinedAt: Date | null;        // Timestamp when player joined
 }
 
@@ -56,7 +55,7 @@ export class Table {
     }
 
     // Join the table
-    public joinTable(playerId: number, playerName: string)  {
+    public joinTable(playerId: number)  {
         // Check if player already seated
         if ( this.tSeats.some(seat => seat.playerId === playerId) ) {
             return { success: false, message: 'You are already seated at this table' };
@@ -71,7 +70,6 @@ export class Table {
         // Seat the player
         this.tSeats[emptySeatIndex] = {
             playerId,
-            playerName,
             joinedAt: new Date()
         };
 
@@ -89,7 +87,6 @@ export class Table {
         // Clear the seat
         this.tSeats[seatIndex] = {
             playerId: null,
-            playerName: null,
             joinedAt: null
         };
         
