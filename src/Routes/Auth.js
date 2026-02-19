@@ -14,10 +14,6 @@ mongoose.connect(process.env.MONGODB_URI).then()
 
 // User Schema
 const userSchema = new mongoose.Schema({
-  userID: {
-    type: Number,
-    unique: true
-  },
   username: {
     type: String,
     required: true,

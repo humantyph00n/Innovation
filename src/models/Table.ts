@@ -10,7 +10,7 @@ interface TableSeat {
 export class Table {
     accessor tTableID: string;
     accessor tName: string;
-    accessor tControllingPlayerID: number;
+    accessor tControllingPlayerID!: number;
     private tSeats: TableSeat[];
     // private tExpansions: CardSet[];
     // private tTeams: boolean;
@@ -22,7 +22,6 @@ export class Table {
     ) {
         this.tTableID = tableID;
         this.tName = tableName;
-        this.tControllingPlayerID = NaN;
         // this.tExpansions = [];
         // this.tTeams = false;
         // this.tParley = false;
@@ -72,6 +71,10 @@ export class Table {
             playerId,
             joinedAt: new Date()
         };
+
+        if (!this.tControllingPlayerID) {
+            this.tControllingPlayerID = playerId;
+        }
 
         // Player has been seated
         return { success: true, message: 'You have been seated at the table' };
