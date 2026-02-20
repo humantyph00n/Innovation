@@ -496,15 +496,18 @@ export class GameManager {
   }
 
   /**
-   * List all open tables (not started)
-   * @returns {array} Array of table summaries
+   * List games for a specific user
+   * @param userID - ID of the user to filter games for
+   * @returns {array} Array of game summaries where the user is a player
    */
-  public listGames() {
-    return Array.from(this.gmGames.values()).map(g => ({
-      gameID: g.gsGameID,
-      gameName: g.gsName,
-      currentPlayerIDs: g.gsPlayerIDs
-    }));
+  public listGames(userID: number) {
+    return Array.from(this.gmGames.values())
+      .filter(g => g.gsPlayerIDs.includes(userID))
+      .map(g => ({
+        gameID: g.gsGameID,
+        gameName: g.gsName,
+        currentPlayerIDs: g.gsPlayerIDs
+      }));
   }
 }
 //   /**
