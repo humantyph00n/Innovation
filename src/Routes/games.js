@@ -18,7 +18,7 @@ const requireAuth = (req, res, next) => {
 gamesRouter.post('/:gameID/start', requireAuth, async (req, res) => {
   try {
     const { gameID } = req.params;
-    const result = req.app.locals.gameManager.startGame(gameID, req.session.playerID);
+    const result = req.app.locals.gameManager.startGame(gameID, req.session.userID);
 
     if (!result.success) {
       return res.status(400).json(result);
@@ -49,36 +49,36 @@ gamesRouter.post('/:gameId/leave', requireAuth, async (req, res) => {
   }
 });
 
-// GET /api/games/:gameId
+// GET /api/games/:gameID
 // Get game details (all players)
-// gamesRouter.get('/:gameId', requireAuth, (req, res) => {
-//   try {
-//     const { gameId } = req.params;
-//     const gameManager = req.app.locals.gameManager;
+gamesRouter.get('/:gameID', requireAuth, (req, res) => {
+  try {
+    const { gameId } = req.params;
+    const gameManager = req.app.locals.gameManager;
 
-//     const game = gameManager.getGame(gameId);
-//     if (!game) {
-//       return res.status(404).json({ success: false, message: 'Game not found' });
-//     }
+    const game = gameManager.getGame(gameId);
+    if (!game) {
+      return res.status(404).json({ success: false, message: 'Game not found' });
+    }
 
-//     return res.json({
-//       success: true,
-//       game: {
-//         gameId,
-//         status: game.status,
-//         currentTurn: game.currentTurn,
-//         decidingPlayer: game.decidingPlayer,
-//         decidingPlayerName: game.players[game.decidingPlayer]?.username,
-//         players: game.players,
-//         playerCount: game.players.length,
-//         createdAt: game.createdAt,
-//       },
-//     });
-//   } catch (error) {
-//     console.error('Get game error:', error);
-//     return res.status(500).json({ success: false, message: 'Failed to get game: ' + error.message });
-//   }
-// });
+    return res.json({
+      success: true,
+      game: {
+        gameId,
+        status: game.status,
+        currentTurn: game.currentTurn,
+        decidingPlayer: game.decidingPlayer,
+        decidingPlayerName: game.players[game.decidingPlayer]?.username,
+        players: game.players,
+        playerCount: game.players.length,
+        createdAt: game.createdAt,
+      },
+    });
+  } catch (error) {
+    console.error('Get game error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to get game: ' + error.message });
+  }
+});
 
 // GET /api/games
 // List all active games

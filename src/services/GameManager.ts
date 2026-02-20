@@ -465,7 +465,7 @@ export class GameManager {
       game: {
         gameID: tableID,
         gameName: newGame.gsName,
-        gamePlayerIDs: table.getPlayerIDs()
+        currentPlayerIDs: table.getPlayerIDs()
       }
     };
 
@@ -502,7 +502,8 @@ export class GameManager {
   public listGames() {
     return Array.from(this.gmGames.values()).map(g => ({
       gameID: g.gsGameID,
-      gameName: g.gsName
+      gameName: g.gsName,
+      currentPlayerIDs: g.gsPlayerIDs
     }));
   }
 }

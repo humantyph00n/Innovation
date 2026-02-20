@@ -4,7 +4,7 @@ import { useModal } from './useModal';
 export function useJoinedTableModal() {
   const { showForm, showError, closeModal } = useModal();
 
-  const joinedTableModal = (tableID) => {
+  const openJoinedTableModal = (tableID) => {
     showForm(
       'Table',
       [
@@ -77,7 +77,6 @@ export function useJoinedTableModal() {
   };
 
   return {
-    joinedTableModal,
-    openJoinedTableModal: joinedTableModal  // Add alias for compatibility
+    openJoinedTableModal
   };
 }

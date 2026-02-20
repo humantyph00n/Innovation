@@ -9,9 +9,8 @@ function AwaitingActions({ games }) {
   const { user } = useAuth();
 
   // Filter games for active games section - games where user is currently seated
-  const AwaitingActions = games.filter(g => {
-    if (!user?.id || !g.currentPlayerIDs ) return false;
-    return g.activePlayerID === user.id;
+  const awaitingActions = games.filter(g => {
+    return g.activePlayerID === user.id ? true : false;
   });
 
   return (
@@ -20,8 +19,8 @@ function AwaitingActions({ games }) {
         <h1>Awaiting Actions</h1>
       </div>
       <List>
-        {AwaitingActions.length > 0 ? (
-          AwaitingActions.map((g, index) => <Game key={g.gameID} gameID={g.gameID} gameName={g.gameName} />)
+        {awaitingActions.length > 0 ? (
+          awaitingActions.map((g, index) => <Game key={g.gameID} gameID={g.gameID} gameName={g.gameName}/>)
         ) : (
           <div className="no-games-message">No active games.</div>
         )}

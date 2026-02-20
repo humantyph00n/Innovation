@@ -4,9 +4,8 @@
  * Handles: in-game actions (play card, claim achievement, pass, end turn, etc.)
  * All actions are queued per-game to ensure serialized execution
  */
-
-const express = require('express');
-const router = express.Router();
+import express from 'express';
+const gameActionRouter = express.Router();
 
 /**
  * POST /api/gameAction
@@ -173,4 +172,4 @@ router.get('/game/:gameId/validActions', async (req, res) => {
   }
 });
 
-module.exports = router;
+export { gameActionRouter };

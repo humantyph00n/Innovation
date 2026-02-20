@@ -2,6 +2,8 @@
 import Background from "../Components/Background";
 import UI from "../Components/UI";
 import Header from "../Components/Header";
+import AwaitingActions from "../Components/AwaitingActions";
+import ActiveGames from "../Components/ActiveGames";
 import JoinedTables from "../Components/JoinedTables";
 import OpenTables from "../Components/OpenTables";
 
@@ -19,16 +21,8 @@ function Lobby() {
       <Background />
       <UI>
         <Header />
-        <div className="lobby-content">
-          <div className="section-header">
-            <h1>Awaiting actions</h1>
-          </div>
-        </div>
-        <div className="lobby-content">
-          <div className="section-header">
-            <h1>Active games</h1>
-          </div>
-        </div>
+        <AwaitingActions games={games} />
+        <ActiveGames games={games} />
         <JoinedTables tables={tables} />
         <OpenTables tables={tables} />
       </UI>

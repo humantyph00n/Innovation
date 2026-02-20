@@ -38,7 +38,7 @@ export function useLobbyData(dataType) {
 
         const data = await responseGames.json();
         if (data.success) {
-          setGames(data.tables || []);
+          setGames(data.games || []);
         }
       } catch (error) {
         console.error('Error fetching games:', error);
@@ -56,21 +56,30 @@ export function useLobbyData(dataType) {
       const data = JSON.parse(event.data);
       if (data.type === 'table') {
         setTables((tables) => {
-          if (data.action === 'add')
-            return [...tables, data.table];
-          if (data.action === 'remove')
-            return tables.filter(t => t.tableID !== data.table.tableID);
-          if (data.action === 'update') {
-            return tables.map(t => t.tableID === data.table.tableID ? data.table : t);
+          switch (data.action) {
+            case 'add':
+              return [...tables, data.table];
+            case 'remove':
+              return tables.filter(t => t.tableID !== data.table.tableID);
+            case 'update':
+              return tables.map(t => t.tableID === data.table.tableID ? data.table : t);
+            default:
+              return tables;
           }
-          return tables;
         });
       }
       if (data.type === 'game') {
         setGames((games) => {
-          if (data.action === 'add')
-            return [...games, data.game];
-          return games;
+          switch (data.action) {
+            case 'start':
+              return [...games, data.game];
+            case 'remove':
+              return games.filter(t => t.gameID !== data.game.gameID);
+            case 'update':
+              return games.map(t => t.gameID === data.game.gameID ? data.game : t);
+            default:
+              return games;
+          }
         })
       }
     };
