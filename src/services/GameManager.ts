@@ -320,7 +320,7 @@ export class GameManager {
    * @returns {array} Array of table summaries
    */
   public listTables() {
-    return this.gmTables.forEach(t => ({
+    return Array.from(this.gmTables.values()).map(t => ({
       tableID: t.tTableID,
       tableName: t.tName,
       // Add any other properties you need
@@ -500,7 +500,7 @@ export class GameManager {
    * @returns {array} Array of table summaries
    */
   public listGames() {
-    return this.gmGames.forEach(g => ({
+    return Array.from(this.gmGames.values()).map(g => ({
       gameID: g.gsGameID,
       gameName: g.gsName
     }));
