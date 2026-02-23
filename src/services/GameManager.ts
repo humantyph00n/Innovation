@@ -168,6 +168,15 @@ export class GameManager {
     return { success: false, message: 'PlayerID isn\' registered' };
   }
 
+  /**
+   * Get the name of a player
+   * @param userID - ID of player to get name for
+   * @returns name of player or 'Unknown' if not found
+   */
+  public getPlayerName(userID: number) {
+    return this.gmPlayers.get(userID)?.userName || 'Unknown';
+  }
+
   //============ TABLE MANAGEMENT ============
 
   /**
@@ -453,7 +462,7 @@ export class GameManager {
       return { success: false, message: `${this.gmPlayers.get(playerID)?.userName} isn't controlling player.  Cannot start game.` };
     }
 
-    const newGame = new GameSession({ table: table })
+    const newGame = new GameSession({ gameManager: this, table: table })
     
     this.gmGames.set(tableID, newGame);
     this.printGMMessage(`Started game ${newGame.gsName} (ID: ${tableID})`);
@@ -509,24 +518,30 @@ export class GameManager {
         currentPlayerIDs: g.gsPlayerIDs
       }));
   }
+
+  /**
+   * Get game details (snapshot of current state)
+   * @param {string} gameID
+   * @returns {object|null} Game data or null
+   */
+  public getGame(gameID: string) : { success: boolean; message: string; game?: any } {
+    const game = this.gmGames.get(gameID);
+
+    if (!game) {
+      return { success: false, message: 'Game doesn\'t exist.' };
+    }
+    
+    return { success: true, message: 'Game found', game };
+  }
 }
 //   /**
-//    * Get game details (snapshot of current state)
-//    * @param {string} gameId
-//    * @returns {object|null} Game data or null
-//    */
-//   getGame(gameId) {
-//     return this.games.get(gameId) || null;
-//   }
-
-//   /**
 //    * Get game state for a specific player (filtered view)
-//    * @param {string} gameId
+//    * @param {string} gameID
 //    * @param {number} userID
 //    * @returns {object|null} Sanitized game state for client
 //    */
-//   getGameState(gameId, userID) {
-//     const game = this.games.get(gameId);
+//   getGameState(gameID, userID) {
+//     const game = this.games.get(gameID);
 //     if (!game) return null;
 
 //     // Find player index
@@ -535,7 +550,7 @@ export class GameManager {
 
 //     // Return sanitized state (don't expose opponent hands, etc.)
 //     return {
-//       gameId,
+//       gameID,
 //       status: game.status,
 //       currentTurn: game.currentTurn,
 //       decidingPlayer: game.decidingPlayer,
@@ -553,14 +568,14 @@ export class GameManager {
 
 //   /**
 //    * Enqueue an action for a game (serialized execution)
-//    * @param {string} gameId
+//    * @param {string} gameID
 //    * @param {number} userID - User performing the action
 //    * @param {string} action - Action name (e.g., 'play-card', 'end-turn')
 //    * @param {object} payload - Action-specific data
 //    * @returns {Promise<object>} { success: bool, result?: any, message: string }
 //    */
-//   async enqueueAction(gameId, userID, action, payload = {}) {
-//     const game = this.games.get(gameId);
+//   async enqueueAction(gameID, userID, action, payload = {}) {
+//     const game = this.games.get(gameID);
 //     if (!game) {
 //       return { success: false, message: 'Game not found' };
 //     }
@@ -584,11 +599,11 @@ export class GameManager {
 //     // TODO: Add validation for choice actions based on pending choices in game state
 
 //     // Queue the action
-//     const currentQueue = this.actionQueues.get(gameId) || Promise.resolve();
+//     const currentQueue = this.actionQueues.get(gameID) || Promise.resolve();
 //     const newQueuePromise = currentQueue.then(() =>
-//       this._executeAction(gameId, userID, action, payload)
+//       this._executeAction(gameID, userID, action, payload)
 //     );
-//     this.actionQueues.set(gameId, newQueuePromise);
+//     this.actionQueues.set(gameID, newQueuePromise);
 
 //     return newQueuePromise;
 //   }
@@ -597,9 +612,9 @@ export class GameManager {
 //    * Internal: execute an action (runs serially per game)
 //    * @private
 //    */
-//   async _executeAction(gameId, userID, action, payload) {
+//   async _executeAction(gameID, userID, action, payload) {
 //     try {
-//       const game = this.games.get(gameId);
+//       const game = this.games.get(gameID);
 //       if (!game) {
 //         return { success: false, message: 'Game not found' };
 //       }
@@ -721,18 +736,18 @@ export class GameManager {
 
 //   /**
 //    * Save game state to database
-//    * @param {string} gameId
+//    * @param {string} gameID
 //    * @returns {Promise<object>} { success: bool, message: string }
 //    */
-//   async saveGame(gameId) {
-//     const game = this.games.get(gameId);
+//   async saveGame(gameID) {
+//     const game = this.games.get(gameID);
 //     if (!game) {
 //       return { success: false, message: 'Game not found' };
 //     }
 
 //     try {
 //       // TODO: Serialize gameState and save to DB
-//       console.log(`[GameManager] Saved game ${gameId}`);
+//       console.log(`[GameManager] Saved game ${gameID}`);
 //       return { success: true, message: 'Game saved' };
 //     } catch (error) {
 //       console.error(`[GameManager] Error saving game:`, error);
@@ -742,13 +757,13 @@ export class GameManager {
 
 //   /**
 //    * Restore game state from database
-//    * @param {string} gameId
+//    * @param {string} gameID
 //    * @returns {Promise<object>} { success: bool, message: string }
 //    */
-//   async restoreGame(gameId) {
+//   async restoreGame(gameID) {
 //     try {
 //       // TODO: Load game snapshot from DB and restore
-//       console.log(`[GameManager] Restored game ${gameId}`);
+//       console.log(`[GameManager] Restored game ${gameID}`);
 //       return { success: true, message: 'Game restored' };
 //     } catch (error) {
 //       console.error(`[GameManager] Error restoring game:`, error);
@@ -762,29 +777,29 @@ export class GameManager {
 
 //   /**
 //    * End a game and optionally save it
-//    * @param {string} gameId
+//    * @param {string} gameID
 //    * @param {boolean} shouldSave - Whether to persist to DB
 //    * @returns {Promise<object>} { success: bool, message: string }
 //    */
-//   async endGame(gameId, shouldSave = true) {
-//     const game = this.games.get(gameId);
+//   async endGame(gameID, shouldSave = true) {
+//     const game = this.games.get(gameID);
 //     if (!game) {
 //       return { success: false, message: 'Game not found' };
 //     }
 
 //     try {
 //       if (shouldSave) {
-//         await this.saveGame(gameId);
+//         await this.saveGame(gameID);
 //       }
 
 //       game.status = 'completed';
       
 //       // Clean up action queue after a delay to avoid losing in-flight requests
 //       setTimeout(() => {
-//         this.actionQueues.delete(gameId);
+//         this.actionQueues.delete(gameID);
 //       }, 5000);
 
-//       console.log(`[GameManager] Ended game ${gameId}`);
+//       console.log(`[GameManager] Ended game ${gameID}`);
 //       return { success: true, message: 'Game ended' };
 //     } catch (error) {
 //       console.error(`[GameManager] Error ending game:`, error);
@@ -798,10 +813,10 @@ export class GameManager {
 //    */
 //   getActiveGames() {
 //     const active = [];
-//     for (const [gameId, game] of this.games) {
+//     for (const [gameID, game] of this.games) {
 //       if (game.status !== 'completed') {
 //         active.push({
-//           gameId,
+//           gameID,
 //           status: game.status,
 //           playerCount: game.players.length,
 //           currentTurn: game.currentTurn,

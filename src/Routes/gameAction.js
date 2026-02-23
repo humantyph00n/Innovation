@@ -12,7 +12,7 @@ const gameActionRouter = express.Router();
  * Dispatch a game action (queued and executed serially per game)
  * 
  * Body: {
- *   gameId: string,
+ *   gameID: string,
  *   action: string (e.g., 'draw', 'meld', 'dogma', 'achieve', 'choose', 'decree'),
  *   payload: object (action-specific data)
  * }
@@ -39,14 +39,14 @@ router.post('/gameAction', async (req, res) => {
   }
 
   try {
-    const { gameId, action, payload } = req.body;
+    const { gameID, action, payload } = req.body;
     const gameManager = req.server.locals.gameManager;
 
     // Validate required fields
-    if (!gameId || !action) {
+    if (!gameID || !action) {
       return res.status(400).json({
         success: false,
-        message: 'Missing gameId or action',
+        message: 'Missing gameID or action',
       });
     }
 
@@ -75,7 +75,7 @@ router.post('/gameAction', async (req, res) => {
 
     // Enqueue the action (will serialize per game)
     const result = await gameManager.enqueueAction(
-      gameId,
+      gameID,
       req.session.userID,
       action,
       payload || {}
@@ -98,7 +98,7 @@ router.post('/gameAction', async (req, res) => {
 });
 
 /**
- * GET /api/game/:gameId/validActions
+ * GET /api/game/:gameID/validActions
  * Get the list of valid actions for the current game state
  *
  * Returns: {
@@ -107,7 +107,7 @@ router.post('/gameAction', async (req, res) => {
  *   currentPlayer: number
  * }
  */
-router.get('/game/:gameId/validActions', async (req, res) => {
+router.get('/game/:gameID/validActions', async (req, res) => {
   // Check authentication inline
   if (!req.session.userID) {
     return res.status(401).json({ 
@@ -117,10 +117,10 @@ router.get('/game/:gameId/validActions', async (req, res) => {
   }
 
   try {
-    const { gameId } = req.params;
+    const { gameID } = req.params;
     const gameManager = req.server.locals.gameManager;
 
-    const game = gameManager.getGame(gameId);
+    const game = gameManager.getGame(gameID);
     if (!game) {
       return res.status(404).json({
         success: false,

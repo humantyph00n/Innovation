@@ -31,12 +31,12 @@ gamesRouter.post('/:gameID/start', requireAuth, async (req, res) => {
   }
 });
 
-// POST /api/games/:gameId/leave
+// POST /api/games/:gameID/leave
 // Leave a game
-gamesRouter.post('/:gameId/leave', requireAuth, async (req, res) => {
+gamesRouter.post('/:gameID/leave', requireAuth, async (req, res) => {
   try {
-    const { gameId } = req.params;
-    const result = await req.app.locals.gameManager.leaveGame(gameId, req.session.userID);
+    const { gameID } = req.params;
+    const result = await req.app.locals.gameManager.leaveGame(gameID, req.session.userID);
 
     if (!result.success) {
       return res.status(400).json(result);
@@ -53,10 +53,10 @@ gamesRouter.post('/:gameId/leave', requireAuth, async (req, res) => {
 // Get game details (all players)
 gamesRouter.get('/:gameID', requireAuth, (req, res) => {
   try {
-    const { gameId } = req.params;
+    const { gameID } = req.params;
     const gameManager = req.app.locals.gameManager;
 
-    const game = gameManager.getGame(gameId);
+    const game = gameManager.getGame(gameID);
     if (!game) {
       return res.status(404).json({ success: false, message: 'Game not found' });
     }
@@ -64,14 +64,11 @@ gamesRouter.get('/:gameID', requireAuth, (req, res) => {
     return res.json({
       success: true,
       game: {
-        gameId,
-        status: game.status,
-        currentTurn: game.currentTurn,
-        decidingPlayer: game.decidingPlayer,
-        decidingPlayerName: game.players[game.decidingPlayer]?.username,
-        players: game.players,
-        playerCount: game.players.length,
-        createdAt: game.createdAt,
+        gameID: gameID,
+        turn: game.gsTurn,
+        decidingPlayer: game.gsDecidingPlayer,
+        decidingPlayerName: gameManager.getPlayerName(game.gsDecidingPlayer),
+        players: game.gsPlayerNames
       },
     });
   } catch (error) {

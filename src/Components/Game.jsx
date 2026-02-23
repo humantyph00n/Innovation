@@ -1,13 +1,13 @@
 // Custom hooks
-import { useGame } from "../Hooks/useGame";
+import { useNavigate } from 'react-router-dom';
 
 import "./Game.css";
 
 function Game({ gameName, gameID}) {
-  const { redirectToGame } = useGame();
+  const navigate = useNavigate();
 
   return (
-    <div className="game" onClick={() => redirectToGame(gameID)}>
+    <div className="game" onClick={() => navigate(`/game/${gameID}`)}>
       <div className="game-content">
         <h3 className="game-name">{gameName}</h3>
         <h3 className="game-id">ID: {gameID}</h3>

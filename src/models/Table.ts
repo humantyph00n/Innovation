@@ -29,7 +29,6 @@ export class Table {
         // Initialize seats array
         this.tSeats = Array(this.getMaxSeats()).fill(null).map(() => ({
             playerId: null,
-            playerName: null,
             joinedAt: null
         }));
     }

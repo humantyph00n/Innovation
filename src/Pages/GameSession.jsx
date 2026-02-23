@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 // Custom hooks
 import { useGame } from '../Hooks/useGame';
 
-function Game() {
+function GameSession() {
   const { gameID, gameData, fetchGameData } = useGame();
   const navigate = useNavigate();
 
@@ -21,14 +21,13 @@ function Game() {
     <div className="game-page">
       <header>
         <button onClick={() => navigate('/lobby')}>← Back to Lobby</button>
-        <h1>Game: {gameData.gameId}</h1>
+        <h1>Game: {gameID}</h1>
       </header>
       
       <div className="game-info">
-        <p>Status: {gameData.status}</p>
-        <p>Current Turn: {gameData.currentTurn}</p>
+        <p>Current Turn: {gameData.turn}</p>
         <p>Deciding Player: {gameData.decidingPlayerName}</p>
-        <p>Players: {gameData.playerCount}</p>
+        <p>Players: {gameData.players.length}</p>
       </div>
 
       <div className="game-content">
@@ -44,4 +43,4 @@ function Game() {
   );
 }
 
-export default Game;
+export default GameSession;

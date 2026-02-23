@@ -10,9 +10,10 @@
 // import { StateEffect } from "./StateEffect";
 // import { TimingEngine } from "./TimingEngine";
 import { Table } from '../Models/Table.js';
+import { GameManager } from '../Services/GameManager.js';
 
 export class GameSession {
-    // private gsGameManager: any;         // Manager of the GameSession instance
+    private gsGameManager: GameManager;         // Manager of the GameSession instance
     // private gsSeed?: number;          // Seed for random number generation
     accessor gsGameID: string;   // ID of the GameSession instance
     accessor gsName: string;         // Name of the GameSession
@@ -20,8 +21,8 @@ export class GameSession {
 //     private gsCardDB: any; // Reference to the CardDatabase instance
 
 //     private gsStatus: GameStatus;     // Current dtatus of the GameSession
-//     private gsTurn: number;           // The current turn
-//     private gsDecidingPlayer: number; // Index of player currently making a decision
+    accessor gsTurn: number;           // The current turn
+    accessor gsDecidingPlayer: number; // Index of player currently making a decision
 
 //     private gsRules: RulesEngine;
 //     private gsTimingEngine: TimingEngine;
@@ -36,6 +37,7 @@ export class GameSession {
 
     // Player properties as arrays
     accessor gsPlayerIDs: number[];
+    accessor gsPlayerNames: string[];
 //     private gsPlayerInterfaces: PlayerInterface[]; // Interfaces players use to interact with the GameSession
 //     private gsHands: Card[][];
 //     private gsStacks: Stack[][];
@@ -52,16 +54,19 @@ export class GameSession {
 
     constructor(data: {
     //     seed?: number;
+        gameManager: GameManager;
         table: Table;
     //     // gameConfig: GameConfig;
     }) {
         // GameSession configuration
-    //     this.gsGameManager = require('./../../dist/models/services/GameManager');
+        this.gsGameManager = data.gameManager;
     //     this.gsSeed = data.seed;
         this.gsGameID = data.table.tTableID;
         this.gsName = data.table.tName;
 //         this.gsConfig = data.gameConfig;
 //         this.gsCardDB = require('./../../dist/models/services/CardDatabase');
+        this.gsTurn = 0;
+        this.gsDecidingPlayer = data.table.tControllingPlayerID;
 
         // Initialize ages and achievements 
 //         this.gsInnovations = new Map();
@@ -70,6 +75,7 @@ export class GameSession {
         
         // Initialize player arrays
         this.gsPlayerIDs = data.table.getPlayerIDs();
+        this.gsPlayerNames = this.gsPlayerIDs.map(id => this.gsGameManager.getPlayerName(id));
 //         this.gsHands = [];
 //         this.gsStacks = [];
 //         this.gsScorePiles = [];

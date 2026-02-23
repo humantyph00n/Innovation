@@ -9,7 +9,7 @@ import { ModalProvider } from './Context/ModalContext'
 import Login from './Pages/Login'
 import Register from './Pages/Register'
 import Lobby from './Pages/Lobby'
-import Game from './Pages/Game'
+import GameSession from './Pages/GameSession'
 // import Profile from './Pages/Profile'
 
 // Custom components
@@ -31,7 +31,7 @@ function Innovation() {
             
             {/* Protected routes */}
             <Route path="/lobby" element={<ProtectedRoute> <Lobby /> </ProtectedRoute>} />
-            <Route path="/game/:gameID" element={<ProtectedRoute> <Game /> </ProtectedRoute>} />
+            <Route path="/game/:gameID" element={<ProtectedRoute> <GameSession /> </ProtectedRoute>} />
             {/*
             <Route path="/profile" element={<ProtectedRoute> <Profile /> </ProtectedRoute>} /> */}
             

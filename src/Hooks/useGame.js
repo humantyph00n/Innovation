@@ -1,19 +1,14 @@
 // src/hooks/useGame.js
 import { useState, useEffect } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 
 export function useGame() {
-  const navigate = useNavigate();
   const { gameID } = useParams();
   const [gameData, setGameData] = useState(null);
 
-  const redirectToGame = (gameID) => {
-    navigate(`/game/${gameID}`); // Frontend route, not API endpoint
-  };
-
   const fetchGameData = async (gameID) => {
     try {
-      const response = await fetch(`/api/games/${gameID}`, {
+      const response = await fetch(`http://localhost:30128/api/games/${gameID}`, {
         credentials: 'include'
       });
       const data = await response.json();
@@ -29,7 +24,6 @@ export function useGame() {
   };
 
   return {
-    redirectToGame,
     fetchGameData,
     gameData,
     gameID
