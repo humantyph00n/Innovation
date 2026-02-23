@@ -15,19 +15,28 @@ function GameSession() {
     }
   }, [gameID]);
 
-  if (!gameData) return <div>Game not found</div>;
+  if (!gameData) return (
+    <>
+      <div className="game-page">
+        <header>
+          <button onClick={() => navigate('/lobby')}>← Back to Lobby</button>
+          <h1>Object not found</h1>
+        </header>
+      </div>
+    </>
+  );
 
   return (
     <div className="game-page">
       <header>
         <button onClick={() => navigate('/lobby')}>← Back to Lobby</button>
-        <h1>Game: {gameID}</h1>
+        <h1>ObjectID: {gameID}</h1>
       </header>
       
       <div className="game-info">
         <p>Current Turn: {gameData.turn}</p>
-        <p>Deciding Player: {gameData.decidingPlayerName}</p>
-        <p>Players: {gameData.players.length}</p>
+        <p>Deciding User: {gameData.decidingPlayerName}</p>
+        <p>Users: {gameData.players.length}</p>
       </div>
 
       <div className="game-content">

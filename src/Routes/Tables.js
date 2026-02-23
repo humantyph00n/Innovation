@@ -86,7 +86,7 @@ tablesRouter.post('/', requireAuth, async (req, res) => {
 // List all tables
 tablesRouter.get('/', requireAuth, (req, res) => {
   try {
-    const tables = req.app.locals.gameManager.listTables();
+    const tables = req.app.locals.gameManager.getTables();
 
     return res.status(200).json({ success: true, tables });
   } catch (error) {

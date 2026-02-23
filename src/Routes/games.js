@@ -81,7 +81,7 @@ gamesRouter.get('/:gameID', requireAuth, (req, res) => {
 // List all active games
 gamesRouter.get('/', requireAuth, (req, res) => {
   try {
-    const games = req.app.locals.gameManager.listGames(req.session.userID);
+    const games = req.app.locals.gameManager.getGames(req.session.userID);
 
     return res.status(200).json({ success: true, games });
   } catch (error) {

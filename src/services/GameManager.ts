@@ -140,15 +140,25 @@ export class GameManager {
    * @param response - http response of player
    * @returns object containing success boolean and message
    */
-  public registerPlayer(userID: number, userName: string, response: any) {
-    // Only add if not already registered
-    if (!this.gmPlayers.has(userID)) {
-      this.gmPlayers.set(userID, { userID, userName, response });
-      this.printGMMessage(`Registered player ${userName} (${userID})`);
+  public registerPlayer(userID: number, userName: string, response: any): { success: boolean; message: string } {
+    // If player already registered, force deregister the old connection
+    if (this.gmPlayers.has(userID)) {
+      const existingPlayer = this.gmPlayers.get(userID);
+      this.printGMMessage(`Force closing existing connection for ${userName} (${userID})`);
 
-      return { success: true, message: 'Player registered' };
+      try {
+        existingPlayer?.response.end(); // Close old connection
+      } catch (error) {
+        this.printGMMessage(`Error closing connection to ${userName} (${userID})`);
+      }
+
+      this.gmPlayers.delete(userID);
+      this.printGMMessage(`Replacing existing connection for ${userName} (${userID})`);
     }
-    return { success: false, message: 'Player already registered' };
+
+    this.gmPlayers.set(userID, { userID, userName, response });
+    this.printGMMessage(`Registered player ${userName} (${userID})`);
+    return { success: true, message: 'Player registered' };
   }
 
   /**
@@ -157,7 +167,7 @@ export class GameManager {
    * @param userName - name of player to deregister
    * @returns object containing success boolean and message
    */
-  public deregisterPlayer(userID: number, userName: string) {
+  public deregisterPlayer(userID: number, userName: string): { success: boolean; message: string } {
     // Only degister if registered
     if (this.gmPlayers.has(userID)) {
       this.gmPlayers.delete(userID);
@@ -173,8 +183,33 @@ export class GameManager {
    * @param userID - ID of player to get name for
    * @returns name of player or 'Unknown' if not found
    */
-  public getPlayerName(userID: number) {
-    return this.gmPlayers.get(userID)?.userName || 'Unknown';
+  public getPlayerName(userID: number): string | undefined {
+    return this.gmPlayers.get(userID)?.userName;
+  }
+
+  /**
+   * 
+   * @param player 
+   * @param data 
+   * @returns 
+   */
+  private writeToPlayer(player: Player, data: any): boolean {
+    if (!player || (player.response && player.response.writableEnded)) {
+      // Clean up dead connection
+      if (player) {
+        this.deregisterPlayer(player.userID, player.userName);
+      }
+      return false;
+    }
+
+    try {
+      player.response.write(`data: ${JSON.stringify(data)}\n\n`);
+      return true;
+    } catch (error) {
+      this.printGMMessage(`Failed to send to ${player.userName}`);
+      this.deregisterPlayer(player.userID, player.userName);
+      return false;
+    }
   }
 
   //============ TABLE MANAGEMENT ============
@@ -278,9 +313,9 @@ export class GameManager {
       }
     };
     
-    this.gmPlayers.forEach( p => {
+    this.gmPlayers.forEach(p => {
       this.printGMMessage(`Sending table creation event to player ${p.userName} (${p.userID})`);
-      p.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
+      this.writeToPlayer( p, tableData );
     });
 
     return { success: true, message: 'Table created', table: tableData.table };
@@ -316,9 +351,9 @@ export class GameManager {
       }
     };
     
-    this.gmPlayers.forEach(player => {
-      this.printGMMessage(`Sending table deletion event to player ${player.userID}`);
-      player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
+    this.gmPlayers.forEach(p => {
+      this.printGMMessage(`Sending table deletion event to player ${p.userID}`);
+      this.writeToPlayer( p, tableData );
     });
 
     return { success: true, message: 'Table deleted' };
@@ -328,7 +363,7 @@ export class GameManager {
    * List all open tables (not started)
    * @returns {array} Array of table summaries
    */
-  public listTables() {
+  public getTables(): any[] {
     return Array.from(this.gmTables.values()).map(t => ({
       tableID: t.tTableID,
       tableName: t.tName,
@@ -378,9 +413,9 @@ export class GameManager {
     };
 
     // Send update event to all connected players
-    this.gmPlayers.forEach(player => {
-      this.printGMMessage(`Sending table event to player ${player.userID}`);
-      player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
+    this.gmPlayers.forEach(p => {
+      this.printGMMessage(`Sending table event to player ${p.userID}`);
+      this.writeToPlayer( p, tableData );
     });
 
     return { success: true, message: `Joined table ${table.tName}` };
@@ -435,9 +470,9 @@ export class GameManager {
     }
 
     // Send update or removal event to all connected players
-    this.gmPlayers.forEach(player => {
-      this.printGMMessage(`Sending table event to player ${player.userID}`);
-      player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
+    this.gmPlayers.forEach(p => {
+      this.printGMMessage(`Sending table event to player ${p.userID}`);
+      this.writeToPlayer( p, tableData );
     });
 
     return { success: true, message: `Left table ${tableName}` };
@@ -451,7 +486,7 @@ export class GameManager {
    * @param {string} gameName - Name of the new GameSession
    * @returns {object} { success: bool, message: string }
    */
-  startGame(tableID: string, playerID: number): { success: boolean; message: string; game?: any } {
+  public startGame(tableID: string, playerID: number): { success: boolean; message: string; game?: any } {
     const table = this.gmTables.get(tableID);
 
     if (!table) {
@@ -478,9 +513,10 @@ export class GameManager {
       }
     };
 
-    table.getPlayerIDs().forEach( p => {
-      this.printGMMessage(`Sending game start event to player ${this.gmPlayers.get(p)?.userName} (${p})`);
-      this.gmPlayers.get(p)?.response.write(`data: ${JSON.stringify(gameData)}\n\n`);
+    table.getPlayerIDs().forEach( pID => {
+      const player = this.gmPlayers.get(pID);
+      this.printGMMessage(`Sending game start event to player ${player!.userName} (${pID})`);
+      this.writeToPlayer( player!, gameData );
     });
 
     // Remove the table
@@ -496,9 +532,9 @@ export class GameManager {
       }
     };
     
-    this.gmPlayers.forEach(player => {
-      this.printGMMessage(`Sending table deletion event to player ${player.userID}`);
-      player.response.write(`data: ${JSON.stringify(tableData)}\n\n`);
+    this.gmPlayers.forEach(p => {
+      this.printGMMessage(`Sending table deletion event to player ${p.userID}`);
+      this.writeToPlayer( p, tableData );
     });
 
     return { success: true, message: 'Game started', game: newGame };
@@ -509,7 +545,7 @@ export class GameManager {
    * @param userID - ID of the user to filter games for
    * @returns {array} Array of game summaries where the user is a player
    */
-  public listGames(userID: number) {
+  public getGames(userID: number): any[] {
     return Array.from(this.gmGames.values())
       .filter(g => g.gsPlayerIDs.includes(userID))
       .map(g => ({
@@ -522,16 +558,12 @@ export class GameManager {
   /**
    * Get game details (snapshot of current state)
    * @param {string} gameID
-   * @returns {object|null} Game data or null
+   * @returns {GameSession|null} GameSession object or null
    */
-  public getGame(gameID: string) : { success: boolean; message: string; game?: any } {
+  public getGame(gameID: string): GameSession | undefined {
     const game = this.gmGames.get(gameID);
 
-    if (!game) {
-      return { success: false, message: 'Game doesn\'t exist.' };
-    }
-    
-    return { success: true, message: 'Game found', game };
+    return game;
   }
 }
 //   /**

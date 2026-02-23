@@ -87,6 +87,12 @@ export function useLobbyData(dataType) {
     eventSource.onerror = (e) => {
       console.error('[SSE] An error occurred with the connection to /api/data.', e);
       eventSource.close();
+
+      // Attempt reconnection after delay
+      setTimeout(() => {
+        console.log('[SSE] Attempting to reconnect...');
+        setupSSE();
+      }, 5000);
     };
 
     return () => {

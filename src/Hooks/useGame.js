@@ -16,10 +16,13 @@ export function useGame() {
       if (data.success) {
         setGameData(data.game);
       } else {
-        // TODO display error message
+        showError('Error', data.message || 'Failed to retrieve game', { autoClose: 2500 });
+        return { success: false, message: data.message || 'Failed to retrieve game'};
       }
-    } catch (err) {
-      // TODO display error message
+    } catch (error) {
+      showError('Error', 'Network error. Please try again.', { autoClose: 2500 });
+      console.error('Game connection error:', error);
+      return { success: false, message: 'Network error' };
     }
   };
 

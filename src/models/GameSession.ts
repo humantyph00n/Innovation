@@ -1,6 +1,6 @@
 
-// import { CardSet, Decrees, CardColor, SplayDirection, GameStatus } from "../types/enums"
-// import { GameConfig } from "./GameConfig";
+// import { CardSet, Decrees, CardColor, SplayDirection, GameStatus } from "../Types/enums"
+import { GameConfig } from "../Models/GameConfig.js";
 // import { PlayerInterface } from "./PlayerInterface";
 // import { GameHistory } from "./GameHistory";
 // import { RulesEngine } from "./RulesEngine";
@@ -17,7 +17,7 @@ export class GameSession {
     // private gsSeed?: number;          // Seed for random number generation
     accessor gsGameID: string;   // ID of the GameSession instance
     accessor gsName: string;         // Name of the GameSession
-//     private gsConfig: GameConfig;   // Configuration of the GameSession
+    private gsConfig: GameConfig;   // Configuration of the GameSession
 //     private gsCardDB: any; // Reference to the CardDatabase instance
 
 //     private gsStatus: GameStatus;     // Current dtatus of the GameSession
@@ -63,7 +63,11 @@ export class GameSession {
     //     this.gsSeed = data.seed;
         this.gsGameID = data.table.tTableID;
         this.gsName = data.table.tName;
-//         this.gsConfig = data.gameConfig;
+        this.gsConfig = new GameConfig({
+            expansions: data.table.tExpansions,
+            teams: data.table.tTeams,
+            parley: data.table.tParley
+        });
 //         this.gsCardDB = require('./../../dist/models/services/CardDatabase');
         this.gsTurn = 0;
         this.gsDecidingPlayer = data.table.tControllingPlayerID;
@@ -75,7 +79,7 @@ export class GameSession {
         
         // Initialize player arrays
         this.gsPlayerIDs = data.table.getPlayerIDs();
-        this.gsPlayerNames = this.gsPlayerIDs.map(id => this.gsGameManager.getPlayerName(id));
+        this.gsPlayerNames = this.gsPlayerIDs.map(id => this.gsGameManager.getPlayerName(id) || '??????');
 //         this.gsHands = [];
 //         this.gsStacks = [];
 //         this.gsScorePiles = [];

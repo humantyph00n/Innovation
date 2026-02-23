@@ -22,7 +22,7 @@ Based on an analysis of the codebase, the following flaws and architectural limi
 
 ## 3. Reliability & Concurrency
 
-*   **Connection Management:** The SSE implementation in `Tables.js` and `Games.js` directly ties an HTTP connection to a player registry. If the `close` event isn't fired correctly (e.g., server hard crash), you might end up with "zombie" players in `gmPlayers` that prevent the real user from reconnecting or taking actions.
+*   **Connection Management:** The SSE implementation in `Tables.js` and `Games.js` directly ties an HTTP connection to a player registry. If the `close` event isn't fired correctly (e.g., server hard crash), you might end up with "zombie" players in `gmPlayers` that prevent the real user from reconnecting or taking actions. ***DONE***
 *   **Race Conditions:** While JavaScript is single-threaded, the async nature of the new `offensiveTableNameCheck` combined with the lack of locking on the `gmTables` array could theoretically allow two tables with the same name to be created if requests come in at the exact same millisecond (though unlikely in this specific low-traffic setup). ***DONE***
 
 ## 4. Frontend/Backend Coupling

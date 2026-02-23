@@ -29,7 +29,7 @@ const gameActionRouter = express.Router();
  * - 'chooseColor': { color: string }
  * - 'decree': { cardId: number }
  */
-router.post('/gameAction', async (req, res) => {
+gameActionRouter.post('/gameAction', async (req, res) => {
   // Check authentication inline
   if (!req.session.userID) {
     return res.status(401).json({
@@ -107,7 +107,7 @@ router.post('/gameAction', async (req, res) => {
  *   currentPlayer: number
  * }
  */
-router.get('/game/:gameID/validActions', async (req, res) => {
+gameActionRouter.get('/game/:gameID/validActions', async (req, res) => {
   // Check authentication inline
   if (!req.session.userID) {
     return res.status(401).json({ 
