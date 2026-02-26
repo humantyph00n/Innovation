@@ -13,6 +13,30 @@ const requireAuth = (req, res, next) => {
   }
 };
 
+/**
+ * POST /api/gameAction
+ * Dispatch a game action (queued and executed serially per game)
+ */
+gamesRouter.post('/:gameID/action/:action', requireAuth, async (req, res) => {
+  try {
+    const { gameID, action } = req.body;
+    const result = await req.server.locals.gameManager.enqueueAction(
+      gameID,
+      req.session.userID,
+      action
+    );
+
+    if (!result.success) {
+      return res.status(400).json(result);
+    }
+
+    return res.status(201).json({success: true, message: result.message});
+  } catch (error) {
+    console.error('Action error:', error);
+    res.status(500).json({ success: false, message: 'Action failed: ' + error.message });
+  }
+});
+
 // POST /api/games/:gameID/start
 // Start a game from a table (Only the table creator can start)
 gamesRouter.post('/:gameID/start', requireAuth, async (req, res) => {
@@ -54,9 +78,8 @@ gamesRouter.post('/:gameID/leave', requireAuth, async (req, res) => {
 gamesRouter.get('/:gameID', requireAuth, (req, res) => {
   try {
     const { gameID } = req.params;
-    const gameManager = req.app.locals.gameManager;
-
-    const game = gameManager.getGame(gameID);
+    const game = req.app.locals.gameManager.getGame(gameID);
+    
     if (!game) {
       return res.status(404).json({ success: false, message: 'Game not found' });
     }
@@ -65,10 +88,9 @@ gamesRouter.get('/:gameID', requireAuth, (req, res) => {
       success: true,
       game: {
         gameID: gameID,
+        playerNames: game.gsPlayerNames,
         turn: game.gsTurn,
-        decidingPlayer: game.gsDecidingPlayer,
-        decidingPlayerName: gameManager.getPlayerName(game.gsDecidingPlayer),
-        players: game.gsPlayerNames
+        decidingPlayers: game.gsDecidingPlayers
       },
     });
   } catch (error) {

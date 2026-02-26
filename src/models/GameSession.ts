@@ -22,7 +22,7 @@ export class GameSession {
 
 //     private gsStatus: GameStatus;     // Current dtatus of the GameSession
     accessor gsTurn: number;           // The current turn
-    accessor gsDecidingPlayer: number; // Index of player currently making a decision
+    accessor gsDecidingPlayers: number[]; // IDs of players
 
 //     private gsRules: RulesEngine;
 //     private gsTimingEngine: TimingEngine;
@@ -69,8 +69,6 @@ export class GameSession {
             parley: data.table.tParley
         });
 //         this.gsCardDB = require('./../../dist/models/services/CardDatabase');
-        this.gsTurn = 0;
-        this.gsDecidingPlayer = data.table.tControllingPlayerID;
 
         // Initialize ages and achievements 
 //         this.gsInnovations = new Map();
@@ -102,18 +100,14 @@ export class GameSession {
 //             this.gsShowcases[i] = [];
 //             this.gsSafes[i] = null;
 //         }
+
+        this.gsTurn = 0;
+        this.gsDecidingPlayers = this.gsPlayerIDs;
     }
 
 //     public GetStatus(): GameStatus {
 //         return this.gsStatus;
 //     }
-
-    // getDecidingPlayer(): { userID: number; username: string } {
-    //     return {
-    //         userID: this.userIDs[this.gsDecidingPlayer],
-    //         username: this.usernames[this.gsDecidingPlayer]
-    //     };
-    // }
 
 //     // Setup innovations by loading from DB and shuffling
 //     public SetupGame(): void {
@@ -277,6 +271,14 @@ export class GameSession {
 //     getPlayerCount(): number {
 //         return this.gsConfig.GetPlayers().length;
 //     }
+
+public validateAction(userID: number, action: number): boolean {
+    return true;
+}
+
+public resolveAction(userID: number, action: number): boolean {
+    return true;
+}
 
 //     // Get player info by index
 //     // getPlayerInfo(playerIndex: number): { userID: number; username: string } | null {

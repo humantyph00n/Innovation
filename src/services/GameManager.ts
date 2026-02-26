@@ -561,71 +561,49 @@ export class GameManager {
    * @returns {GameSession|null} GameSession object or null
    */
   public getGame(gameID: string): GameSession | undefined {
-    const game = this.gmGames.get(gameID);
-
-    return game;
+    return this.gmGames.get(gameID);
   }
-}
-//   /**
-//    * Get game state for a specific player (filtered view)
-//    * @param {string} gameID
-//    * @param {number} userID
-//    * @returns {object|null} Sanitized game state for client
-//    */
-//   getGameState(gameID, userID) {
-//     const game = this.games.get(gameID);
-//     if (!game) return null;
 
-//     // Find player index
-//     const playerIndex = game.players.findIndex(p => p.userID === userID);
-//     if (playerIndex === -1) return null; // Not a player in this game
+  //============ ACTION QUEUEING & EXECUTION ============
 
-//     // Return sanitized state (don't expose opponent hands, etc.)
-//     return {
-//       gameID,
-//       status: game.status,
-//       currentTurn: game.currentTurn,
-//       decidingPlayer: game.decidingPlayer,
-//       decidingPlayerName: game.players[game.decidingPlayer]?.username,
-//       playerIndex,
-//       players: game.players,
-//       playerCount: game.players.length,
-//       // Can add more filtered data here as needed
-//     };
-//   }
+  /**
+   * Enqueue an action for a game (serialized execution)
+   * @param {string} gameID
+   * @param {number} userID - User performing the action
+   * @param {string} action - Action name (e.g., 'play-card', 'end-turn')
+   * @param {object} payload - Action-specific data
+   * @returns {Promise<object>} { success: bool, result?: any, message: string }
+   */
+  public async enqueueAction(gameID: string, userID: number, action: number): Promise<{ success: boolean; message: string }>  {
+    // Check if game exists
+    const game = this.getGame(gameID);
+    if (!game) {
+      return {
+        success: false,
+        message: 'Game not found'
+      };
+    }
 
-//   /**
-//    * ============ ACTION QUEUEING & EXECUTION ============
-//    */
+    // Check if user is in the decidingPlayers array
+    if (!game.gsDecidingPlayers.includes(userID)) {
+      return {
+        success: false,
+        message: 'You are not authorized to perform actions in this game'
+      };
+    }
+  
+    // Check if the action is within the range of choices
+    if (!game.validateAction(userID, action)) {
+      return {
+        success: false,
+        message: 'Invalid action'
+      };
+    }
 
-//   /**
-//    * Enqueue an action for a game (serialized execution)
-//    * @param {string} gameID
-//    * @param {number} userID - User performing the action
-//    * @param {string} action - Action name (e.g., 'play-card', 'end-turn')
-//    * @param {object} payload - Action-specific data
-//    * @returns {Promise<object>} { success: bool, result?: any, message: string }
-//    */
-//   async enqueueAction(gameID, userID, action, payload = {}) {
-//     const game = this.games.get(gameID);
-//     if (!game) {
-//       return { success: false, message: 'Game not found' };
-//     }
+    const result = game.resolveAction(userID, action);
 
-//     const playerIndex = game.players.findIndex(p => p.userID === userID);
-//     if (playerIndex === -1) {
-//       return { success: false, message: 'You are not a player in this game' };
-//     }
-
-//     // Check if it's this player's turn (if applicable for the action)
-//     const turnBasedActions = ['draw', 'meld', 'dogma', 'achieve', 'decree'];
-//     const choiceActions = ['choose', 'choosePlayer', 'chooseCards', 'chooseValue', 'chooseColor'];
-    
-//     if (turnBasedActions.includes(action)) {
-//       if (game.decidingPlayer !== playerIndex) {
-//         return { success: false, message: 'It is not your turn' };
-//       }
-//     }
+    return { success: true, message: 'Action resolved'};
+  }
     
 //     // Choice actions may have different validation rules based on game state
 //     // TODO: Add validation for choice actions based on pending choices in game state
@@ -858,4 +836,4 @@ export class GameManager {
 //     }
 //     return active;
 //   }
-//}
+}

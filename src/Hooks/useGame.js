@@ -20,8 +20,8 @@ export function useGame() {
         return { success: false, message: data.message || 'Failed to retrieve game'};
       }
     } catch (error) {
-      showError('Error', 'Network error. Please try again.', { autoClose: 2500 });
-      console.error('Game connection error:', error);
+      showError('Error', error.message + '. Please try again.', { autoClose: 2500 });
+      console.error('Game connection error:' + error.message, error);
       return { success: false, message: 'Network error' };
     }
   };

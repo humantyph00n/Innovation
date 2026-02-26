@@ -35,15 +35,15 @@ function GameSession() {
       
       <div className="game-info">
         <p>Current Turn: {gameData.turn}</p>
-        <p>Deciding User: {gameData.decidingPlayerName}</p>
-        <p>Users: {gameData.players.length}</p>
+        <p>Users: {gameData.playerNames.length}</p>
       </div>
 
       <div className="game-content">
+        <h1>Players:</h1>
         <div className="players">
-          {gameData.players.map((player, index) => (
+          {gameData.playerNames.map((player, index) => (
             <div key={index} className="player">
-              {player.username}
+              {player}
             </div>
           ))}
         </div>

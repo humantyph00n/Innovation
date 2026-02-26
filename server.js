@@ -17,13 +17,6 @@ import { authRouter } from './src/Routes/Auth.js';
 import { dataRouter } from './src/Routes/Data.js';
 import { tablesRouter } from './src/Routes/Tables.js';
 import { gamesRouter } from './src/Routes/Games.js';
-//import { gameActionRouter } from './src/Routes/GameAction.js';
-
-// Create __dirname equivalent for ES modules
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
 
 // 
 function printSMessage(message) {
@@ -36,10 +29,10 @@ const server = express();
 // Middleware
 server.use(express.json());
 server.use(express.urlencoded({ extended: true }));
-server.use(express.static(path.join(__dirname, 'src/Pages')));
+server.use(express.static('./src/Pages'));
 
 server.use(cors({
-  origin: 'http://localhost:5173', // Your frontend URL
+  origin: `http://${process.env.HOST || 'localhost'}:5173`, // Your frontend URL
   credentials: true,
   allowedHeaders: ['Content-Type', 'Authorization', 'Cache-Control', 'Connection'] // Explicitly allow Content-Type
 }));
@@ -71,17 +64,6 @@ async function initializeSession() {
   }
 }
 
-async function restoreServerState() {
-  try {
-    await server.locals.gameManager.restoreState();
-
-    printSMessage(' gameManager state restored successfully with active games');
-  } catch (error) {
-    console.error('Failed to restore gameManager state:', error);
-    throw error;
-  }
-}
-
 // Initialize session with MongoDB check
 initializeSession().then(() => {
   printSMessage(' Session middleware initialized with MongoDB store');
@@ -94,7 +76,6 @@ initializeSession().then(() => {
   server.use('/api/data', dataRouter);
   server.use('/api/tables', tablesRouter);
   server.use('/api/games', gamesRouter);
-  //server.use('/api/gameAction', gameActionRouter);
 
   printSMessage(' Server routing enabled successfully');
 
