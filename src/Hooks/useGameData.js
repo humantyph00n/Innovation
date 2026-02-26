@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 
-export function useGame() {
+export function useGameData() {
   const { gameID } = useParams();
   const [gameData, setGameData] = useState(null);
 

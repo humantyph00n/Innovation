@@ -3,10 +3,10 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 // Custom hooks
-import { useGame } from '../Hooks/useGame';
+import { useGameData } from '../Hooks/useGameData';
 
 function GameSession() {
-  const { gameID, gameData, fetchGameData } = useGame();
+  const { gameID, gameData, fetchGameData } = useGameData();
   const navigate = useNavigate();
 
   useEffect(() => {

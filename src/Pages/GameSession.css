@@ -1,0 +1,48 @@
+/* src/Components/Game.css */
+.game-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #0f0f23;
+  color: white;
+}
+
+.game-layout {
+  display: flex;
+  flex: 1;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.game-info-panel {
+  width: 250px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.game-canvas-container {
+  flex: 1;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.action-panel {
+  width: 250px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.player.active {
+  background: rgba(255, 255, 0, 0.2);
+  border-radius: 4px;
+  padding: 0.5rem;
+}
