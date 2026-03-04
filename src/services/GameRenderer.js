@@ -1,7 +1,7 @@
 // src/Services/GameRenderer.js
 import * as PIXI from 'pixi.js';
-import { CardManager } from './CardManager';
-import { AnimationManager } from './AnimationManager';
+// import { CardManager } from './CardManager';
+// import { AnimationManager } from './AnimationManager';
 
 export class GameRenderer {
   constructor(app) {
@@ -9,8 +9,8 @@ export class GameRenderer {
     this.stage = app.stage;
     
     // Initialize managers
-    this.cardManager = new CardManager(this);
-    this.animationManager = new AnimationManager(this);
+    // this.cardManager = new CardManager(this);
+    // this.animationManager = new AnimationManager(this);
     
     // Create main containers
     this.setupContainers();

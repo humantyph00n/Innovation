@@ -6,8 +6,10 @@ export function useLobbyData(dataType) {
   const [games, setGames] = useState([]);
 
   useEffect(() => {
+    let eventSource = null;
+
     // Fetch initial lobby data
-    const fetchLobbyData = async () => {
+    (async function() {
       try {
         const responseTables = await fetch('http://localhost:30128/api/tables', {
           method: 'GET',
@@ -43,60 +45,66 @@ export function useLobbyData(dataType) {
       } catch (error) {
         console.error('Error fetching games:', error);
       }
-    };
-
-    fetchLobbyData();
+    })();
 
     // Set up SSE for real-time updates
-    const eventSource = new EventSource('http://localhost:30128/api/data', {
-      withCredentials: true
-    });
-
-    eventSource.onmessage = (event) => {
-      const data = JSON.parse(event.data);
-      if (data.type === 'table') {
-        setTables((tables) => {
-          switch (data.action) {
-            case 'add':
-              return [...tables, data.table];
-            case 'remove':
-              return tables.filter(t => t.tableID !== data.table.tableID);
-            case 'update':
-              return tables.map(t => t.tableID === data.table.tableID ? data.table : t);
-            default:
-              return tables;
-          }
-        });
+    (function setupSSE() {
+      if (eventSource) {
+        eventSource.close();
       }
-      if (data.type === 'game') {
-        setGames((games) => {
-          switch (data.action) {
-            case 'start':
-              return [...games, data.game];
-            case 'remove':
-              return games.filter(t => t.gameID !== data.game.gameID);
-            case 'update':
-              return games.map(t => t.gameID === data.game.gameID ? data.game : t);
-            default:
-              return games;
-          }
-        })
-      }
-    };
 
-    eventSource.onerror = (e) => {
-      console.error('[SSE] An error occurred with the connection to /api/data.', e);
-      eventSource.close();
+      eventSource = new EventSource('http://localhost:30128/api/data', {
+        withCredentials: true
+      });
 
-      // Attempt reconnection after delay
-      setTimeout(() => {
-        console.log('[SSE] Attempting to reconnect...');
-        setupSSE();
-      }, 5000);
-    };
+      eventSource.onmessage = (event) => {
+        const data = JSON.parse(event.data);
+        if (data.type === 'table') {
+          setTables((tables) => {
+            switch (data.action) {
+              case 'add':
+                return [...tables, data.table];
+              case 'remove':
+                return tables.filter(t => t.tableID !== data.table.tableID);
+              case 'update':
+                return tables.map(t => t.tableID === data.table.tableID ? data.table : t);
+              default:
+                return tables;
+            }
+          });
+        }
+        if (data.type === 'game') {
+          setGames((games) => {
+            switch (data.action) {
+              case 'start':
+                return [...games, data.game];
+              case 'remove':
+                return games.filter(t => t.gameID !== data.game.gameID);
+              case 'update':
+                return games.map(t => t.gameID === data.game.gameID ? data.game : t);
+              default:
+                return games;
+            }
+          })
+        }
+      };
+
+      eventSource.onerror = (e) => {
+        console.error('[SSE] An error occurred with the connection to /api/data.', e);
+        eventSource.close();
+
+        // Attempt reconnection after delay
+        setTimeout(() => {
+          console.log('[SSE] Attempting to reconnect...');
+          setupSSE();
+        }, 5000);
+      };
+    })();
 
     return () => {
-      eventSource.close();
+      if (eventSource) {
+        eventSource.close();
+      }
     };
   }, []);
 
