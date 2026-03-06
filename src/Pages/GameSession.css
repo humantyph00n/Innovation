@@ -1,7 +1,13 @@
 /* src/Components/Game.css */
+.app-container {
+  display: flex;
+  height: 100vh;
+}
+
 .game-page {
   display: flex;
   flex-direction: column;
+  flex: 1;
   height: 100vh;
   background: #0f0f23;
   color: white;
